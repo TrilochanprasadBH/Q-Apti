@@ -8,8 +8,8 @@
       "slug": "numbers",
       "title": "Numbers you can hold",
       "idea": "A number is an amount on a line; multiplying is stretching; estimate before you compute.",
-      "widgets": ["estimate", "numberline"],
-      "status": "planned",
+      "widgets": ["stretchbar", "duel"],
+      "status": "live",
       "free": true
     },
     {

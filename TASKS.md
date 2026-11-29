@@ -7,7 +7,7 @@ Each task lands as one commit with its measured result, then pushes.
 - [x] T2 · Design system & site shell — `site/qa.css`, `scripts/build_site.py`, home page (thesis, spine, arc, honest status), nav
 - [x] T3 · Widget engine + Lesson 04 flagship — `core/dotgrid/chain/duel` primitives, the full seven-beat lesson, math machine-verified
 - [x] T4 · Lesson 03 — Percent (dotgrid percent mode, fraction-percent fluency table)
-- [ ] T5 · Lesson 00 — Numbers you can hold (estimate widget, derived ×5/×25/×9)
+- [x] T5 · Lesson 00 — Numbers you can hold (estimate widget, derived ×5/×25/×9)
 - [ ] T6 · Lesson 01 — Fractions are sharing (bar cutter)
 - [ ] T7 · Lesson 02 — Ratio is a recipe (bar models)
 - [ ] T8 · Lessons 05–06 — Profit & loss (scale slider), averages (balance beam)

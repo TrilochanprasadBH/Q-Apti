@@ -52,6 +52,15 @@ def evaluate(spec: dict) -> float:
         return float(spec["of"]) * (1.0 - float(spec["pct"]) / 100.0)
     if t == "pct_equals":
         return float(spec["value"])
+    if t == "equals":
+        return float(spec["value"])
+    if t == "sum":
+        return float(sum(spec["terms"]))
+    if t == "linear":
+        return float(spec["base"]) * float(spec["factor"]) + float(spec.get("add", 0))
+    if t == "series_quad":
+        # next term when the step itself grows by a fixed amount
+        return float(spec["last"]) + float(spec["step"]) + float(spec["grow"])
     if t == "add":
         # the PCT-AS-AMOUNT wrong path: a percent read as an absolute amount
         return float(spec["base"]) + float(spec["amount"])

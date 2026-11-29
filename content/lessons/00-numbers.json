@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "number": 0,
+    "slug": "numbers",
+    "title": "Numbers you can hold",
+    "idea": "A number is an amount on a line; multiplication is a stretch, not fast addition; estimate before you compute.",
+    "prereq_note": null,
+    "widgets": ["stretchbar", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Before percentages, before ratios — this. A number is an **amount**. It lives on a line: more to the right, less to the left. And the four operations are four physical actions on that line: addition **walks**, subtraction walks back, multiplication **stretches**, division shares."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "stretchbar",
+          "id": "bar-main",
+          "start": 50,
+          "add": 50,
+          "factor": 2,
+          "cap": 800,
+          "intro": "Two buttons, one bar. Walk +50, or stretch ×2 — race them.",
+          "complete_msg": "Doubling left adding far behind — it always does, given a few rounds. Hold that image: in lesson 10 it becomes the whole difference between compound and simple interest.",
+          "caption": "Walk +50, or stretch ×2. Four doublings pass 800; four additions reach only 250."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Add fifty and the bar inches. Double and the bar lurches. Four doublings took 50 past 800 — the same four '+50' walks would have reached only 250. **Multiplication is not fast addition. It is a different action.**"
+      },
+      {
+        "kind": "guess",
+        "id": "guess-series",
+        "question": "A chain: 2, 6, 12, 20, 30, … What comes next?",
+        "options": [
+          {
+            "label": "40",
+            "correct": false,
+            "note": "The step grew by 2 every round — 4, 6, 8, 10 — so it is 12 next, not 10. Pick again."
+          },
+          {
+            "label": "42",
+            "correct": true,
+            "note": "Right: watch the *step*, not just the terms. The differences 4, 6, 8, 10 grow to 12, and 30 + 12 = 42."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The step grew every round. Half of every series question is a question about steps — subtract neighbours first, always."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "number line",
+        "definition": "numbers as positions. Every value has an address, and operations are journeys or stretches along the line."
+      },
+      {
+        "kind": "prose",
+        "text": "The 'calculation tricks' you may have seen are pictures on this line, derived once: **×5 is half of ×10** — stretch by ten, fold: 46 × 5 = 460 ÷ 2 = 230. **×25 is a quarter of ×100**: 16 × 25 = 1,600 ÷ 4 = 400. **×9 is ×10, then walk back one of itself**: 23 × 9 = 230 − 23 = 207."
+      },
+      {
+        "kind": "prose",
+        "text": "And the habit that guards everything else: **estimate first**. Before any compute, put the answer in its ballpark — three seconds, and it catches most slips: a lost zero, a walked decimal, a percent acting on the wrong base. An estimate does not make you fast. It makes you *wrong less often* — which is what the exam actually pays for."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Every trick in the calculation chapter is one of four pictures: **walk** (add, subtract), **stretch** (multiply), **share** (divide), and **compare** (where on the line). When a trick has no picture, you don't need it — and under pressure, you won't have it."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l00-f-x5"
+      },
+      {
+        "kind": "formula",
+        "anchor": "l00-f-x9"
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l00-f-x5",
+      "formula": "n × 5 = (n × 10) ÷ 2",
+      "plain": "Stretch by ten, fold in half. The trick is the picture, not the memory.",
+      "goto": "bar-main"
+    },
+    {
+      "id": "l00-f-x9",
+      "formula": "n × 9 = 10n − n",
+      "plain": "Stretch by ten, then walk back one of itself.",
+      "goto": "bar-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "×5, derived",
+      "text": "46 × 5, without paper.",
+      "answer": { "value": 230, "display": "230" },
+      "verify": { "type": "scale_chain", "base": 46, "factors": [10, 0.5] },
+      "chain_labels": ["×10", "÷2"],
+      "wrong_note": "Long multiplication works but spends thirty seconds the picture spends three — **PROCEDURE-BLINDNESS**."
+    },
+    {
+      "label": "×25, derived",
+      "text": "16 × 25, without paper.",
+      "answer": { "value": 400, "display": "400" },
+      "verify": { "type": "scale_chain", "base": 16, "factors": [100, 0.25] },
+      "chain_labels": ["×100", "÷4"],
+      "wrong_note": "4 × 25 = 100, so 16 × 25 = 4 × (4 × 25) = 4 × 100 = 400. The picture beats the digits."
+    },
+    {
+      "label": "×9, derived",
+      "text": "23 × 9, without paper.",
+      "answer": { "value": 207, "display": "207" },
+      "verify": { "type": "linear", "base": 23, "factor": 10, "add": -23 },
+      "wrong_note": "207, and exact — ×9 is a stretch by ten plus a walk back, never a decimal in sight."
+    },
+    {
+      "label": "a GST ballpark",
+      "text": "18% of ₹4,500, without paper.",
+      "answer": { "value": 810, "display": "₹810" },
+      "verify": { "type": "pct_of", "pct": 18, "of": 4500 },
+      "chain": { "type": "scale_chain", "base": 4500, "factors": [0.18] },
+      "chain_labels": ["18% of it"],
+      "unit": "₹",
+      "wrong_note": "₹9,000 and ₹81 are the two standard slips — a zero walked, or a decimal did. The ballpark (20% of 4,500 = 900, a little less) guards both ends."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l00-l1-sum",
+      "rung": "L1",
+      "text": "98 + 37 — in your head.",
+      "answer": { "value": 135, "display": "135" },
+      "verify": { "type": "sum", "terms": [98, 37] },
+      "estimate": "98 is two short of 100 — the answer is a bit over 130, never over a thousand.",
+      "steps": [
+        "98 is two short of 100, so take 2 from 37.",
+        "100 + 35 = 135.",
+        "Borrowing toward friendly numbers is the whole game of mental math."
+      ],
+      "distractors": [
+        {
+          "label": "1,335",
+          "value": 1335,
+          "misconception": "UNIT-ERROR",
+          "note": "A column slip. The ballpark said 'a bit over 130' — the estimate is exactly what catches this."
+        }
+      ]
+    },
+    {
+      "id": "l00-l1-x5",
+      "rung": "L1",
+      "text": "68 × 5 — without paper.",
+      "answer": { "value": 340, "display": "340" },
+      "verify": { "type": "scale_chain", "base": 68, "factors": [10, 0.5] },
+      "estimate": "70 × 5 = 350, so the answer sits just under 350.",
+      "steps": [
+        "Stretch ×10 → 680.",
+        "Fold ÷2 → 340.",
+        "Check: half of 680 is 340."
+      ],
+      "distractors": [
+        {
+          "label": "3,400",
+          "value": 3400,
+          "misconception": "UNIT-ERROR",
+          "note": "A zero walked. The ballpark (≈350) is the guard — four digits can never be right here."
+        }
+      ]
+    },
+    {
+      "id": "l00-l2-series",
+      "rung": "L2",
+      "text": "2, 6, 12, 20, 30, … The next term is…",
+      "answer": { "value": 42, "display": "42" },
+      "verify": { "type": "series_quad", "last": 30, "step": 10, "grow": 2 },
+      "estimate": "The step grows, so the next term sits a bit above 40.",
+      "steps": [
+        "Subtract neighbours: 4, 6, 8, 10.",
+        "The step grows by 2 → the next step is 12.",
+        "30 + 12 = 42."
+      ],
+      "distractors": [
+        {
+          "label": "40",
+          "value": 40,
+          "misconception": "STEP-FREEZE",
+          "note": "You froze the step at 10. The steps 4, 6, 8, 10 are themselves growing — by 2 each round."
+        }
+      ]
+    },
+    {
+      "id": "l00-l2-ballpark",
+      "rung": "L2",
+      "text": "29% of 401 — which ballpark does it live in?",
+      "answer": { "value": 116.29, "display": "≈116" },
+      "verify": { "type": "pct_of", "pct": 29, "of": 401 },
+      "estimate": "30% of 400 = 120, so the answer lives just under 120.",
+      "steps": [
+        "Round to friendly numbers: 30% of 400 would be 120.",
+        "29% of 401 is a touch less than that: ≈116.",
+        "The exact value is 116.29 — the ballpark was enough to pick, and it guards against slips."
+      ],
+      "distractors": [
+        {
+          "label": "≈12",
+          "value": 12,
+          "misconception": "UNIT-ERROR",
+          "note": "A decimal walked. A quarter of 400 is 100 — 12 is an order of magnitude away."
+        },
+        {
+          "label": "≈1,160",
+          "value": 1160,
+          "misconception": "UNIT-ERROR",
+          "note": "A zero walked. The ballpark (≈120) is the guard."
+        }
+      ]
+    },
+    {
+      "id": "l00-l3-undomul",
+      "rung": "L3",
+      "text": "A number, multiplied by 9, gives 810. The number is…",
+      "answer": { "value": 90, "display": "90" },
+      "verify": { "type": "find_base", "result": 810, "factor": 9 },
+      "estimate": "9 × 90 = 810 — so the answer sits near 800 ÷ 9 ≈ 90.",
+      "steps": [
+        "The undo of ×9 is ÷9 — a fold, not a walk.",
+        "810 ÷ 9 = 90.",
+        "Check: 90 × 9 = 810."
+      ],
+      "distractors": [
+        {
+          "label": "801",
+          "value": 801,
+          "misconception": "BASE-ERROR",
+          "note": "You walked back 9 instead of folding by 9. Stretches undo by division, never by subtraction."
+        }
+      ]
+    },
+    {
+      "id": "l00-l4-discount",
+      "rung": "L4",
+      "text": "A ₹800 shirt: 'flat ₹100 off' or '15% off'. Which saves more?",
+      "answer": { "value": 120, "display": "15% off — saves ₹120 vs ₹100" },
+      "verify": { "type": "pct_of", "pct": 15, "of": 800 },
+      "estimate": "10% of 800 is 80, 5% is 40 → 15% is about 120, already above 100.",
+      "steps": [
+        "15% of 800: 10% is 80, 5% is 40.",
+        "15% = 120 rupees saved.",
+        "120 > 100 — take the percent."
+      ],
+      "distractors": [
+        {
+          "label": "flat ₹100 — 100 is bigger than 15",
+          "value": 100,
+          "misconception": "PCT-AS-AMOUNT",
+          "note": "You compared 15 to 100 across costumes — one is a percent OF 800, the other is rupees. Compare what they produced."
+        }
+      ]
+    },
+    {
+      "id": "l00-l5-stacked",
+      "rung": "L5",
+      "text": "A ₹1,200 item: '20% off, then a further 10% off' vs a flat '30% off'. Which is cheaper?",
+      "answer": { "value": 864, "display": "the flat 30% — ₹840 vs ₹864" },
+      "verify": { "type": "scale_chain", "base": 1200, "factors": [0.8, 0.9] },
+      "estimate": "20 + 10 looks like 30, but chains multiply: 0.8 × 0.9 = 0.72 → 28% off → ₹864. The flat 30% gives ₹840. Close — and the flat wins.",
+      "steps": [
+        "Stacked: 1,200 × 0.80 × 0.90 = 864.",
+        "Flat: 1,200 × 0.70 = 840.",
+        "The flat 30% wins by ₹24 — chained discounts are worth less than their sum."
+      ],
+      "distractors": [
+        {
+          "label": "both are ₹840",
+          "value": 840,
+          "misconception": "CHAIN-ADD",
+          "note": "20 + 10 = 30 is the ADD-SCALE instinct: chains multiply, 0.8 × 0.9 = 0.72, not 0.70."
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l00-twin-recipe",
+    "rung": "TWIN",
+    "text": "A recipe serves 4 and needs 250 g of flour. You are cooking for 10. The flour you need is…",
+    "answer": { "value": 625, "display": "625 g" },
+    "verify": { "type": "scale_chain", "base": 250, "factors": [2.5] },
+    "estimate": "Two and a half times the recipe: 250 + 250 + 125 = 625.",
+    "steps": [
+      "Serves 4 → serves 10 is a stretch by 10 ÷ 4 = 2.5.",
+      "250 × 2.5 = 625 g.",
+      "Check the invariant: 625 ÷ 10 = 62.5 g per person, and 250 ÷ 4 = 62.5 — the per-person amount never changed."
+    ],
+    "distractors": [
+      {
+        "label": "1,000 g",
+        "value": 1000,
+        "misconception": "BASE-ERROR",
+        "note": "You multiplied by 4 — but the recipe already serves 4. Scale by 10 ÷ 4, not by another 4.",
+        "verify": { "type": "scale_chain", "base": 250, "factors": [4] }
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "The ballpark gym — two minutes of estimation",
+    "intro": "Ballpark first, always. Each round: pick the neighbourhood before any arithmetic — the wrong picks here are the slips the habit exists to catch.",
+    "items": [
+      {
+        "id": "l00-d1",
+        "format": "duel",
+        "prompt": "47 × 53 lives in the ballpark of…",
+        "answer": { "value": 2500, "display": "≈2,500" },
+        "verify": { "type": "equals", "value": 2500 },
+        "options": [
+          { "label": "≈250", "value": 250, "misconception": "UNIT-ERROR", "note": "A zero walked: 47 × 53 ≈ 50 × 50 = 2,500." },
+          { "label": "≈2,500", "value": 2500, "correct": true, "note": "≈ 50 × 50 = 2,500 (exact: 2,491)." }
+        ]
+      },
+      {
+        "id": "l00-d2",
+        "format": "duel",
+        "prompt": "39 × 41 lives near…",
+        "answer": { "value": 1600, "display": "≈1,600" },
+        "verify": { "type": "equals", "value": 1600 },
+        "options": [
+          { "label": "≈160", "value": 160, "misconception": "UNIT-ERROR", "note": "An order of magnitude off: (40 − 1)(40 + 1) = 1,600 − 1." },
+          { "label": "≈1,600", "value": 1600, "correct": true, "note": "40² = 1,600, and the ±1 costs exactly one: 1,599." }
+        ]
+      },
+      {
+        "id": "l00-d3",
+        "format": "duel",
+        "prompt": "210 × 19 lives near…",
+        "answer": { "value": 4000, "display": "≈4,000" },
+        "verify": { "type": "equals", "value": 4000 },
+        "options": [
+          { "label": "≈400", "value": 400, "misconception": "UNIT-ERROR", "note": "A zero walked — 210 × 20 is four thousand-ish." },
+          { "label": "≈4,000", "value": 4000, "correct": true, "note": "≈ 210 × 20 = 4,200, exact 3,990 — near enough to pick." }
+        ]
+      },
+      {
+        "id": "l00-d4",
+        "format": "duel",
+        "prompt": "6% of 249 lives near…",
+        "answer": { "value": 15, "display": "≈15" },
+        "verify": { "type": "equals", "value": 15 },
+        "options": [
+          { "label": "≈1.5", "value": 1.5, "misconception": "UNIT-ERROR", "note": "The decimal walked — 6% of 250 is 15, not 1.5." },
+          { "label": "≈15", "value": 15, "correct": true, "note": "≈ 6% of 250 = 15 (exact: 14.94)." }
+        ]
+      },
+      {
+        "id": "l00-d5",
+        "format": "duel",
+        "prompt": "9.1% of 99 lives near…",
+        "answer": { "value": 9, "display": "≈9" },
+        "verify": { "type": "equals", "value": 9 },
+        "options": [
+          { "label": "≈90", "value": 90, "misconception": "UNIT-ERROR", "note": "Ten times too big — 10% of 100 is only 10." },
+          { "label": "≈9", "value": 9, "correct": true, "note": "≈ 9% of 100 = 9. Small base, small answer." }
+        ]
+      },
+      {
+        "id": "l00-d6",
+        "format": "duel",
+        "prompt": "1,024 ÷ 32 equals…",
+        "answer": { "value": 32, "display": "32" },
+        "verify": { "type": "equals", "value": 32 },
+        "options": [
+          { "label": "512", "value": 512, "misconception": "UNIT-ERROR", "note": "That is 1,024 ÷ 2 — the 32 became a 2. Reverse to check: 32 × 32 = 1,024." },
+          { "label": "32", "value": 32, "correct": true, "note": "32 × 32 = 1,024 — reversing the division settles it." }
+        ]
+      }
+    ]
+  }
+}

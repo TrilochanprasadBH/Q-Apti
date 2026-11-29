@@ -79,6 +79,11 @@
     "trap": "Only the first of several chained changes is applied; the problem had two.",
     "remap": "Count the links in the chain before computing. The chain widget shows every link."
   },
+  "STEP-FREEZE": {
+    "label": "the step froze",
+    "trap": "A series is extended as if the gap between terms stays constant, when the gap itself is growing (or changing).",
+    "remap": "Subtract neighbouring terms first. The differences 4, 6, 8, 10 are themselves a series — watch the step, not just the terms."
+  },
   "BLOCK-ROUNDING": {
     "label": "rounded blocks",
     "trap": "A repeating-cycle problem is answered by whole blocks without checking the last partial block.",

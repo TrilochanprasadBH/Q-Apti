@@ -91,6 +91,10 @@ Verify types understood by `scripts/check_math.py`:
 | `pct_off` | `of × (1 − pct/100)` | the subtract-to-reverse wrong path |
 | `add` | `base + amount` | the percent-read-as-amount wrong path |
 | `pct_equals` | declares a percent value | drills, percent answers |
+| `equals` | declares a raw value | ballpark drills |
+| `sum` | `sum(terms)` | mental-math items |
+| `linear` | `base × factor + add` | derived ×9 (10n − n) |
+| `series_quad` | `last + step + grow` | series items where the step itself grows |
 
 A new structure gets a new type, with a test in `tests/test_checks.py`.
 

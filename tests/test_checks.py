@@ -47,6 +47,20 @@ class TestEvaluate(unittest.TestCase):
     def test_pct_change_measures_on_the_original(self):
         self.assertAlmostEqual(cm.evaluate({"type": "pct_change", "from": 40000, "to": 52000}), 30)
 
+    def test_sum(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "sum", "terms": [98, 37]}), 135)
+
+    def test_linear(self):
+        # 23 × 9 = 23 × 10 − 23
+        self.assertAlmostEqual(cm.evaluate({"type": "linear", "base": 23, "factor": 10, "add": -23}), 207)
+
+    def test_series_quad(self):
+        # 2, 6, 12, 20, 30 → the step grows by 2 → 42
+        self.assertAlmostEqual(cm.evaluate({"type": "series_quad", "last": 30, "step": 10, "grow": 2}), 42)
+
+    def test_equals(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "equals", "value": 2500}), 2500)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):
