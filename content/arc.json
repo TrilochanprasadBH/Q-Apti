@@ -36,7 +36,7 @@
       "title": "Percent is a fraction with base 100",
       "idea": "'Per hundred' of a base. 'Of' means multiply. The base is the thing it acts on.",
       "widgets": ["dotgrid-percent"],
-      "status": "planned",
+      "status": "live",
       "free": true
     },
     {

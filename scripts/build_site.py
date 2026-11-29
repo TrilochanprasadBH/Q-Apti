@@ -388,7 +388,14 @@ def example_card(ex: dict) -> str:
 
 
 def costume_card(c: dict) -> str:
-    chain = chain_html(c["verify"], c.get("chain_labels", []), c.get("unit", ""), c.get("suffix", ""))
+    # the chain shows the forward relation; for reversed costumes it may
+    # differ from the item's own verify spec
+    chain_spec = c.get("chain") or (
+        c["verify"] if c["verify"].get("type") == "scale_chain" else None
+    )
+    chain = ""
+    if chain_spec:
+        chain = chain_html(chain_spec, c.get("chain_labels", []), c.get("unit", ""), c.get("suffix", ""))
     return f"""<div class="costume">
 <span class="costume-label">{esc(c["label"])}</span>
 <p>{md(c["text"])}</p>

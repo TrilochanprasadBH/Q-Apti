@@ -86,7 +86,10 @@ Verify types understood by `scripts/check_math.py`:
 | `scale_chain` | `base × ∏ factors` | percent change, chains, CI, P&L |
 | `find_base` | `result ÷ factor` | reversed items (L3) |
 | `pct_of` | `pct/100 × of` | percent-of items |
+| `pct_share` | `part/whole × 100` | "what percent is this?" |
+| `pct_change` | `(to − from)/from × 100` | rises and falls, measured on the original |
 | `pct_off` | `of × (1 − pct/100)` | the subtract-to-reverse wrong path |
+| `add` | `base + amount` | the percent-read-as-amount wrong path |
 | `pct_equals` | declares a percent value | drills, percent answers |
 
 A new structure gets a new type, with a test in `tests/test_checks.py`.

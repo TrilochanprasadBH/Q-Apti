@@ -176,4 +176,92 @@
       }
     });
   });
+
+  /* ---- dotgrid-percent: x dots in each hundred ---- */
+
+  QA.register("dotgrid-percent", function (host, spec) {
+    var hs = spec.hundreds || [1, 2, 3];
+    var current = hs[0];
+    var pct = spec.pct != null ? spec.pct : 40;
+
+    var eq = QA.el("div", "dg-sub");
+    host.appendChild(eq);
+
+    var stepper = QA.el("div", "dg-hundreds");
+    host.appendChild(stepper);
+    var hButtons = {};
+    hs.forEach(function (h) {
+      var b = QA.el("button", "dg-h", h === 1 ? "1 hundred" : h + " hundreds");
+      b.type = "button";
+      b.setAttribute("aria-label", b.textContent);
+      b.addEventListener("click", function () { setHundreds(h); });
+      stepper.appendChild(b);
+      hButtons[h] = b;
+    });
+
+    var gridsWrap = QA.el("div", "dg-grids");
+    host.appendChild(gridsWrap);
+
+    var controls = QA.el("div", "dg-controls");
+    host.appendChild(controls);
+    var panel = QA.el("div", "dg-step");
+    panel.appendChild(QA.el("div", "dg-step-label", "the percent"));
+    var input = document.createElement("input");
+    input.type = "range";
+    input.min = "0";
+    input.max = "100";
+    input.value = String(pct);
+    input.setAttribute("aria-label", "the percent");
+    panel.appendChild(input);
+    var live = QA.el("div", "dg-live");
+    panel.appendChild(live);
+    controls.appendChild(panel);
+
+    var grids = [];
+
+    function buildGrids() {
+      gridsWrap.textContent = "";
+      grids = [];
+      var gridW = 10 * SP + M * 2;
+      for (var g = 0; g < current; g++) {
+        var m = makeDots(gridW, 100, FILL.base);
+        /* percent grids start fully visible: the base is not arriving,
+           it is being selected */
+        Array.prototype.forEach.call(m.dots, function (d) {
+          d.classList.add("pg-base");
+        });
+        gridsWrap.appendChild(m.svg);
+        grids.push(m.dots);
+      }
+      paint();
+    }
+
+    function setHundreds(h) {
+      current = h;
+      hs.forEach(function (n) { hButtons[n].classList.toggle("on", n === h); });
+      buildGrids();
+    }
+
+    function paint() {
+      grids.forEach(function (dots) {
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          var want = i < pct ? FILL.amber : FILL.base;
+          if (d.getAttribute("fill") !== want) d.setAttribute("fill", want);
+        }
+      });
+      var total = pct * current;
+      eq.textContent = pct + "% of " + QA.fmt.group(current * 100) + " = " +
+        QA.fmt.group(total) + " dots" +
+        (current > 1 ? " — " + pct + " lit in each hundred" : "");
+      live.textContent = pct + "% lights " + pct + " dots per hundred";
+    }
+
+    input.addEventListener("input", function () {
+      pct = parseInt(input.value, 10);
+      paint();
+    });
+
+    setHundreds(hs[0]);
+  });
 })();

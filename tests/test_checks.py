@@ -40,6 +40,13 @@ class TestEvaluate(unittest.TestCase):
         # 500 + 18 = 518: reading "18%" as the number 18
         self.assertAlmostEqual(cm.evaluate({"type": "add", "base": 500, "amount": 18}), 518)
 
+    def test_pct_share(self):
+        # 200 of 500 = 40%
+        self.assertAlmostEqual(cm.evaluate({"type": "pct_share", "part": 200, "whole": 500}), 40)
+
+    def test_pct_change_measures_on_the_original(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "pct_change", "from": 40000, "to": 52000}), 30)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

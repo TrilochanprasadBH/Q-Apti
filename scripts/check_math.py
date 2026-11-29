@@ -42,6 +42,12 @@ def evaluate(spec: dict) -> float:
         return float(spec["result"]) / float(spec["factor"])
     if t == "pct_of":
         return float(spec["pct"]) / 100.0 * float(spec["of"])
+    if t == "pct_share":
+        # what percent is `part` of `whole`
+        return float(spec["part"]) / float(spec["whole"]) * 100.0
+    if t == "pct_change":
+        # change measured on the ORIGINAL base, always
+        return (float(spec["to"]) - float(spec["from"])) / float(spec["from"]) * 100.0
     if t == "pct_off":
         return float(spec["of"]) * (1.0 - float(spec["pct"]) / 100.0)
     if t == "pct_equals":
