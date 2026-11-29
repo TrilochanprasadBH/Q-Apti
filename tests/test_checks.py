@@ -95,6 +95,10 @@ class TestEvaluate(unittest.TestCase):
             7500,
         )
 
+    def test_swing(self):
+        # 10% loss, 60 more = 10% profit -> CP = 60 / 0.20 = 300
+        self.assertAlmostEqual(cm.evaluate({"type": "swing", "gap": 60, "down": 10, "up": 10}), 300)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

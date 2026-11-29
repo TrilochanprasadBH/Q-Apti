@@ -53,8 +53,8 @@
       "slug": "profit-loss",
       "title": "Profit and loss are scales on cost",
       "idea": "SP = CP × factor. Markup then discount is a chain — and the two percents live on different bases.",
-      "widgets": ["scaleslider", "chain"],
-      "status": "planned",
+      "widgets": ["scaleslider", "duel"],
+      "status": "live",
       "free": false
     },
     {

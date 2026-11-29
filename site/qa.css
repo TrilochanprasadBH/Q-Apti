@@ -358,6 +358,17 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; m
 .bm-b { background: #E08A00; }
 .bm-val { font-family: var(--serif); font-size: 16px; color: var(--ink); min-width: 96px; }
 
+/* ---- scaleslider ---- */
+.ss-rows { display: flex; flex-direction: column; gap: var(--s3); margin: var(--s4) 0 var(--s3); }
+.ss-row { display: flex; align-items: center; gap: var(--s3); }
+.ss-label { width: 72px; font-size: var(--fs-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+.ss-barwrap { flex: 1; }
+.ss-bar { height: 22px; border-radius: 6px; transition: width 0.35s ease; }
+.ss-cost { background: var(--muted); }
+.ss-marked { background: var(--teal); }
+.ss-sold { background: #E08A00; }
+.ss-val { font-family: var(--serif); font-size: 15px; color: var(--ink); min-width: 76px; text-align: right; }
+
 /* ---- guess ---- */
 .guess {
   background: var(--amber-soft); border: 1px solid #EDD9B8;

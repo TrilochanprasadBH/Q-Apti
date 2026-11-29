@@ -90,6 +90,9 @@ def evaluate(spec: dict) -> float:
         inc, sp = spec["income"], spec["spend"]
         i = int(spec.get("who", 0))
         return float(spec["saving"]) * float(inc[i]) / (float(inc[i]) - float(sp[i]))
+    if t == "swing":
+        # a price that bridges a loss and a profit: CP = gap / ((down+up)/100)
+        return float(spec["gap"]) / ((float(spec["down"]) + float(spec["up"])) / 100.0)
     raise ValueError(f"unknown verify type: {t!r}")
 
 

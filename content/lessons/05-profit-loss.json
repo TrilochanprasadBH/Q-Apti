@@ -1,0 +1,377 @@
+{
+  "meta": {
+    "number": 5,
+    "slug": "profit-loss",
+    "title": "Profit and loss are scales on cost",
+    "idea": "SP = CP × factor. Markup then discount is a chain — and the two percents live on different bases.",
+    "prereq_note": "Assumes Lesson 04: change is a scale factor. This chapter is that lesson wearing a shop.",
+    "widgets": ["scaleslider", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A shopkeeper buys a shirt for ₹100. He marks it up 50% — the tag now says ₹150. Festival season: 20% off. His profit? The street answer is 30%. The street answer is wrong."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "scaleslider",
+          "id": "ss-main",
+          "cp": 100,
+          "markup": 50,
+          "discount": 20,
+          "caption": "Drag the two percents. Watch which bar each one acts on."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "The markup stretched the cost bar. The discount cut the **marked** bar — never the cost bar. 150 × 0.80 = 120: twenty rupees on a hundred, **20% profit, not 30%**. The two percents never met the same base."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-ss",
+        "question": "A shop marks up by 80%, then offers a 50% festival discount. The net effect on cost is…",
+        "options": [
+          {
+            "label": "30% profit",
+            "correct": false,
+            "note": "80 − 50 = 30 added on the cost — but the 50% acted on the MARKED price: ×1.8 × 0.5 = ×0.9. That is a loss. Pick again."
+          },
+          {
+            "label": "a 10% loss",
+            "correct": true,
+            "note": "×1.8 × 0.5 = ×0.9. The discount ate half of a much bigger number — the shop paid for the big markup."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Markup and discount are a chain of factors wearing a shop's clothes — and chains multiply. The exam's favourite trap becomes honest the moment you ask the only question that matters: **which bar is this percent acting on?**"
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "cost price (CP)",
+        "definition": "what the shop paid. Every profit and loss percent in this chapter is measured ON the cost — never on the selling price."
+      },
+      {
+        "kind": "term",
+        "term": "marked price (MP)",
+        "definition": "the tag price — the thing discounts act on. A discount percent lives on the marked price; a profit percent lives on the cost. Two different bases, often inside one sentence."
+      },
+      {
+        "kind": "prose",
+        "text": "So the chapter in factors: MP = CP × (1 + markup%), SP = MP × (1 − discount%), and '20% profit' simply means **SP = CP × 1.20**. Nothing here is new — it is lesson 04 with price tags."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "The same trap in a costume with no price tag: a trader **sells at 'cost price' but gives only 900 g** on every claimed kilogram. Charging 1,000-g prices for 900 g of goods is a factor of 10/9 on every sale — a profit of 1/9 ≈ 11.11%, with no markup anywhere in sight. When a deal looks clean, look for the base that moved."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l05-f-pl"
+      },
+      {
+        "kind": "prose",
+        "text": "One inversion worth deriving once: to find the cost behind a selling price carrying 20% profit, divide — CP = SP ÷ 1.2. Never 'SP minus 20% of SP': that lands on 0.8 × SP, a different and smaller number. **Dividing by the factor is the undo; subtracting is the trap.**"
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l05-f-pl",
+      "formula": "profit% = (SP − CP) ÷ CP × 100",
+      "plain": "Measured on cost, always. SP = CP × 1.20 is a 20% profit; SP = CP × 0.88 is a 12% loss.",
+      "goto": "ss-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "the festival shirt",
+      "text": "CP ₹100, marked up 50%, then 20% off. The shirt sells at…",
+      "answer": { "value": 120, "display": "₹120 — 20% profit" },
+      "verify": { "type": "scale_chain", "base": 100, "factors": [1.5, 0.8] },
+      "chain_labels": ["+50% on cost", "−20% on marked"],
+      "unit": "₹",
+      "wrong_note": "₹130 — 30% profit is the **ADD-SCALE** street answer: the discount acted on ₹150, not on ₹100."
+    },
+    {
+      "label": "two coupons",
+      "text": "'20% off, then a further 10% off' on a tag price. You actually pay…",
+      "answer": { "value": 0.72, "display": "72% of the tag — 28% off, not 30%" },
+      "verify": { "type": "scale_chain", "base": 1, "factors": [0.8, 0.9] },
+      "chain_labels": ["−20%", "−10%"],
+      "wrong_note": "30% off is **CHAIN-ADD** — 0.8 × 0.9 = 0.72: the second coupon acted on the already-cut price."
+    },
+    {
+      "label": "the false-weight dealer",
+      "text": "A trader sells at 'cost price' but gives only 900 g per claimed kilogram. His gain is…",
+      "answer": { "value": 11.11, "display": "11.11% — exactly 1/9" },
+      "verify": { "type": "pct_share", "part": 100, "whole": 900 },
+      "wrong_note": "'No profit' takes the words at face value — the scale quietly multiplies every sale by 10/9."
+    },
+    {
+      "label": "a loss, undone",
+      "text": "An item sells for ₹660 at a 12% loss. Its cost price is…",
+      "answer": { "value": 750, "display": "₹750" },
+      "verify": { "type": "find_base", "result": 660, "factor": 0.88 },
+      "chain": { "type": "scale_chain", "base": 750, "factors": [0.88] },
+      "chain_labels": ["−12%"],
+      "unit": "₹",
+      "wrong_note": "₹580.80 — you subtracted 12% of the **selling** price (BASE-ERROR). Loss lives on cost: CP = SP ÷ 0.88."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l05-l1-cp500",
+      "rung": "L1",
+      "text": "A cycle bought for ₹500 is sold at a 20% profit. The selling price is…",
+      "answer": { "value": 600, "display": "₹600" },
+      "verify": { "type": "scale_chain", "base": 500, "factors": [1.2] },
+      "estimate": "A fifth of 500 is 100 — the answer is 600, not '5-something'.",
+      "steps": [
+        "20% profit means SP = CP × 1.20 — measured on cost.",
+        "500 × 1.2 = 600.",
+        "Check: the gain is ₹100, and 100/500 is exactly 20% of cost."
+      ],
+      "distractors": [
+        {
+          "label": "₹520",
+          "value": 520,
+          "misconception": "PCT-AS-AMOUNT",
+          "note": "20 is not a rupee amount — profit is ×1.20 on cost, not +20.",
+          "verify": { "type": "add", "base": 500, "amount": 20 }
+        }
+      ]
+    },
+    {
+      "id": "l05-l2-festival",
+      "rung": "L2",
+      "text": "A trader marks up 60%, then offers a 25% discount. The net effect on cost is…",
+      "answer": { "value": 1.2, "display": "×1.20 — a 20% profit" },
+      "verify": { "type": "scale_chain", "base": 1, "factors": [1.6, 0.75] },
+      "estimate": "The cut is big but the markup was bigger — expect a modest profit, nowhere near 35%.",
+      "steps": [
+        "Markup: ×1.60 on cost.",
+        "Discount: ×0.75 on the marked price.",
+        "1.60 × 0.75 = 1.20 — a 20% profit, not 60 − 25 = 35."
+      ],
+      "distractors": [
+        {
+          "label": "35% profit",
+          "value": 1.35,
+          "misconception": "ADD-SCALE",
+          "note": "60 − 25 = 35 once, on the cost — the discount acted on the marked price.",
+          "verify": { "type": "scale_chain", "base": 1, "factors": [1.35] }
+        }
+      ]
+    },
+    {
+      "id": "l05-l3-phone910",
+      "rung": "L3",
+      "text": "A phone sold for ₹910 gave the seller a 30% loss. Its cost price was…",
+      "answer": { "value": 1300, "display": "₹1,300" },
+      "verify": { "type": "find_base", "result": 910, "factor": 0.7 },
+      "estimate": "The cost sits above the sale price and not far above: 910 ÷ 0.7 = 1,300.",
+      "steps": [
+        "30% loss means SP = CP × 0.70.",
+        "CP = 910 ÷ 0.7.",
+        "910 ÷ 0.7 = 9,100 ÷ 7 = ₹1,300. Check: 1,300 × 0.7 = 910."
+      ],
+      "distractors": [
+        {
+          "label": "₹637",
+          "value": 637,
+          "misconception": "BASE-ERROR",
+          "note": "910 × 0.7 — you shaved 30% off the SELLING price. The loss lives on cost: divide, never subtract.",
+          "verify": { "type": "scale_chain", "base": 910, "factors": [0.7] }
+        },
+        {
+          "label": "₹940",
+          "value": 940,
+          "misconception": "PCT-AS-AMOUNT",
+          "note": "910 + 30: the loss percent is not a rupee amount.",
+          "verify": { "type": "add", "base": 910, "amount": 30 }
+        }
+      ]
+    },
+    {
+      "id": "l05-l4-coupons",
+      "rung": "L4",
+      "text": "Two successive discounts of 20% and 10% equal a single discount of…",
+      "answer": { "value": 28, "display": "28%" },
+      "verify": { "type": "pct_equals", "value": 28 },
+      "estimate": "A bit under 30 — the second coupon acted on the smaller, already-cut price.",
+      "steps": [
+        "0.80 × 0.90 = 0.72.",
+        "You pay 72% of the tag.",
+        "The single-discount equivalent is 100 − 72 = 28%, never 30%."
+      ],
+      "distractors": [
+        {
+          "label": "30%",
+          "value": 30,
+          "misconception": "CHAIN-ADD",
+          "note": "20 + 10 pasted together — the second cut acted on the cut price."
+        }
+      ]
+    },
+    {
+      "id": "l05-l4-falseweight",
+      "rung": "L4",
+      "text": "A dishonest dealer sells at 'cost price' but uses an 800 g weight for every claimed kilogram. His gain percent is…",
+      "answer": { "value": 25, "display": "25%" },
+      "verify": { "type": "pct_share", "part": 200, "whole": 800 },
+      "estimate": "He charges for 1,000 g while giving 800 — the gap is 200 g on 800 true grams: a quarter.",
+      "steps": [
+        "Every sale: 1,000 g charged, 800 g delivered.",
+        "Gain = 200 g on 800 true grams.",
+        "200 ÷ 800 = 25% — measured on what he actually gave, not on the claim."
+      ],
+      "distractors": [
+        {
+          "label": "20%",
+          "value": 20,
+          "misconception": "BASE-ERROR",
+          "note": "200 ÷ 1,000 — the gap measured on the CLAIMED kilogram. Gain is measured on what was truly given: 800 g.",
+          "verify": { "type": "pct_share", "part": 200, "whole": 1000 }
+        }
+      ]
+    },
+    {
+      "id": "l05-l5-swing",
+      "rung": "L5",
+      "text": "An item sold at a 10% loss would have shown a 10% profit if sold for ₹60 more. The cost price is…",
+      "answer": { "value": 300, "display": "₹300" },
+      "verify": { "type": "swing", "gap": 60, "down": 10, "up": 10 },
+      "estimate": "₹60 bridges a 20-point swing of the cost percent (10 down to 10 up) — so 20% of CP is 60, CP ≈ 300.",
+      "steps": [
+        "At a 10% loss, SP = CP × 0.90; at a 10% profit, SP = CP × 1.10.",
+        "The ₹60 gap spans 0.20 of CP: 0.20 × CP = 60.",
+        "CP = 60 ÷ 0.2 = ₹300. Check: 270 and 330 differ by 60 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "₹600",
+          "value": 600,
+          "misconception": "ONE-STEP-STOP",
+          "note": "60 ÷ 0.10 — you used only one swing. The ₹60 bridges BOTH: 10% down and 10% up = 20% of CP.",
+          "verify": { "type": "linear", "base": 60, "factor": 10, "add": 0 }
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l05-twin-game",
+    "rung": "TWIN",
+    "text": "A game buffs a character's damage by 80%. Later, a rebalance halves the buffed damage. Compared to the original, the character's damage is now…",
+    "answer": { "value": 0.9, "display": "×0.90 — 10% below the original" },
+    "verify": { "type": "scale_chain", "base": 1, "factors": [1.8, 0.5] },
+    "estimate": "The nerf cut half of a much bigger number — expect the character to end BELOW the original.",
+    "steps": [
+      "Buff: ×1.80.",
+      "Nerf acts on the BUFFED damage: ×0.50 → ×0.90 overall.",
+      "Buffs and nerfs multiply — a huge buff can be wiped out by a modest-looking nerf that acts on it."
+    ],
+    "distractors": [
+      {
+        "label": "+30% over the original",
+        "value": 1.3,
+        "misconception": "ADD-SCALE",
+        "note": "80 − 50 = 30 added on the base — the nerf acted on the buffed number: ×1.8 × 0.5 = ×0.9, a net nerf.",
+        "verify": { "type": "scale_chain", "base": 1, "factors": [1.3] }
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "The two bases — the two-minute drill",
+    "intro": "The whole chapter in one habit: before acting on any percent, name its bar — cost, marked, or sold. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l05-d1",
+        "format": "duel",
+        "prompt": "CP ₹400, sold at 25% profit. SP:",
+        "answer": { "value": 500, "display": "₹500" },
+        "verify": { "type": "equals", "value": 500 },
+        "options": [
+          { "label": "₹425", "value": 425, "misconception": "PCT-AS-AMOUNT", "note": "25 is not rupees — profit is ×1.25 on the cost." },
+          { "label": "₹500", "value": 500, "correct": true, "note": "400 × 1.25 = 500 — a quarter of 400 added, measured on cost." }
+        ]
+      },
+      {
+        "id": "l05-d2",
+        "format": "duel",
+        "prompt": "Marked ₹800, discount 15%. SP:",
+        "answer": { "value": 680, "display": "₹680" },
+        "verify": { "type": "equals", "value": 680 },
+        "options": [
+          { "label": "₹785", "value": 785, "misconception": "PCT-AS-AMOUNT", "note": "800 − 15: the discount is 15% OF the marked price, not 15 rupees." },
+          { "label": "₹680", "value": 680, "correct": true, "note": "800 × 0.85 = 680 — discounts live on the marked price." }
+        ]
+      },
+      {
+        "id": "l05-d3",
+        "format": "duel",
+        "prompt": "Markup 40%, then discount 40%. Net effect on cost:",
+        "answer": { "value": -16, "display": "a 16% loss" },
+        "verify": { "type": "pct_equals", "value": -16 },
+        "options": [
+          { "label": "no change", "value": 0, "misconception": "CANCEL-ERROR", "note": "×1.4 × 0.6 = ×0.84 — the discount acted on the marked price, and 40% of a bigger number beats 40% of a smaller one." },
+          { "label": "a 16% loss", "value": -16, "correct": true, "note": "1.4 × 0.6 = 0.84: the shop lost 16% on cost." }
+        ]
+      },
+      {
+        "id": "l05-d4",
+        "format": "duel",
+        "prompt": "SP ₹540 carried a 10% loss. CP:",
+        "answer": { "value": 600, "display": "₹600" },
+        "verify": { "type": "equals", "value": 600 },
+        "options": [
+          { "label": "₹486", "value": 486, "misconception": "BASE-ERROR", "note": "540 × 0.9 — the loss lives on cost: 540 ÷ 0.9 = 600." },
+          { "label": "₹600", "value": 600, "correct": true, "note": "600 × 0.9 = 540 — divide by the factor, never subtract from the result." }
+        ]
+      },
+      {
+        "id": "l05-d5",
+        "format": "duel",
+        "prompt": "Discounts of 10% then 20% equal a single discount of…",
+        "answer": { "value": 28, "display": "28%" },
+        "verify": { "type": "equals", "value": 28 },
+        "options": [
+          { "label": "30%", "value": 30, "misconception": "CHAIN-ADD", "note": "0.9 × 0.8 = 0.72 — the second cut acted on the cut price." },
+          { "label": "28%", "value": 28, "correct": true, "note": "0.9 × 0.8 = 0.72 → 28% off in one shot." }
+        ]
+      },
+      {
+        "id": "l05-d6",
+        "format": "duel",
+        "prompt": "'20% off, then 20% off again' equals a single discount of…",
+        "answer": { "value": 36, "display": "36%" },
+        "verify": { "type": "equals", "value": 36 },
+        "options": [
+          { "label": "40%", "value": 40, "misconception": "CHAIN-ADD", "note": "0.8 × 0.8 = 0.64 — two 20s on different bases never make 40." },
+          { "label": "36%", "value": 36, "correct": true, "note": "0.8 × 0.8 = 0.64 → 36% off." }
+        ]
+      }
+    ]
+  }
+}
