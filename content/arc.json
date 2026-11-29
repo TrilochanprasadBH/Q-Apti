@@ -26,8 +26,8 @@
       "slug": "ratio",
       "title": "Ratio is a recipe",
       "idea": "A ratio fixes the shape of the parts, never the amounts. Bars make the parts visible.",
-      "widgets": ["barmodel"],
-      "status": "planned",
+      "widgets": ["barmodel", "duel"],
+      "status": "live",
       "free": true
     },
     {

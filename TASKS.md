@@ -9,7 +9,7 @@ Each task lands as one commit with its measured result, then pushes.
 - [x] T4 · Lesson 03 — Percent (dotgrid percent mode, fraction-percent fluency table)
 - [x] T5 · Lesson 00 — Numbers you can hold (estimate widget, derived ×5/×25/×9)
 - [x] T6 · Lesson 01 — Fractions are sharing (bar cutter)
-- [ ] T7 · Lesson 02 — Ratio is a recipe (bar models)
+- [x] T7 · Lesson 02 — Ratio is a recipe (bar models)
 - [ ] T8 · Lessons 05–06 — Profit & loss (scale slider), averages (balance beam)
 - [ ] T9 · Lesson 07 — Mixtures (mixture tank, the well-mixed assumption on screen)
 - [ ] T10 · Lesson 08 — Rates (tank fill, negative rates)

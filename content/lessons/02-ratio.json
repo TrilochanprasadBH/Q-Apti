@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "number": 2,
+    "slug": "ratio",
+    "title": "Ratio is a recipe",
+    "idea": "A ratio fixes the shape of the parts, never the amounts. Bars make the parts visible.",
+    "prereq_note": "Assumes Lesson 01: a fraction is shares of a whole. A ratio is the recipe those shares follow.",
+    "widgets": ["barmodel", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A squash recipe: three parts orange to two parts mango — written **3:2**. Notice what the recipe does not say: it never says how much squash you are making. It is a shape, not a size."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "barmodel",
+          "id": "bm-main",
+          "a": 3,
+          "b": 2,
+          "name_a": "orange",
+          "name_b": "mango",
+          "total": 10,
+          "total_min": 5,
+          "total_max": 40,
+          "unit": "glasses",
+          "caption": "Change the parts, change the batch. Watch what a ratio controls — and what it doesn't."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Drag the batch and the amounts move together — 10 glasses meant 6 orange + 4 mango; 25 glasses means 15 + 10. Drag the parts and the recipe itself changes. **A ratio is the shape of a mix, never the size of it.**"
+      },
+      {
+        "kind": "guess",
+        "id": "guess-share120",
+        "question": "₹120 is shared between two sisters in the ratio 2:1. The elder sister receives…",
+        "options": [
+          {
+            "label": "₹60",
+            "correct": false,
+            "note": "Two people became two halves — but the recipe 2:1 says THREE shares of ₹40, and the elder holds two of them. Pick again."
+          },
+          {
+            "label": "₹80",
+            "correct": true,
+            "note": "Right — three shares of ₹40: the elder holds two (₹80), the younger one (₹40)."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Counting shares beats memorizing: 2:1 means three equal shares in play. Every sharing problem in this chapter is this one move — name the shares, size them, hand them out."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "ratio",
+        "definition": "a recipe — the shape of the parts. 3:2 says every part of orange pairs with two-thirds as much mango, at any batch size."
+      },
+      {
+        "kind": "term",
+        "term": "part",
+        "definition": "the equal slice both sides are measured in. A ratio a:b puts a+b parts in play; each part = total ÷ (a + b)."
+      },
+      {
+        "kind": "prose",
+        "text": "That is the crucial conversion, and it is the whole method: **parts ÷ total**. 4:3 with ₹700 means seven parts, each worth ₹100 — A holds four parts, B holds three. The bars above are exactly this picture."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Combining two ratios through a shared member: A:B = 3:4 and B:C = 2:5. B must be the **same size in both pictures** — it isn't yet: the first holds B as 4 parts, the second as 2. Stretch the second picture until B matches (multiply it by 2): B:C becomes 4:10. Now read across: **A:B:C = 3:4:10**."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l02-f-parts"
+      },
+      {
+        "kind": "formula",
+        "anchor": "l02-f-combine"
+      },
+      {
+        "kind": "prose",
+        "text": "And the invariant that unlocks every age question: **the difference between two ages never changes.** 30 and 18 differ by 12 today; in six years they still do. Ratio problems about the future are solved by holding the gap fixed while the parts shift. And the one thing you may never do: add terms across different pictures — 3:4 and 2:5 are different worlds, and 5:9 lives in neither."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l02-f-parts",
+      "formula": "each part = total ÷ (a + b)",
+      "plain": "₹120 in 2:1 — three parts, each ₹40. 25 glasses of 3:2 squash — five parts, each 5 glasses.",
+      "goto": "bm-main"
+    },
+    {
+      "id": "l02-f-combine",
+      "formula": "A:B:C — stretch until the shared bar matches",
+      "plain": "A:B = 3:4 and B:C = 2:5: make B the same size in both pictures — double the second to B = 4 — then read across: 3:4:10.",
+      "goto": "bm-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "a purse, shared",
+      "text": "₹120 is shared between two sisters in the ratio 2:1. The elder receives…",
+      "answer": { "value": 80, "display": "₹80" },
+      "verify": { "type": "ratio_share", "total": 120, "part": 2, "whole_parts": 3 },
+      "wrong_note": "₹60 each — you honoured 'two people' instead of the recipe (**RECIPE-AMOUNT-CONFUSION**). 2:1 means three shares of ₹40."
+    },
+    {
+      "label": "the squash, batched",
+      "text": "A 3:2 orange-mango squash, 25 glasses in total. The orange juice in it…",
+      "answer": { "value": 15, "display": "15 glasses" },
+      "verify": { "type": "ratio_share", "total": 25, "part": 3, "whole_parts": 5 },
+      "wrong_note": "3 glasses — the ratio read as amounts. 3:2 is a shape; 25 glasses means five-share batches of 5 glasses."
+    },
+    {
+      "label": "ages, now and later",
+      "text": "Two sisters are 5:3 in age today. In six years they will be 3:2. The elder is…",
+      "answer": { "value": 30, "display": "30 (the younger is 18)" },
+      "verify": { "type": "age_ratio", "a": 5, "b": 3, "then_c": 3, "then_d": 2, "years": 6, "who": "elder" },
+      "wrong_note": "15 and 9 (k = 3) fail the second condition — in six years they would be 21:15 = 7:5, not 3:2. The age gap (12 years) pins k = 6."
+    },
+    {
+      "label": "two ratios, one bar",
+      "text": "A:B = 3:4 and B:C = 2:5. The combined ratio A:B:C is…",
+      "answer": { "value": 10, "display": "3:4:10" },
+      "verify": { "type": "ratio_scale", "pair": [2, 5], "match": 4 },
+      "wrong_note": "3:4:5 — the B terms were pasted together (**PART-ADD**). B must be the same size in both pictures: stretch the second to B = 4, and C becomes 10."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l02-l1-share700",
+      "rung": "L1",
+      "text": "₹700 is shared between A and B in the ratio 4:3. A receives…",
+      "answer": { "value": 400, "display": "₹400" },
+      "verify": { "type": "ratio_share", "total": 700, "part": 4, "whole_parts": 7 },
+      "estimate": "Seven parts, so A's four parts are just past half — a bit above ₹350.",
+      "steps": [
+        "4:3 puts 4 + 3 = 7 parts in play.",
+        "Each part = 700 ÷ 7 = ₹100.",
+        "A holds four parts: ₹400. (B holds three: ₹300.)"
+      ],
+      "distractors": [
+        {
+          "label": "₹350",
+          "value": 350,
+          "misconception": "RECIPE-AMOUNT-CONFUSION",
+          "note": "Two people became two halves — the recipe says seven shares, and A holds four of them."
+        }
+      ]
+    },
+    {
+      "id": "l02-l2-marbles",
+      "rung": "L2",
+      "text": "A bag holds red and blue marbles in the ratio 3:5. There are 24 marbles in all. The red ones number…",
+      "answer": { "value": 9, "display": "9" },
+      "verify": { "type": "ratio_share", "total": 24, "part": 3, "whole_parts": 8 },
+      "estimate": "Red is the smaller share — under half of 24, so at most 12.",
+      "steps": [
+        "3:5 means 8 parts in play.",
+        "Each part = 24 ÷ 8 = 3 marbles.",
+        "Red holds three parts: 9 marbles."
+      ],
+      "distractors": [
+        {
+          "label": "3",
+          "value": 3,
+          "misconception": "RECIPE-AMOUNT-CONFUSION",
+          "note": "The ratio's digit is not the count — 3:5 with 24 marbles means eight shares of 3."
+        }
+      ]
+    },
+    {
+      "id": "l02-l2-squash45",
+      "rung": "L2",
+      "text": "The same 3:2 squash, a bigger batch: 45 litres in all. The orange juice in it…",
+      "answer": { "value": 27, "display": "27 litres" },
+      "verify": { "type": "ratio_share", "total": 45, "part": 3, "whole_parts": 5 },
+      "estimate": "Orange is the bigger side — a bit over half of 45, so a bit above 22.5.",
+      "steps": [
+        "3:2 means five parts.",
+        "Each part = 45 ÷ 5 = 9 litres.",
+        "Orange holds three parts: 27 litres (mango 18)."
+      ],
+      "distractors": [
+        {
+          "label": "18 litres",
+          "value": 18,
+          "misconception": "BASE-ERROR",
+          "note": "You handed the 3-share to mango — in 3:2, orange is the bigger part: 27 orange, 18 mango. Name which side is which before sharing out."
+        }
+      ]
+    },
+    {
+      "id": "l02-l3-gap100",
+      "rung": "L3",
+      "text": "₹700 is shared between A and B so that A gets ₹100 more than B. The ratio A:B is…",
+      "answer": { "value": 1.3333, "display": "4:3" },
+      "verify": { "type": "ratio_from_diff", "total": 700, "diff": 100 },
+      "estimate": "A is a bit above half plus 50 → near ₹400; B near ₹300; the ratio is near 4:3.",
+      "steps": [
+        "The difference A − B = ₹100, and the difference in shares is (a − b) parts.",
+        "Reading 4:3 off the amounts: 400 − 300 = 100 → the gap is one part → each part ₹100.",
+        "700 = 7 parts × ₹100 ✓ — A:B = 400:300 = 4:3."
+      ],
+      "distractors": [
+        {
+          "label": "7:3",
+          "value": 2.3333,
+          "misconception": "DIGIT-PLAY",
+          "note": "700 and 100 pasted into ratio digits. The ₹100 gap must be converted to parts first: one part = ₹100 → 4:3."
+        }
+      ]
+    },
+    {
+      "id": "l02-l4-ages",
+      "rung": "L4",
+      "text": "Two sisters are 5:3 in age today. In six years they will be 3:2. Their ages today are…",
+      "answer": { "value": 30, "display": "30 and 18" },
+      "verify": { "type": "age_ratio", "a": 5, "b": 3, "then_c": 3, "then_d": 2, "years": 6, "who": "elder" },
+      "estimate": "Six years must bend 5:3 into 3:2 — ratios that are close resist bending, so the ages are not small: the gap will be several shares.",
+      "steps": [
+        "The age gap never changes: today it is 5k − 3k = 2k.",
+        "In six years the same gap is (3 − 2) shares of the new picture — one share — so the new share equals 2k, and the new elder is 3 × 2k = 6k = old elder + 6.",
+        "6k = 5k + 6 → k = 6 → ages 30 and 18. Check: in six years, 36:24 = 3:2 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "15 and 9",
+          "value": 15,
+          "misconception": "ONE-STEP-STOP",
+          "note": "k = 3 satisfies only the first condition — in six years 21:15 = 7:5, not 3:2. Two constraints means two checks; the gap (12 years) pins k = 6."
+        }
+      ]
+    },
+    {
+      "id": "l02-l5-incomes",
+      "rung": "L5",
+      "text": "A and B earn in the ratio 5:4 and spend in the ratio 3:2. Each saves ₹3,000. A's income is…",
+      "answer": { "value": 7500, "display": "₹7,500" },
+      "verify": { "type": "ratio_savings", "income": [5, 4], "spend": [3, 2], "saving": 3000, "who": 0 },
+      "estimate": "A's saving is (5 − 3) = 2 shares at the same part-size → ₹3,000 over 2 parts → a part is ₹1,500 → five parts is ₹7,500.",
+      "steps": [
+        "Incomes 5x and 4x; spends 3y and 2y.",
+        "Equal savings: 5x − 3y = 4x − 2y → x = y.",
+        "A saves 5x − 3x = 2x = ₹3,000 → x = ₹1,500 → A's income = 5x = ₹7,500. (B earns ₹6,000 — check: 6,000 − 3,000 = 3,000 ✓.)"
+      ],
+      "distractors": [
+        {
+          "label": "₹6,000",
+          "value": 6000,
+          "misconception": "BASE-ERROR",
+          "note": "4x = ₹6,000 is B's income — the question asked for A: 5x = ₹7,500. Read which name the question wants."
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l02-twin-playlist",
+    "rung": "TWIN",
+    "text": "A playlist holds songs and podcasts in the ratio 7:3 — 40 items altogether. The songs number…",
+    "answer": { "value": 28, "display": "28" },
+    "verify": { "type": "ratio_share", "total": 40, "part": 7, "whole_parts": 10 },
+    "estimate": "Songs are the bigger side — well past half of 40, nearer 30 than 20.",
+    "steps": [
+      "7:3 means ten parts in play.",
+      "Each part = 40 ÷ 10 = 4 items.",
+      "Songs hold seven parts: 28."
+    ],
+    "distractors": [
+      {
+        "label": "30",
+        "value": 30,
+        "misconception": "DIGIT-PLAY",
+        "note": "The 3 was played into three-quarters (30 of 40). 7:3 is ten shares; songs hold seven of them."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Parts and shares — the two-minute drill",
+    "intro": "The moves this chapter pays for: parts ÷ total, match the shared bar, hold the age gap. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l02-d1",
+        "format": "duel",
+        "prompt": "₹90 shared 2:1. The bigger share is…",
+        "answer": { "value": 60, "display": "₹60" },
+        "verify": { "type": "equals", "value": 60 },
+        "options": [
+          { "label": "₹45", "value": 45, "misconception": "RECIPE-AMOUNT-CONFUSION", "note": "Two people became two halves — the recipe says three parts of ₹30." },
+          { "label": "₹60", "value": 60, "correct": true, "note": "Three parts of ₹30; the bigger share holds two." }
+        ]
+      },
+      {
+        "id": "l02-d2",
+        "format": "duel",
+        "prompt": "3:4 with a total of 35. The '3' side gets…",
+        "answer": { "value": 15, "display": "15" },
+        "verify": { "type": "equals", "value": 15 },
+        "options": [
+          { "label": "21", "value": 21, "misconception": "BASE-ERROR", "note": "21 is the '4' side — read which side the question asked for." },
+          { "label": "15", "value": 15, "correct": true, "note": "Seven parts of 5; the '3' side holds three: 15." }
+        ]
+      },
+      {
+        "id": "l02-d3",
+        "format": "duel",
+        "prompt": "A:B = 2:3 and B:C = 4:5. Then A:B:C =",
+        "answer": { "value": 15, "display": "8:12:15" },
+        "verify": { "type": "ratio_scale", "pair": [4, 5], "match": 12 },
+        "options": [
+          { "label": "2:3:5", "value": 5, "misconception": "PART-ADD", "note": "B was pasted at two different sizes. Make B match: first ratio ×4 → 8:12; second ×3 → 12:15." },
+          { "label": "8:12:15", "value": 15, "correct": true, "note": "B stretched to 12 in both pictures, then read across." }
+        ]
+      },
+      {
+        "id": "l02-d4",
+        "format": "duel",
+        "prompt": "Boys:girls = 5:4 in a class of 27. The girls number…",
+        "answer": { "value": 12, "display": "12" },
+        "verify": { "type": "equals", "value": 12 },
+        "options": [
+          { "label": "15", "value": 15, "misconception": "BASE-ERROR", "note": "15 is the boys — five parts of 3; the girls hold four parts: 12." },
+          { "label": "12", "value": 12, "correct": true, "note": "Nine parts of 3; girls hold four: 12." }
+        ]
+      },
+      {
+        "id": "l02-d5",
+        "format": "duel",
+        "prompt": "₹840 shared 3:4. The '4' side receives…",
+        "answer": { "value": 480, "display": "₹480" },
+        "verify": { "type": "equals", "value": 480 },
+        "options": [
+          { "label": "₹420", "value": 420, "misconception": "RECIPE-AMOUNT-CONFUSION", "note": "Halves again — the recipe says seven parts of ₹120, and the '4' side holds four: ₹480." },
+          { "label": "₹480", "value": 480, "correct": true, "note": "Seven parts of ₹120; four parts = ₹480." }
+        ]
+      },
+      {
+        "id": "l02-d6",
+        "format": "duel",
+        "prompt": "Two sisters are 6:5 in age today; in 7 years they will be 7:6. The elder is…",
+        "answer": { "value": 42, "display": "42" },
+        "verify": { "type": "equals", "value": 42 },
+        "options": [
+          { "label": "30", "value": 30, "misconception": "ONE-STEP-STOP", "note": "k = 5 uses only the first ratio — later they would be 37:32, not 7:6. The gap (7 years) pins k = 7 → 42 and 35 → later 49:42 = 7:6 ✓." },
+          { "label": "42", "value": 42, "correct": true, "note": "The gap is one part both times: k = 7 → 42 and 35; in 7 years, 49:42 = 7:6 ✓." }
+        ]
+      }
+    ]
+  }
+}
