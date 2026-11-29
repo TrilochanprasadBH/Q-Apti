@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "number": 10,
+    "slug": "compound",
+    "title": "Compound is successive change",
+    "idea": "CI compounds the base; SI keeps it fixed. The gap is interest on interest.",
+    "prereq_note": "Assumes Lesson 04: change is a scale factor — this chapter is that lesson wearing a bank.",
+    "widgets": ["bankgrowth", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Two bank accounts, ₹1,000 each, both at 10% a year. One pays **simple** interest — the same ₹100 every year, forever. The other pays **compound** interest. Watch year two."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "bankgrowth",
+          "id": "bg-main",
+          "principal": 1000,
+          "rate": 10,
+          "caption": "Drag the years. Year 1 agrees; year 2 is where they part ways."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Year 1: both accounts reach ₹1,100 — no disagreement yet. Year 2 is the fork: simple adds another flat ₹100 → 1,200; compound adds 10% **of 1,100** → 1,210. The extra ₹10 is year one's interest earning interest of its own. That ₹10 is the entire chapter."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-1331",
+        "question": "₹1,000 at 10% compound. After 3 years the account holds…",
+        "options": [
+          {
+            "label": "₹1,300",
+            "correct": false,
+            "note": "Flat ₹100s — but year 3's interest is 10% of 1,210: ₹121, not ₹100. Pick again."
+          },
+          {
+            "label": "₹1,331",
+            "correct": true,
+            "note": "Right — 1,000 × 1.1³ = 1,331. The interest itself grew twice."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Every year, compound asks *how much is there now?* and takes a tenth of that. Simple never looks — it keeps taxing the original ₹1,000 forever. Compound interest is **successive percentage change** (lesson 04) with a bank teller's costume; simple interest is a straight line pretending to be one."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "simple interest (SI)",
+        "definition": "flat interest on the original principal only: total = P × (1 + n r/100). The base never grows — year 100 looks exactly like year 1."
+      },
+      {
+        "kind": "term",
+        "term": "compound interest (CI)",
+        "definition": "interest on whatever is there at each compounding: total = P × (1 + r/100)ⁿ. The base grows every cycle — the scale-factor chain with a fixed step."
+      },
+      {
+        "kind": "prose",
+        "text": "So CI is not a new formula at all. It is (1 + r/100) applied n times — lesson 04's chain, now with equal steps. And the two-year CI − SI gap falls straight out of expanding the square: P(1 + r/100)² = P(1 + 2r/100 + **r²/10000**) — the last term is the gap, and it is why compound always wins from year 2 on."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Check the gap formula against the widget: 1,000 × (0.1)² = **₹10** — exactly the sliver year 2 produced. Derived, not memorized: the r² term in the expansion *is* the interest-on-interest."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l10-f-ci"
+      },
+      {
+        "kind": "formula",
+        "anchor": "l10-f-gap"
+      },
+      {
+        "kind": "prose",
+        "text": "Compounding MORE OFTEN at a smaller step: 10% a year compounded half-yearly is 5% per half-year, twice — ×1.05 ×1.05 = ×1.1025, which beats one ×1.10. More steps of smaller size win, because each step acts on everything the previous steps built. The limit of infinitely many tiny steps is called continuous compounding — out of scope here, and honest to say so."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l10-f-ci",
+      "formula": "A = P × (1 + r/100)ⁿ",
+      "plain": "Successive change with a fixed step — the base compounds every cycle. 1,000 at 10% for 2 years → 1,000 × 1.1² = 1,210.",
+      "goto": "bg-main"
+    },
+    {
+      "id": "l10-f-gap",
+      "formula": "CI − SI (2 yrs) = P × (r/100)²",
+      "plain": "The r² term of the expansion — interest on interest. 1,000 at 10% → ₹10.",
+      "goto": "bg-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "the bank pair",
+      "text": "₹1,000 at 10%: simple vs compound, 2 years. CI's advantage…",
+      "answer": { "value": 10, "display": "₹10" },
+      "verify": { "type": "ci_si_gap_2y", "principal": 1000, "rate": 10 },
+      "wrong_note": "₹0 — 'same rate, same money' misses the base shift: SI's base is frozen at 1,000; CI's is 1,100 in year two."
+    },
+    {
+      "label": "the town, compounding",
+      "text": "A town of 8,000 grows 5% a year. After two years it is home to…",
+      "answer": { "value": 8820, "display": "8,820 people" },
+      "verify": { "type": "ci_amount", "principal": 8000, "rate": 5, "years": 2 },
+      "wrong_note": "8,800 is the flat pair of 5%s — population compounds its base: 8,000 × 1.05²."
+    },
+    {
+      "label": "the machine, shrinking",
+      "text": "A ₹10,000 machine loses 10% of its value each year. After two years it is worth…",
+      "answer": { "value": 8100, "display": "₹8,100" },
+      "verify": { "type": "ci_amount", "principal": 10000, "rate": -10, "years": 2 },
+      "wrong_note": "₹8,000 — flat 10%s. Depreciation is compound too: ×0.9 ×0.9, the base shrinking each year."
+    },
+    {
+      "label": "half-yearly steps",
+      "text": "₹1,000 at 10% a year, compounded half-yearly, for one year…",
+      "answer": { "value": 1102.5, "display": "₹1,102.50" },
+      "verify": { "type": "ci_amount", "principal": 1000, "rate": 5, "years": 2 },
+      "wrong_note": "₹1,100 is the yearly-compounding answer — halving the step doubles the count: two 5% steps beat one 10% step."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l10-l1-si720",
+      "rung": "L1",
+      "text": "₹2,000 at 12% simple interest for 3 years. The interest earned is…",
+      "answer": { "value": 720, "display": "₹720" },
+      "verify": { "type": "si_interest", "principal": 2000, "rate": 12, "years": 3 },
+      "estimate": "One year pays 12% of 2,000 = 240; three flat years ≈ 720.",
+      "steps": [
+        "Simple interest is flat: P × r/100 per year.",
+        "240 per year.",
+        "3 years: 240 × 3 = ₹720."
+      ],
+      "distractors": [
+        {
+          "label": "₹240",
+          "value": 240,
+          "misconception": "ONE-STEP-STOP",
+          "note": "One year only — the question said three.",
+          "verify": { "type": "si_interest", "principal": 2000, "rate": 12, "years": 1 }
+        }
+      ]
+    },
+    {
+      "id": "l10-l2-ci1500",
+      "rung": "L2",
+      "text": "₹1,500 at 8% compound interest for 2 years. The amount is…",
+      "answer": { "value": 1749.6, "display": "₹1,749.60" },
+      "verify": { "type": "ci_amount", "principal": 1500, "rate": 8, "years": 2 },
+      "estimate": "Flat 16% would give 1,740 — compounding adds a sliver: near 1,750.",
+      "steps": [
+        "×1.08 then ×1.08 — the base grows first.",
+        "1,500 × 1.08 = 1,620; × 1.08 again.",
+        "= ₹1,749.60 (the flat 1,740 plus 1,500 × 0.08² = ₹9.60 of interest on interest)."
+      ],
+      "distractors": [
+        {
+          "label": "₹1,740",
+          "value": 1740,
+          "misconception": "LINEAR-GROWTH",
+          "note": "Flat 8% + 8% on the original — year two's 8% acted on 1,620, not 1,500.",
+          "verify": { "type": "linear", "base": 1500, "factor": 1.16, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l10-l3-findP",
+      "rung": "L3",
+      "text": "A sum at 20% compound interest amounts to ₹7,200 in 2 years. The principal was…",
+      "answer": { "value": 5000, "display": "₹5,000" },
+      "verify": { "type": "find_base", "result": 7200, "factor": 1.44 },
+      "estimate": "7,200 ÷ 1.44 — a bit under 5,000... exactly: 5,000 × 1.44 = 7,200.",
+      "steps": [
+        "7,200 is the AFTER picture: P × 1.20 × 1.20.",
+        "P = 7,200 ÷ 1.44.",
+        "= ₹5,000. Divide by the factor — never shave 20% off the result."
+      ],
+      "distractors": [
+        {
+          "label": "₹5,760",
+          "value": 5760,
+          "misconception": "BASE-ERROR",
+          "note": "7,200 × 0.8 — you shaved the percent off the result; the base is what was multiplied. Divide by 1.44.",
+          "verify": { "type": "scale_chain", "base": 7200, "factors": [0.8] }
+        }
+      ]
+    },
+    {
+      "id": "l10-l4-gap8000",
+      "rung": "L4",
+      "text": "CI − SI on ₹8,000 at 10% for 2 years is…",
+      "answer": { "value": 80, "display": "₹80" },
+      "verify": { "type": "ci_si_gap_2y", "principal": 8000, "rate": 10 },
+      "estimate": "8,000 × (0.1)² — the sliver: 8,000 × 0.01 = 80.",
+      "steps": [
+        "The gap is the r² term of the expansion.",
+        "8,000 × (10/100)².",
+        "= 8,000 × 0.01 = ₹80. Check the long way: CI 9,680 vs SI 9,600 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "₹160",
+          "value": 160,
+          "misconception": "LINEAR-GROWTH",
+          "note": "2r used instead of r² — the gap is the SQUARE term: (0.1)² = 0.01, not 0.02.",
+          "verify": { "type": "linear", "base": 8000, "factor": 0.02, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l10-l4-halfyearly",
+      "rung": "L4",
+      "text": "₹5,000 at 12% a year, compounded half-yearly, for 1 year. The amount is…",
+      "answer": { "value": 5618, "display": "₹5,618" },
+      "verify": { "type": "ci_amount", "principal": 5000, "rate": 6, "years": 2 },
+      "estimate": "Two 6% steps: 5,000 × 1.06 × 1.06 — a little past 5,600.",
+      "steps": [
+        "Half-yearly: the yearly 12% splits into 6% steps, and the year holds two of them.",
+        "5,000 × 1.06 = 5,300; × 1.06 again.",
+        "= ₹5,618 — two small steps beat one big one (5,600)."
+      ],
+      "distractors": [
+        {
+          "label": "₹5,600",
+          "value": 5600,
+          "misconception": "ONE-STEP-STOP",
+          "note": "One yearly step — half-yearly means TWO 6% steps: ×1.06 ×1.06.",
+          "verify": { "type": "ci_amount", "principal": 5000, "rate": 12, "years": 1 }
+        }
+      ]
+    },
+    {
+      "id": "l10-l5-doubling",
+      "rung": "L5",
+      "text": "A sum doubles itself in 4 years at compound interest. The years it needs to become 8 times itself…",
+      "answer": { "value": 12, "display": "12 years" },
+      "verify": { "type": "doubling", "years_per_double": 4, "multiple": 8 },
+      "estimate": "8× is three doublings stacked: 4 → 8 → 12 years.",
+      "steps": [
+        "Doubling is ×2, whatever the rate is: 8 = 2 × 2 × 2.",
+        "Three doublings, four years each.",
+        "3 × 4 = 12 years. Growth counts doublings, never adds flat years."
+      ],
+      "distractors": [
+        {
+          "label": "32 years",
+          "value": 32,
+          "misconception": "LINEAR-GROWTH",
+          "note": "4 × 8 — eight times the money does not need eight times the years: it needs three DOUBLINGS.",
+          "verify": { "type": "linear", "base": 4, "factor": 8, "add": 0 }
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l10-twin-bacteria",
+    "rung": "TWIN",
+    "text": "A bacterial culture doubles every 3 hours. Starting from one tiny count, it reaches 8 times its starting size after…",
+    "answer": { "value": 9, "display": "9 hours" },
+    "verify": { "type": "doubling", "years_per_double": 3, "multiple": 8 },
+    "estimate": "8× is three doublings; each takes 3 hours: near 9.",
+    "steps": [
+      "8× = 2³ — three doublings.",
+      "Each doubling: 3 hours.",
+      "3 × 3 = 9 hours. No bank anywhere in sight — same machine."
+    ],
+    "distractors": [
+      {
+        "label": "24 hours",
+        "value": 24,
+        "misconception": "LINEAR-GROWTH",
+        "note": "3 × 8 — eight times the count does not need eight times the hours: three doublings × 3 hours.",
+        "verify": { "type": "linear", "base": 3, "factor": 8, "add": 0 }
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Flat versus compounding — the two-minute drill",
+    "intro": "The habit this chapter pays for: name the base before every step — frozen (simple) or growing (compound). Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l10-d1",
+        "format": "duel",
+        "prompt": "₹1,000 at 10% SIMPLE, 3 years. The interest:",
+        "answer": { "value": 300, "display": "₹300" },
+        "verify": { "type": "equals", "value": 300 },
+        "options": [
+          { "label": "₹331", "value": 331, "misconception": "BASE-ERROR", "note": "You compounded — the question said simple: the base stays ₹1,000, flat ₹100 per year." },
+          { "label": "₹300", "value": 300, "correct": true, "note": "Three flat ₹100s — the base never moved." }
+        ]
+      },
+      {
+        "id": "l10-d2",
+        "format": "duel",
+        "prompt": "₹1,000 at 10% COMPOUND, 2 years. The amount:",
+        "answer": { "value": 1210, "display": "₹1,210" },
+        "verify": { "type": "equals", "value": 1210 },
+        "options": [
+          { "label": "₹1,200", "value": 1200, "misconception": "LINEAR-GROWTH", "note": "Flat ₹100s — year two's interest is 10% of 1,100: ₹110." },
+          { "label": "₹1,210", "value": 1210, "correct": true, "note": "1,000 × 1.1² — the fork happens in year two." }
+        ]
+      },
+      {
+        "id": "l10-d3",
+        "format": "duel",
+        "prompt": "CI − SI on ₹4,000 at 10% for 2 years:",
+        "answer": { "value": 40, "display": "₹40" },
+        "verify": { "type": "equals", "value": 40 },
+        "options": [
+          { "label": "₹80", "value": 80, "misconception": "LINEAR-GROWTH", "note": "2r instead of r² — the gap is the SQUARE term: 4,000 × 0.01.", "verify": { "type": "linear", "base": 4000, "factor": 0.02, "add": 0 } },
+          { "label": "₹40", "value": 40, "correct": true, "note": "4,000 × (0.1)² — interest on interest." }
+        ]
+      },
+      {
+        "id": "l10-d4",
+        "format": "duel",
+        "prompt": "A sum doubles in 5 years at CI. Years to reach 4×:",
+        "answer": { "value": 10, "display": "10 years" },
+        "verify": { "type": "equals", "value": 10 },
+        "options": [
+          { "label": "20 years", "value": 20, "misconception": "LINEAR-GROWTH", "note": "4× the money ≠ 4× the time — two doublings: 5 × 2." },
+          { "label": "10 years", "value": 10, "correct": true, "note": "Two doublings, five years each." }
+        ]
+      },
+      {
+        "id": "l10-d5",
+        "format": "duel",
+        "prompt": "₹10,000 becomes ₹12,100 in 2 years at CI. The yearly rate:",
+        "answer": { "value": 10, "display": "10%" },
+        "verify": { "type": "equals", "value": 10 },
+        "options": [
+          { "label": "21%", "value": 21, "misconception": "LINEAR-GROWTH", "note": "That is the TOTAL growth — the yearly factor is √1.21 = 1.10: 10% per year." },
+          { "label": "10%", "value": 10, "correct": true, "note": "1.10 × 1.10 = 1.21 — the rate is the square root of the two-year factor." }
+        ]
+      },
+      {
+        "id": "l10-d6",
+        "format": "duel",
+        "prompt": "₹1,000 at 10% compounded half-yearly, 1 year:",
+        "answer": { "value": 1102.5, "display": "₹1,102.50" },
+        "verify": { "type": "equals", "value": 1102.5 },
+        "options": [
+          { "label": "₹1,100", "value": 1100, "misconception": "ONE-STEP-STOP", "note": "One yearly step — half-yearly compounds twice: ×1.05 ×1.05." },
+          { "label": "₹1,102.50", "value": 1102.5, "correct": true, "note": "Two 5% steps: 1.05² = 1.1025 — two small steps beat one big one." }
+        ]
+      }
+    ]
+  }
+}

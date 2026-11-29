@@ -64,6 +64,11 @@
     "trap": "A removal is treated as taking only water (or only the added component) — but the tank leaves as a mixture, so every draw takes the CURRENT proportions.",
     "remap": "Watch phase 1 of the tank: the level drops with its colors intact — the concentration never changes during a draw."
   },
+  "LINEAR-GROWTH": {
+    "label": "growth as a straight line",
+    "trap": "Compounding is computed as if the base never moved — flat r% of the ORIGINAL each cycle (simple interest applied to compound questions, flat doublings multiplied by the target multiple).",
+    "remap": "Reopen the two bank bars: compound asks 'how much is there NOW?' before each step — the base grows, so the step sizes grow with it."
+  },
   "LINEAR-REMOVAL": {
     "label": "straight-line removal",
     "trap": "Each replacement is treated as removing a fixed amount of the original liquid, instead of a fixed share of what remains.",

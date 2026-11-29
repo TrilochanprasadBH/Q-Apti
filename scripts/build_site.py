@@ -23,7 +23,7 @@ CSS_SRC = ROOT / "site" / "qa.css"
 DIST = ROOT / "dist"
 
 # concat order for the JS bundle; missing files are skipped until they land
-JS_BUNDLE = ["core.js", "dotgrid.js", "chain.js", "duel.js", "stretchbar.js", "barcutter.js", "barmodel.js", "scaleslider.js", "balancebeam.js", "mixturetank.js", "tankfill.js", "doublenumberline.js", "site.js"]
+JS_BUNDLE = ["core.js", "dotgrid.js", "chain.js", "duel.js", "stretchbar.js", "barcutter.js", "barmodel.js", "scaleslider.js", "balancebeam.js", "mixturetank.js", "tankfill.js", "doublenumberline.js", "bankgrowth.js", "site.js"]
 
 REPO_URL = "https://github.com/TrilochanprasadBH/Q-Apti"
 FAVICON = (

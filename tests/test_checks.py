@@ -167,6 +167,28 @@ class TestEvaluate(unittest.TestCase):
         # speed x 3/4 -> time x 4/3; the extra third is 20 min -> usual 60
         self.assertAlmostEqual(cm.evaluate({"type": "time_inverse", "ratio": 0.75, "extra": 20}), 60)
 
+    def test_ci_amount(self):
+        # 1,000 at 10% for 2 years -> 1,210
+        self.assertAlmostEqual(cm.evaluate({"type": "ci_amount", "principal": 1000, "rate": 10, "years": 2}), 1210)
+        # depreciation is CI with a negative rate: 10,000 losing 10%/yr, 2 years -> 8,100
+        self.assertAlmostEqual(cm.evaluate({"type": "ci_amount", "principal": 10000, "rate": -10, "years": 2}), 8100)
+
+    def test_si_interest(self):
+        # 2,000 at 12% simple for 3 years -> 720
+        self.assertAlmostEqual(cm.evaluate({"type": "si_interest", "principal": 2000, "rate": 12, "years": 3}), 720)
+
+    def test_ci_si_gap_2y(self):
+        # the gap on 1,000 at 10% -> 10, the interest on interest
+        self.assertAlmostEqual(cm.evaluate({"type": "ci_si_gap_2y", "principal": 1000, "rate": 10}), 10)
+
+    def test_doubling(self):
+        # doubles in 4 years -> 8x in 12
+        self.assertAlmostEqual(cm.evaluate({"type": "doubling", "years_per_double": 4, "multiple": 8}), 12)
+
+    def test_rate_from_amount(self):
+        # 10,000 -> 12,100 in 2 years -> 10% per year
+        self.assertAlmostEqual(cm.evaluate({"type": "rate_from_amount", "principal": 10000, "amount": 12100, "years": 2}), 10)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

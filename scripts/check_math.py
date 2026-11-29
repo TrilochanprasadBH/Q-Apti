@@ -148,6 +148,24 @@ def evaluate(spec: dict) -> float:
     if t == "time_inverse":
         # speed x ratio -> time x 1/ratio; the extra time is given
         return float(spec["extra"]) / ((1.0 / float(spec["ratio"])) - 1.0)
+    if t == "ci_amount":
+        # P x (1 + r/100)^n; negative r handles compound depreciation
+        return float(spec["principal"]) * (1.0 + float(spec["rate"]) / 100.0) ** int(spec["years"])
+    if t == "si_interest":
+        # flat interest on the original principal only
+        return float(spec["principal"]) * float(spec["rate"]) / 100.0 * int(spec["years"])
+    if t == "ci_si_gap_2y":
+        # the interest-on-interest gap after two years: P(r/100)^2
+        r = float(spec["rate"]) / 100.0
+        return float(spec["principal"]) * r * r
+    if t == "doubling":
+        # k-fold growth needs log2(k) doublings, years per doubling given
+        import math
+        return float(spec["years_per_double"]) * math.log2(float(spec["multiple"]))
+    if t == "rate_from_amount":
+        # yearly rate from amount, principal, years
+        ratio = float(spec["amount"]) / float(spec["principal"])
+        return (ratio ** (1.0 / int(spec["years"])) - 1.0) * 100.0
     raise ValueError(f"unknown verify type: {t!r}")
 
 

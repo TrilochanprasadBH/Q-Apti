@@ -98,8 +98,8 @@
       "slug": "compound",
       "title": "Compound is successive change",
       "idea": "CI compounds the base; SI keeps it fixed. The gap is interest on interest.",
-      "widgets": ["bankgrowth"],
-      "status": "planned",
+      "widgets": ["bankgrowth", "duel"],
+      "status": "live",
       "free": false
     },
     {
