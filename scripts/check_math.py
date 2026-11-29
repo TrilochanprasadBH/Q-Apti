@@ -121,6 +121,33 @@ def evaluate(spec: dict) -> float:
     if t == "replace_conc":
         # concentration after one removal-and-refill round
         return float(spec["conc"]) * (1.0 - float(spec["remove"]) / float(spec["volume"]))
+    if t == "work_together":
+        # days each worker ALONE needs (negatives = leaks/drains):
+        # together-time = 1 / sum(1/d)
+        total = sum(1.0 / float(d) for d in spec["days"])
+        return 1.0 / total
+    if t == "work_subtract":
+        # together t1, one worker t2 -> the other alone
+        return 1.0 / (1.0 / float(spec["together"]) - 1.0 / float(spec["alone"]))
+    if t == "work_eff":
+        # 'k times as fast' -> the slower worker's time = time x k
+        return float(spec["time"]) * float(spec["times_faster"])
+    if t == "alternate":
+        # alternate-day work, honest day-by-day enumeration
+        a, b = float(spec["a"]), float(spec["b"])
+        done, days, turn = 0.0, 0, "a"
+        while done < 1 - 1e-9:
+            done += 1.0 / (a if turn == "a" else b)
+            days += 1
+            turn = "b" if turn == "a" else "a"
+        return float(days)
+    if t == "avg_speed_same":
+        # equal distances at two speeds -> the harmonic mean
+        a, b = float(spec["a"]), float(spec["b"])
+        return 2 * a * b / (a + b)
+    if t == "time_inverse":
+        # speed x ratio -> time x 1/ratio; the extra time is given
+        return float(spec["extra"]) / ((1.0 / float(spec["ratio"])) - 1.0)
     raise ValueError(f"unknown verify type: {t!r}")
 
 

@@ -381,6 +381,20 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; m
 .mt-milk { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--teal); transition: height 0.55s ease; }
 .mt-water { position: absolute; left: 0; width: 100%; background: #CFE3EA; transition: height 0.55s ease, bottom 0.55s ease; }
 
+/* ---- tankfill ---- */
+.tf-tank { width: 120px; margin: var(--s4) auto var(--s2); }
+.tf-fill { transition: height 0.3s ease; }
+
+/* ---- doublenumberline ---- */
+.dn-row { display: flex; align-items: center; gap: var(--s3); margin: var(--s3) 0; }
+.dn-label { width: 72px; font-size: var(--fs-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+.dn-line { flex: 1; }
+.dn-track { position: relative; height: 12px; border-radius: 999px; background: var(--paper-deep); border: 1px solid var(--line); margin-top: var(--s2); }
+.dn-marker { position: absolute; top: -8px; width: 6px; height: 26px; border-radius: 3px; transition: left 0.22s ease; }
+.dn-marker.dist { background: var(--teal); }
+.dn-marker.time { background: #E08A00; }
+.dn-val { font-family: var(--serif); font-size: 15px; color: var(--ink); min-width: 64px; text-align: right; }
+
 /* ---- guess ---- */
 .guess {
   background: var(--amber-soft); border: 1px solid #EDD9B8;

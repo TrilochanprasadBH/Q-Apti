@@ -141,6 +141,32 @@ class TestEvaluate(unittest.TestCase):
         # 30 L at 40% salt, remove 10, refill -> 40 x (1 - 10/30) = 26.67
         self.assertAlmostEqual(cm.evaluate({"type": "replace_conc", "volume": 30, "conc": 40, "remove": 10}), 40 * 2 / 3, places=4)
 
+    def test_work_together(self):
+        # 12 and 24 alone -> 8 together
+        self.assertAlmostEqual(cm.evaluate({"type": "work_together", "days": [12, 24]}), 8)
+        # a leak counts as a negative worker: 6 filling, 12 draining -> 12
+        self.assertAlmostEqual(cm.evaluate({"type": "work_together", "days": [6, -12]}), 12)
+
+    def test_work_subtract(self):
+        # together 8, A alone 12 -> B alone 24
+        self.assertAlmostEqual(cm.evaluate({"type": "work_subtract", "together": 8, "alone": 12}), 24)
+
+    def test_work_eff(self):
+        # A is 3x as fast and takes 4 days -> B takes 12
+        self.assertAlmostEqual(cm.evaluate({"type": "work_eff", "time": 4, "times_faster": 3}), 12)
+
+    def test_alternate(self):
+        # A 12, B 24, alternating from A -> 16 days, walked honestly
+        self.assertAlmostEqual(cm.evaluate({"type": "alternate", "a": 12, "b": 24}), 16)
+
+    def test_avg_speed_same(self):
+        # same distance up at 30, down at 60 -> 40, never 45
+        self.assertAlmostEqual(cm.evaluate({"type": "avg_speed_same", "a": 30, "b": 60}), 40)
+
+    def test_time_inverse(self):
+        # speed x 3/4 -> time x 4/3; the extra third is 20 min -> usual 60
+        self.assertAlmostEqual(cm.evaluate({"type": "time_inverse", "ratio": 0.75, "extra": 20}), 60)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

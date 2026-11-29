@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "number": 8,
+    "slug": "rates",
+    "title": "'Per' is the whole game",
+    "idea": "A rate is an amount per unit. Rates add, times never do.",
+    "prereq_note": "Mostly a fresh start — but Lesson 04's 'chains multiply' returns when a leak turns a rate negative.",
+    "widgets": ["tankfill", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A tank. One pipe fills it in 12 days working alone. Before anything moves, unpack that sentence: the pipe delivers **1/12 of a tank per day**. 'Finishes in 12 days' was never a fact about days — it is a fact about a rate."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "tankfill",
+          "id": "tf-main",
+          "a_alone": 12,
+          "b_alone": 24,
+          "gate": "guess-together",
+          "caption": "Both flows land in the same tank. Set the pipes, answer the guess, then run a day."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Watch what one day delivered: pipe A put in 1/12, pipe B put in 1/24 — and the tank gained the **sum**, 3/24 = 1/8. Together they need 8 days. Not 36 (times never add), and not 6 (nobody works twice as fast just by having company)."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-together",
+        "gate": "guess-together",
+        "question": "Pipe A alone: 12 days. Pipe B alone: 24 days. Together they finish in…",
+        "options": [
+          {
+            "label": "36 days",
+            "correct": false,
+            "note": "You added the times — 12 + 24. Times never add; rates do. Pick again."
+          },
+          {
+            "label": "8 days",
+            "correct": true,
+            "note": "Right — 1/12 + 1/24 = 3/24 = 1/8 per day: eight days together. Now run the tank."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "One check that never sleeps: the together-time must beat the **fastest** worker alone — 8 < 12 ✓. If your answer were 18, this single check would kill it before you re-did any arithmetic."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "rate",
+        "definition": "an amount per unit of something — per day, per hour, per kilometre. 'A finishes in 12 days' compresses 'A's rate is 1/12 of the job per day'."
+      },
+      {
+        "kind": "prose",
+        "text": "Unpacking is the whole method: rewrite every 'finishes in t days' as 'does **1/t per day**'. Then this entire chapter becomes the fraction arithmetic you already own — the fractions merely wear overalls."
+      },
+      {
+        "kind": "prose",
+        "text": "Turn the leak chip on: a leak that empties a full tank in 12 days has a rate of **−1/12 per day**. The minus sign is the entire trick — negative rates subtract on the same line where positive ones add."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Together: T = 1 ÷ (1/a + 1/b). Derive it, never memorize it: per day the tank gains (1/a + 1/b); T days at that rate must fill exactly one tank, so T × (1/a + 1/b) = 1."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l08-f-together"
+      },
+      {
+        "kind": "prose",
+        "text": "**Reversed:** given together and one worker, the other's rate is the difference. Together 8 days and A alone 12 → B's rate is 1/8 − 1/12 = 1/24 → B alone takes 24 days. Rates subtract exactly where they added."
+      },
+      {
+        "kind": "prose",
+        "text": "Limitation, stated plainly: the sum rule assumes constant rates and one shared job. If the problem says workers **take turns**, do not sum rates across turns — walk the turn order honestly, day by day. The capstone does exactly that, and the last partial day is where the lazy answers die."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l08-f-together",
+      "formula": "T = 1 ÷ (1/a + 1/b)",
+      "plain": "Rates add into the same tank; the together-time is the inverse of the summed rate. 12 and 24 → 1/(1/12 + 1/24) = 8 days.",
+      "goto": "tf-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "two typists",
+      "text": "A types a report in 6 hours, B in 12. Together they finish in…",
+      "answer": { "value": 4, "display": "4 hours" },
+      "verify": { "type": "work_together", "days": [6, 12] },
+      "wrong_note": "9 (the average of the times) and 18 (the sum) both ignore rates — per hour they deliver 1/6 + 1/12 = 1/4: four hours."
+    },
+    {
+      "label": "a pipe and a leak",
+      "text": "A pipe fills a tank in 6 hours; a leak empties the full tank in 12. The tank fills in…",
+      "answer": { "value": 12, "display": "12 hours" },
+      "verify": { "type": "work_together", "days": [6, -12] },
+      "wrong_note": "18 hours added the leak's time as if it helped — the leak SUBTRACTS: 1/6 − 1/12 = 1/12 net → 12 hours."
+    },
+    {
+      "label": "the wall, reversed",
+      "text": "A paints a wall in 10 hours; A and B together take 6 hours. B alone needs…",
+      "answer": { "value": 15, "display": "15 hours" },
+      "verify": { "type": "work_subtract", "together": 6, "alone": 10 },
+      "wrong_note": "16 (10 + 6) added the times again — B's rate is the DIFFERENCE of rates: 1/6 − 1/10 = 1/15 → 15 hours."
+    },
+    {
+      "label": "wages follow the work",
+      "text": "A does a job alone in 10 days, B in 15; they work together until done and split ₹2,500 by contribution. A's share…",
+      "answer": { "value": 1500, "display": "₹1,500" },
+      "verify": { "type": "ratio_share", "total": 2500, "part": 3, "whole_parts": 5 },
+      "wrong_note": "₹1,250 splits the purse by headcount — wages follow WORK, and work follows the rate: 1/10 : 1/15 = 3:2."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l08-l1-threedays",
+      "rung": "L1",
+      "text": "A alone finishes a job in 12 days. In 3 days, A completes…",
+      "answer": { "value": 0.25, "display": "1/4 of the job" },
+      "verify": { "type": "scale_chain", "base": 3, "factors": [0.0833333333] },
+      "estimate": "A quarter of the time gone, so roughly a quarter of the job: near 0.25.",
+      "steps": [
+        "A's rate: 1/12 of the job per day.",
+        "Three days: 3 × 1/12.",
+        "= 3/12 = 1/4 of the job."
+      ],
+      "distractors": [
+        {
+          "label": "4 days' worth",
+          "value": 4,
+          "misconception": "INVERSE-SWAP",
+          "note": "You divided 12 by 3 — the time by the time. Work delivered is rate × days = 3 × 1/12 = 1/4, a fraction, never '4 days'.",
+          "verify": { "type": "linear", "base": 12, "factor": 0.3333333333, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l08-l2-pipes",
+      "rung": "L2",
+      "text": "Pipe A fills a tank in 12 days, pipe B in 24. Together they need…",
+      "answer": { "value": 8, "display": "8 days" },
+      "verify": { "type": "work_together", "days": [12, 24] },
+      "estimate": "Together must beat A's 12 — and cannot reach 6, which would need a second A.",
+      "steps": [
+        "Rates: 1/12 + 1/24 per day.",
+        "Common denominator: 2/24 + 1/24 = 3/24 = 1/8.",
+        "1/8 per day → 8 days. Beats A's 12 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "36 days",
+          "value": 36,
+          "misconception": "RATE-TIME-SWAP",
+          "note": "12 + 24 — times never add. Rates do.",
+          "verify": { "type": "linear", "base": 12, "factor": 1, "add": 24 }
+        },
+        {
+          "label": "6 days",
+          "value": 6,
+          "misconception": "INVERSE-SWAP",
+          "note": "'Two workers halve the time' — only if their rates match. B is half of A; together cannot beat two A's (6).",
+          "verify": { "type": "scale_chain", "base": 12, "factors": [0.5] }
+        }
+      ]
+    },
+    {
+      "id": "l08-l3-reverse",
+      "rung": "L3",
+      "text": "A and B together finish in 8 days. A alone takes 12. B alone takes…",
+      "answer": { "value": 24, "display": "24 days" },
+      "verify": { "type": "work_subtract", "together": 8, "alone": 12 },
+      "estimate": "B must be slower than A (else together would beat 8 by more) — expect something above 12.",
+      "steps": [
+        "Together rate: 1/8 per day. A's rate: 1/12.",
+        "B's rate is the difference: 1/8 − 1/12 = 3/24 − 2/24 = 1/24.",
+        "1/24 per day → B alone: 24 days."
+      ],
+      "distractors": [
+        {
+          "label": "20 days",
+          "value": 20,
+          "misconception": "RATE-TIME-SWAP",
+          "note": "12 + 8 — times never add or subtract. RATES are what combine: 1/8 − 1/12 = 1/24 → 24 days.",
+          "verify": { "type": "linear", "base": 12, "factor": 1, "add": 8 }
+        }
+      ]
+    },
+    {
+      "id": "l08-l4-leak",
+      "rung": "L4",
+      "text": "A pipe fills a tank in 6 hours; a leak empties the full tank in 12 hours. With both open, the tank fills in…",
+      "answer": { "value": 12, "display": "12 hours" },
+      "verify": { "type": "work_together", "days": [6, -12] },
+      "estimate": "The leak halves the inflow's rate (−1/12 against 1/6): expect roughly double the pipe's alone-time — near 12.",
+      "steps": [
+        "Pipe: +1/6 per hour. Leak: −1/12 per hour.",
+        "Net: 1/6 − 1/12 = 2/12 − 1/12 = 1/12.",
+        "1/12 per hour → 12 hours to fill."
+      ],
+      "distractors": [
+        {
+          "label": "18 hours",
+          "value": 18,
+          "misconception": "RATE-TIME-SWAP",
+          "note": "6 + 12 — you added the leak's time as if it helped. The leak's rate carries a minus sign.",
+          "verify": { "type": "linear", "base": 6, "factor": 1, "add": 12 }
+        }
+      ]
+    },
+    {
+      "id": "l08-l4-efficiency",
+      "rung": "L4",
+      "text": "A is 3 times as fast as B, and A alone finishes the job in 4 days. B alone needs…",
+      "answer": { "value": 12, "display": "12 days" },
+      "verify": { "type": "work_eff", "time": 4, "times_faster": 3 },
+      "estimate": "Three times slower means three times the time: near 12.",
+      "steps": [
+        "Rates: A = 3 × B. So if A needs 4 days, A's rate is 1/4 and B's is 1/12.",
+        "Rate and time are inverses: B's time = 3 × A's time.",
+        "3 × 4 = 12 days."
+      ],
+      "distractors": [
+        {
+          "label": "1.33 days",
+          "value": 1.33,
+          "misconception": "INVERSE-SWAP",
+          "note": "You divided the time by 3 — 'three times as FAST' means one-third the RATE, which is three times the TIME.",
+          "verify": { "type": "linear", "base": 4, "factor": 0.3333333333, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l08-l5-alternate",
+      "rung": "L5",
+      "text": "A alone takes 12 days, B alone 24. They work on ALTERNATE days, A first. The job finishes on day…",
+      "answer": { "value": 16, "display": "16" },
+      "verify": { "type": "alternate", "a": 12, "b": 24 },
+      "estimate": "A two-day block does 1/12 + 1/24 = 1/8 — so roughly 8 blocks ≈ 16 days, and the partial block must be walked, not rounded.",
+      "steps": [
+        "A two-day block delivers 1/12 + 1/24 = 1/8 of the job.",
+        "Seven full blocks = 14 days, 7/8 done.",
+        "Day 15 (A): +1/12 → 23/24. Day 16 (B): +1/24 → done. Sixteen days — the last partial block, enumerated honestly."
+      ],
+      "distractors": [
+        {
+          "label": "8 days — same as together",
+          "value": 8,
+          "misconception": "BLOCK-ROUNDING",
+          "note": "Alternating is NOT working simultaneously — each works half the days. Two-day blocks put you near 16, and the walk through days 15–16 lands exactly there."
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l08-twin-printers",
+    "rung": "TWIN",
+    "text": "One printer covers a poster wall in 2 hours; a second needs 3 hours. Both running together finish the wall in…",
+    "answer": { "value": 1.2, "display": "1.2 hours — 1 h 12 min" },
+    "verify": { "type": "work_together", "days": [2, 3] },
+    "estimate": "Together must beat 2 hours — and the slower printer caps the gain: expect something between 1 and 2.",
+    "steps": [
+      "Rates: 1/2 + 1/3 of the wall per hour.",
+      "Common denominator: 3/6 + 2/6 = 5/6 per hour.",
+      "6/5 hours = 1.2 h — one wall, two rates, no tanks anywhere in sight."
+    ],
+    "distractors": [
+      {
+        "label": "2.5 hours",
+        "value": 2.5,
+        "misconception": "AVG-OF-AVG",
+        "note": "The average of 2 and 3 — times never average either. Rates add: 1/2 + 1/3 = 5/6 per hour."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Rates, not times — the two-minute drill",
+    "intro": "The habit this chapter pays for: hear 'finishes in t', unpack 1/t, add the rates — and check that together beats the best single. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l08-d1",
+        "format": "duel",
+        "prompt": "A alone: 12 days. B alone: 24 days. Together:",
+        "answer": { "value": 8, "display": "8 days" },
+        "verify": { "type": "equals", "value": 8 },
+        "options": [
+          { "label": "36 days", "value": 36, "misconception": "RATE-TIME-SWAP", "note": "12 + 24 — times never add; rates do: 1/12 + 1/24 = 1/8." },
+          { "label": "8 days", "value": 8, "correct": true, "note": "1/8 per day — and 8 beats A's 12, as it must." }
+        ]
+      },
+      {
+        "id": "l08-d2",
+        "format": "duel",
+        "prompt": "A alone: 6 hours. B alone: 6 hours. Together:",
+        "answer": { "value": 3, "display": "3 hours" },
+        "verify": { "type": "equals", "value": 3 },
+        "options": [
+          { "label": "12 hours", "value": 12, "misconception": "RATE-TIME-SWAP", "note": "6 + 6 — equal pipes double the rate, so they HALVE the time: 1/6 + 1/6 = 1/3 → 3 hours." },
+          { "label": "3 hours", "value": 3, "correct": true, "note": "Equal rates double: two-thirds... two sixths = one third per hour → 3." }
+        ]
+      },
+      {
+        "id": "l08-d3",
+        "format": "duel",
+        "prompt": "Together: 8 days. A alone: 12 days. B alone:",
+        "answer": { "value": 24, "display": "24 days" },
+        "verify": { "type": "equals", "value": 24 },
+        "options": [
+          { "label": "4 days", "value": 4, "misconception": "RATE-TIME-SWAP", "note": "12 − 8 — times never subtract. Rates do: 1/8 − 1/12 = 1/24." },
+          { "label": "24 days", "value": 24, "correct": true, "note": "B's rate is the leftover: 1/8 − 1/12 = 1/24 per day." }
+        ]
+      },
+      {
+        "id": "l08-d4",
+        "format": "duel",
+        "prompt": "Pipe fills in 6 h; leak empties the full tank in 12 h. Net time to fill:",
+        "answer": { "value": 12, "display": "12 hours" },
+        "verify": { "type": "equals", "value": 12 },
+        "options": [
+          { "label": "18 hours", "value": 18, "misconception": "RATE-TIME-SWAP", "note": "6 + 12 — the leak's rate is negative; it SUBTRACTS: 1/6 − 1/12 = 1/12." },
+          { "label": "12 hours", "value": 12, "correct": true, "note": "Net rate 1/12 per hour — the leak halves the inflow." }
+        ]
+      },
+      {
+        "id": "l08-d5",
+        "format": "duel",
+        "prompt": "A is twice as fast as B; A alone takes 5 days. B alone:",
+        "answer": { "value": 10, "display": "10 days" },
+        "verify": { "type": "equals", "value": 10 },
+        "options": [
+          { "label": "2.5 days", "value": 2.5, "misconception": "INVERSE-SWAP", "note": "You halved the time — half the RATE means DOUBLE the time.", "verify": { "type": "linear", "base": 5, "factor": 0.5, "add": 0 } },
+          { "label": "10 days", "value": 10, "correct": true, "note": "Rate and time are inverses: B's time = 2 × A's." }
+        ]
+      },
+      {
+        "id": "l08-d6",
+        "format": "duel",
+        "prompt": "A (10 days alone) and B (20 days alone) finish a job together and split ₹3,000 by work done. A's share:",
+        "answer": { "value": 2000, "display": "₹2,000" },
+        "verify": { "type": "equals", "value": 2000 },
+        "options": [
+          { "label": "₹1,500", "value": 1500, "misconception": "BASE-ERROR", "note": "You split the purse, not the work — wages follow work done, and work follows the rate: 1/10 : 1/20 = 2:1." },
+          { "label": "₹2,000", "value": 2000, "correct": true, "note": "Rates 2:1 → A holds two of three parts: ₹2,000." }
+        ]
+      }
+    ]
+  }
+}

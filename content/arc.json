@@ -81,7 +81,7 @@
       "title": "'Per' is the whole game",
       "idea": "A rate is an amount per unit. Rates add, times never do.",
       "widgets": ["tankfill", "duel"],
-      "status": "planned",
+      "status": "live",
       "free": false
     },
     {
