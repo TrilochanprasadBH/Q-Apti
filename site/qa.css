@@ -274,6 +274,32 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
 .sb-add:hover:not(:disabled) { border-color: var(--amber); background: var(--amber-soft); }
 .sb-mul { background: var(--teal); color: #fff; border-color: var(--teal); }
 .sb-mul:hover:not(:disabled) { background: var(--teal-deep); }
+
+/* ---- barcutter ---- */
+.bc-bar { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.bc-group { display: flex; gap: 3px; padding: 5px; border: 1.5px dashed var(--line); border-radius: 10px; }
+.bc-group.taken { border-color: var(--amber); border-style: solid; }
+.bc-blk { width: 22px; height: 22px; border-radius: 5px; background: #C9DFD6; transition: background 0.18s ease; }
+.bc-blk.taken { background: #E08A00; }
+.bc-frac { text-align: center; margin: 12px 0 0; }
+.bc-big { font-family: var(--serif); font-size: 30px; color: var(--ink); }
+.bc-slash { color: var(--muted); padding: 0 2px; }
+.bc-eq {
+  display: inline-block; margin-left: 10px; font-size: 15px; color: var(--teal-deep);
+  background: var(--teal-soft); border-radius: 999px; padding: 4px 12px; font-weight: 600;
+}
+
+/* ---- barmodel ---- */
+.bm-rows { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 8px; }
+.bm-row { display: flex; align-items: center; gap: 10px; }
+.bm-label { width: 72px; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+.bm-barwrap { flex: 1; }
+.bm-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; transition: width 0.3s ease; }
+.bm-seg { flex: 1; border-right: 1px solid rgba(255, 255, 255, 0.55); }
+.bm-seg:last-child { border-right: none; }
+.bm-a { background: var(--teal); }
+.bm-b { background: #E08A00; }
+.bm-val { font-family: var(--serif); font-size: 16px; color: var(--ink); min-width: 96px; }
 .dg-step { background: var(--paper-deep); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 240px; }
 .dg-step.locked { opacity: 0.55; }
 .dg-step-label { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }

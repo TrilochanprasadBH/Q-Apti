@@ -95,6 +95,13 @@ Verify types understood by `scripts/check_math.py`:
 | `sum` | `sum(terms)` | mental-math items |
 | `linear` | `base × factor + add` | derived ×9 (10n − n) |
 | `series_quad` | `last + step + grow` | series items where the step itself grows |
+| `frac_of` | `part ÷ whole` | fraction-valued answers (as a decimal) |
+| `diff` | `from − minus` | fraction differences |
+| `ratio_share` | `total × part ÷ whole_parts` | one member's amount from a ratio |
+| `age_ratio` | solves a:b now, c:d later | age-ratio items |
+| `ratio_scale` | rescales a pair to a matched term | combining ratios |
+| `ratio_from_diff` | `(total + diff)/(total − diff)` | share-with-a-gap items |
+| `ratio_savings` | equal-savings incomes | income/spend ratio items |
 
 A new structure gets a new type, with a test in `tests/test_checks.py`.
 

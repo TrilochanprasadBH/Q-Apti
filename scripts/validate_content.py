@@ -25,7 +25,7 @@ LESSONS = CONTENT / "lessons"
 
 # Keep in sync with QA.register(...) calls in widgets/src/*.js.
 # build_site.py renders unknown kinds as errors; this list is the earlier gate.
-KNOWN_WIDGETS = {"dotgrid-chain", "dotgrid-percent", "chain", "duel", "estimate", "stretchbar"}
+KNOWN_WIDGETS = {"dotgrid-chain", "dotgrid-percent", "chain", "duel", "estimate", "stretchbar", "barcutter", "barmodel"}
 RUNGS = {"L1", "L2", "L3", "L4", "L5", "TWIN"}
 BEATS = ("experience", "naming", "generalize", "costumes", "examples", "twin", "drill")
 SLUG_RE = re.compile(r"^[a-z0-9-]+$")

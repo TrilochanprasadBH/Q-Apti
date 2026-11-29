@@ -1,0 +1,402 @@
+{
+  "meta": {
+    "number": 1,
+    "slug": "fractions",
+    "title": "Fractions are sharing",
+    "idea": "A fraction names two things at once: how many shares you hold, and how big each share is.",
+    "prereq_note": "Assumes Lesson 00's habit — estimate before you compute. Nothing else.",
+    "widgets": ["barcutter", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A chocolate bar: twelve blocks. Fractions are about sharing it — and the two numbers in a fraction each answer one question: **how many shares do you hold?** and **how big is each share?**"
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "barcutter",
+          "id": "cutter-main",
+          "blocks": 12,
+          "cuts": [2, 3, 4, 6],
+          "default_cut": 4,
+          "caption": "Cut the bar into shares, then take some. Watch the two names of the same amount."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "With four shares and three taken, you hold nine blocks. The fraction 3/4 says it in **shares**: three of four. The fraction 9/12 says it in **blocks**: nine of twelve. Two names, one amount of chocolate."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-equiv",
+        "question": "Which is more: 3/4 or 9/12?",
+        "options": [
+          {
+            "label": "9/12 — it has a 9",
+            "correct": false,
+            "note": "The 9 counts blocks; the 3 counts shares. Different questions, same amount of chocolate. Pick again."
+          },
+          {
+            "label": "the same amount",
+            "correct": true,
+            "note": "Right — nine blocks of twelve and three shares of four are the same chocolate, named twice."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Equivalence is not a rule to memorize. It is the discovery that two descriptions point at the same blocks. Once you *see* the blocks, 'simplifying' becomes renaming, and comparing fractions becomes comparing amounts."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "numerator",
+        "definition": "how many shares you hold — the top number. In 3/4, you hold three shares."
+      },
+      {
+        "kind": "term",
+        "term": "denominator",
+        "definition": "how big each share is, written as the number of equal shares in the whole — the bottom number. A bigger denominator means a SMALLER share: the bar is cut into more pieces."
+      },
+      {
+        "kind": "prose",
+        "text": "A fraction is also a **division**: 3/4 says 'three shared by four' — 3 ÷ 4 = 0.75 of a bar. And it is the seed of a ratio: three taken out of four total. Fraction, division, ratio — one idea, three costumes. Lesson 02 crosses that bridge fully."
+      },
+      {
+        "kind": "prose",
+        "text": "And 'of' means **multiply**, carried straight over from sharing: 3/4 of 20 means cut 20 into fourths (5 each) and take three — 15. The operation is always: × the fraction."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Comparing fractions without a common denominator — the **gap trick**, derived. 4/7 vs 5/9: each misses its whole by a gap. 4/7 misses by 3/7; 5/9 misses by 4/9. Compare the gaps: 3/7 vs 4/9 — cross-multiply, 3 × 9 = 27 against 4 × 7 = 28. The first gap is smaller, so **4/7 is bigger**. (Check by the standard route: 4 × 9 = 36 > 5 × 7 = 35 — same verdict.)"
+      },
+      {
+        "kind": "formula",
+        "anchor": "l01-f-gap"
+      },
+      {
+        "kind": "prose",
+        "text": "Limitation, stated where the trick is born: the gap trick shines when fractions sit close together. Far-apart fractions don't deserve it — ballpark them instead (1/8 is a sliver, 5/9 is about half). Every trick has a home; know its address."
+      },
+      {
+        "kind": "prose",
+        "text": "And one rule with no exception: **fractions with different denominators never add or subtract directly.** Shares of different sizes don't combine — rename both to the same share size first, always."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l01-f-gap",
+      "formula": "bigger fraction = smaller gap to the whole",
+      "plain": "4/7 misses its whole by 3/7; 5/9 misses by 4/9. Cross-multiply the gaps: 27 vs 28 — the smaller gap wins, so 4/7 is bigger.",
+      "goto": "cutter-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "a pizza, re-cut",
+      "text": "You ate 6 slices of an 8-slice pizza. A friend ate 3 slices of a 4-slice pizza. Who ate more?",
+      "answer": { "value": 0.75, "display": "the same — 6/8 = 3/4 of a pizza" },
+      "verify": { "type": "frac_of", "part": 6, "whole": 8 },
+      "wrong_note": "6 slices vs 3 — you compared slice counts, not amounts. Slices come in different sizes; fractions compare shares of the whole."
+    },
+    {
+      "label": "a day, shared",
+      "text": "You sleep 8 hours of a 24-hour day. The fraction of the day, in lowest terms, is…",
+      "answer": { "value": 0.3333, "display": "1/3 of the day" },
+      "verify": { "type": "frac_of", "part": 8, "whole": 24 },
+      "wrong_note": "8/24 unreduced is true but unfinished — three shares of eight: 8/24 = 1/3. Renaming is free; do it."
+    },
+    {
+      "label": "the salary split",
+      "text": "Rent takes 2/5 of a ₹30,000 salary; food takes 3/10. What remains is…",
+      "answer": { "value": 9000, "display": "₹9,000" },
+      "verify": { "type": "scale_chain", "base": 30000, "factors": [0.3] },
+      "chain_labels": ["the remaining 3/10"],
+      "unit": "₹",
+      "wrong_note": "2/5 + 3/10 = 5/15? Never — **CROSS-ADD**. Rename to tenths first: 4/10 + 3/10 = 7/10 spent, 3/10 remains."
+    },
+    {
+      "label": "a route, part-run",
+      "text": "You have run 3/8 of a 16 km route. The distance covered is…",
+      "answer": { "value": 6, "display": "6 km" },
+      "verify": { "type": "scale_chain", "base": 16, "factors": [0.375] },
+      "chain_labels": ["3/8 of it"],
+      "suffix": "km",
+      "wrong_note": "8 km — the denominator walked into the answer (**DIGIT-PLAY**). An eighth of 16 is 2 km; three of them make 6."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l01-l1-of20",
+      "rung": "L1",
+      "text": "3/4 of 20 is…",
+      "answer": { "value": 15, "display": "15" },
+      "verify": { "type": "scale_chain", "base": 20, "factors": [0.75] },
+      "estimate": "Half of 20 is 10; three quarters is a bit more than half — between 10 and 20, closer to 15.",
+      "steps": [
+        "Cut 20 into fourths: each share is 5.",
+        "Take three shares: 3 × 5 = 15.",
+        "Same thing as 20 × 3/4 — 'of' means multiply."
+      ],
+      "distractors": [
+        {
+          "label": "12",
+          "value": 12,
+          "misconception": "DIGIT-PLAY",
+          "note": "3 × 4 = 12 is digit play. The fraction's numbers count shares, not the answer: 20 × 3/4 = 15.",
+          "verify": { "type": "linear", "base": 3, "factor": 4, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l01-l1-sharesize",
+      "rung": "L1",
+      "text": "Which is bigger: 1/8 or 1/12?",
+      "answer": { "value": 0.125, "display": "1/8 — the smaller share" },
+      "verify": { "type": "frac_of", "part": 1, "whole": 8 },
+      "estimate": "A bar cut into 8 has bigger pieces than one cut into 12 — no arithmetic needed.",
+      "steps": [
+        "Both hold ONE share — so the question is only about share size.",
+        "An eighth of a bar is bigger than a twelfth of it: fewer cuts, bigger pieces.",
+        "Bigger denominator, smaller share — always."
+      ],
+      "distractors": [
+        {
+          "label": "1/12 — 12 is bigger",
+          "value": 0.0833,
+          "misconception": "DIGIT-PLAY",
+          "note": "The denominator counts pieces, not size — more pieces means smaller shares.",
+          "verify": { "type": "frac_of", "part": 1, "whole": 12 }
+        }
+      ]
+    },
+    {
+      "id": "l01-l2-stock",
+      "rung": "L2",
+      "text": "A shop sells 2/3 of its stock on day one, and 3/4 of what remains on day two. The fraction of the ORIGINAL stock left after day two is…",
+      "answer": { "value": 0.0833, "display": "1/12 of the original" },
+      "verify": { "type": "scale_chain", "base": 1, "factors": [0.3333333333, 0.25] },
+      "estimate": "Day two chews up three quarters of an already-small remainder — the leftover is well under a tenth of the original.",
+      "steps": [
+        "Day one leaves 1 − 2/3 = 1/3 of the stock.",
+        "Day two sells 3/4 OF THAT: 1/3 × 3/4 = 1/4 of the original goes; 1/3 × 1/4 = 1/12 stays.",
+        "Check: 1/3 × 1/4 = 1/12 ≈ 0.083 — about 8% of the original."
+      ],
+      "distractors": [
+        {
+          "label": "1/4",
+          "value": 0.25,
+          "misconception": "BASE-ERROR",
+          "note": "You subtracted 3/4 from the whole. 'Of what remains' — the 3/4 acted on the 1/3 left after day one, not on the original. Name the base before every 'of'."
+        }
+      ]
+    },
+    {
+      "id": "l01-l2-salary",
+      "rung": "L2",
+      "text": "A person spends 2/5 of their salary on rent and 3/10 on food; ₹6,000 remains. The salary is…",
+      "answer": { "value": 20000, "display": "₹20,000" },
+      "verify": { "type": "find_base", "result": 6000, "factor": 0.3 },
+      "estimate": "₹6,000 is three tenths → one tenth is ₹2,000 → ten tenths is ₹20,000.",
+      "steps": [
+        "Rename to tenths: rent 4/10, food 3/10.",
+        "Remains: 10/10 − 4/10 − 3/10 = 3/10 of the salary.",
+        "3/10 of the salary = ₹6,000 → salary = 6,000 ÷ 0.3 = ₹20,000."
+      ],
+      "distractors": [
+        {
+          "label": "₹9,000",
+          "value": 9000,
+          "misconception": "CROSS-ADD",
+          "note": "2/5 + 3/10 added across denominators (5/15?) — rename first: 7/10 spent, 3/10 left, and 6,000 ÷ 3/10 = 20,000."
+        }
+      ]
+    },
+    {
+      "id": "l01-l3-reverse",
+      "rung": "L3",
+      "text": "3/4 of what number is 15?",
+      "answer": { "value": 20, "display": "20" },
+      "verify": { "type": "find_base", "result": 15, "factor": 0.75 },
+      "estimate": "15 is three quarters, so a quarter is about 5 — four quarters land near 20.",
+      "steps": [
+        "15 is the AFTER picture — three quarters of something.",
+        "One quarter = 15 ÷ 3 = 5.",
+        "Four quarters = 20. Same as 15 ÷ 3/4."
+      ],
+      "distractors": [
+        {
+          "label": "11.25",
+          "value": 11.25,
+          "misconception": "BASE-ERROR",
+          "note": "You took three quarters OF the result. The question hands you the after-picture — divide instead.",
+          "verify": { "type": "scale_chain", "base": 15, "factors": [0.75] }
+        },
+        {
+          "label": "45",
+          "value": 45,
+          "misconception": "BASE-ERROR",
+          "note": "15 × 3 — the 4 (the share size) was ignored. Dividing by 3/4 means multiplying by 4/3: 15 × 4/3 = 20.",
+          "verify": { "type": "linear", "base": 15, "factor": 3, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l01-l4-tank",
+      "rung": "L4",
+      "text": "A tank is 2/5 full. Water is added until it is 3/4 full. The fraction of the tank's capacity added is…",
+      "answer": { "value": 0.35, "display": "7/20 of the tank" },
+      "verify": { "type": "diff", "from": 0.75, "minus": 0.4 },
+      "estimate": "From a bit under half to three quarters — the added slice is a bit more than a quarter of the tank.",
+      "steps": [
+        "Rename to twentieths: 2/5 = 8/20, and 3/4 = 15/20.",
+        "Shares of the same size now subtract cleanly: 15/20 − 8/20 = 7/20.",
+        "Check: 0.4 + 0.35 = 0.75 — the tank lands exactly at three quarters."
+      ],
+      "distractors": [
+        {
+          "label": "1/4",
+          "value": 0.25,
+          "misconception": "CROSS-ADD",
+          "note": "Numerators subtracted, denominators kept (3 − 2)/4. Shares of different sizes never subtract — rename to twentieths: 7/20."
+        }
+      ]
+    },
+    {
+      "id": "l01-l5-journey",
+      "rung": "L5",
+      "text": "On a journey, 3/8 of the distance is by train, 1/4 by bus, and the last 15 km on foot. The total distance is…",
+      "answer": { "value": 40, "display": "40 km" },
+      "verify": { "type": "find_base", "result": 15, "factor": 0.375 },
+      "estimate": "15 km is three eighths → one eighth is 5 km → eight eighths ≈ 40 km.",
+      "steps": [
+        "Rename to eighths: train 3/8, bus 2/8 → five eighths travelled.",
+        "On foot: the remaining 3/8, and it is 15 km.",
+        "One eighth = 5 km → the journey = 8 × 5 = 40 km."
+      ],
+      "distractors": [
+        {
+          "label": "24 km",
+          "value": 24,
+          "misconception": "BASE-ERROR",
+          "note": "15 ÷ 5/8 = 24 — you divided by the TRAVELLED fraction. The 15 km on foot is what remains: 3/8.",
+          "verify": { "type": "find_base", "result": 15, "factor": 0.625 }
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l01-twin-movie",
+    "rung": "TWIN",
+    "text": "You slept through 2/7 of a 3.5-hour movie. The time you spent asleep is…",
+    "answer": { "value": 1, "display": "1 hour" },
+    "verify": { "type": "scale_chain", "base": 3.5, "factors": [0.2857142857] },
+    "estimate": "A seventh of 3.5 hours is half an hour; two sevenths is one hour.",
+    "steps": [
+      "3.5 hours = 210 minutes.",
+      "A seventh of 210 is 30 minutes; two sevenths is 60.",
+      "You slept for one hour exactly."
+    ],
+    "distractors": [
+      {
+        "label": "7 minutes",
+        "value": 0.1167,
+        "misconception": "DIGIT-PLAY",
+        "note": "The 7 walked into the answer. Two sevenths of 210 minutes is 60, not 7 — the digits count shares, never the minutes."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Fractions under the fingers — the two-minute drill",
+    "intro": "The moves this chapter pays for: 'of' means multiply, gaps compare, wholes get renamed before they subtract. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l01-d1",
+        "format": "duel",
+        "prompt": "3/4 of 12 =",
+        "answer": { "value": 9, "display": "9" },
+        "verify": { "type": "equals", "value": 9 },
+        "options": [
+          { "label": "7", "value": 7, "misconception": "DIGIT-PLAY", "note": "3 + 4 = 7 is digit play — 'of' means multiply: 12 × 3/4 = 9." },
+          { "label": "9", "value": 9, "correct": true, "note": "A quarter of 12 is 3; three quarters is 9." }
+        ]
+      },
+      {
+        "id": "l01-d2",
+        "format": "duel",
+        "prompt": "2/5 of 45 =",
+        "answer": { "value": 18, "display": "18" },
+        "verify": { "type": "equals", "value": 18 },
+        "options": [
+          { "label": "15", "value": 15, "misconception": "DIGIT-PLAY", "note": "That is a third of 45 — the question said two fifths: 45 ÷ 5 × 2 = 18." },
+          { "label": "18", "value": 18, "correct": true, "note": "A fifth is 9; two of them is 18." }
+        ]
+      },
+      {
+        "id": "l01-d3",
+        "format": "duel",
+        "prompt": "Which is bigger: 4/7 or 5/9?",
+        "answer": { "value": 0.5714, "display": "4/7" },
+        "verify": { "type": "equals", "value": 0.5714 },
+        "options": [
+          { "label": "5/9", "value": 0.5556, "misconception": "DIGIT-PLAY", "note": "9 beats 7 is digit play — compare cross-products: 4 × 9 = 36 vs 5 × 7 = 35 → 4/7 wins." },
+          { "label": "4/7", "value": 0.5714, "correct": true, "note": "36 vs 35 — the smaller gap to the whole wins." }
+        ]
+      },
+      {
+        "id": "l01-d4",
+        "format": "duel",
+        "prompt": "1 − 7/12 =",
+        "answer": { "value": 0.4167, "display": "5/12" },
+        "verify": { "type": "equals", "value": 0.4167 },
+        "options": [
+          { "label": "6/12", "value": 0.5, "misconception": "WHOLE-BLINDNESS", "note": "Which whole? The 1 must be renamed to twelfths first: 12/12 − 7/12 = 5/12." },
+          { "label": "5/12", "value": 0.4167, "correct": true, "note": "The whole is 12/12 here; the gap is five twelfths." }
+        ]
+      },
+      {
+        "id": "l01-d5",
+        "format": "duel",
+        "prompt": "Half of 3/4 is…",
+        "answer": { "value": 0.375, "display": "3/8" },
+        "verify": { "type": "equals", "value": 0.375 },
+        "options": [
+          { "label": "3/2", "value": 1.5, "misconception": "BASE-ERROR", "note": "You folded the denominator in half — which doubles the share. Half OF means multiply: 3/4 × 1/2 = 3/8." },
+          { "label": "3/8", "value": 0.375, "correct": true, "note": "Halve the amount, not the denominator: 3/4 × 1/2 = 3/8." }
+        ]
+      },
+      {
+        "id": "l01-d6",
+        "format": "duel",
+        "prompt": "Which is bigger: 5/8 or 7/12?",
+        "answer": { "value": 0.625, "display": "5/8" },
+        "verify": { "type": "equals", "value": 0.625 },
+        "options": [
+          { "label": "7/12", "value": 0.5833, "misconception": "DIGIT-PLAY", "note": "7 beats 5 is digit play — cross-products: 5 × 12 = 60 vs 7 × 8 = 56 → 5/8 wins." },
+          { "label": "5/8", "value": 0.625, "correct": true, "note": "60 vs 56 — 5/8 is bigger." }
+        ]
+      }
+    ]
+  }
+}

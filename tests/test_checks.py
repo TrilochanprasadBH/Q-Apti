@@ -61,6 +61,40 @@ class TestEvaluate(unittest.TestCase):
     def test_equals(self):
         self.assertAlmostEqual(cm.evaluate({"type": "equals", "value": 2500}), 2500)
 
+    def test_frac_of(self):
+        # 8 of 24 hours = 1/3
+        self.assertAlmostEqual(cm.evaluate({"type": "frac_of", "part": 8, "whole": 24}), 0.3333, places=3)
+
+    def test_diff(self):
+        # 3/4 - 2/5 = 7/20
+        self.assertAlmostEqual(cm.evaluate({"type": "diff", "from": 0.75, "minus": 0.4}), 0.35)
+
+    def test_ratio_share(self):
+        # 3:2 squash, 25 glasses -> orange holds 3 of 5 parts
+        self.assertAlmostEqual(cm.evaluate({"type": "ratio_share", "total": 25, "part": 3, "whole_parts": 5}), 15)
+
+    def test_age_ratio(self):
+        # 5:3 today, 3:2 in six years -> k = 6 -> elder 30
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "age_ratio", "a": 5, "b": 3, "then_c": 3, "then_d": 2, "years": 6, "who": "elder"}),
+            30,
+        )
+
+    def test_ratio_scale(self):
+        # B:C = 2:5 stretched so B is 4 -> C is 10
+        self.assertAlmostEqual(cm.evaluate({"type": "ratio_scale", "pair": [2, 5], "match": 4}), 10)
+
+    def test_ratio_from_diff(self):
+        # 700 shared with a 100 gap -> 4:3
+        self.assertAlmostEqual(cm.evaluate({"type": "ratio_from_diff", "total": 700, "diff": 100}), 4 / 3, places=4)
+
+    def test_ratio_savings(self):
+        # incomes 5:4, spends 3:2, equal savings of 3000 -> A's income 7500
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "ratio_savings", "income": [5, 4], "spend": [3, 2], "saving": 3000, "who": 0}),
+            7500,
+        )
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

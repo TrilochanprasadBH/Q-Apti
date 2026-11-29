@@ -17,8 +17,8 @@
       "slug": "fractions",
       "title": "Fractions are sharing",
       "idea": "A fraction names two things at once: how many shares you hold, and how big each share is.",
-      "widgets": ["barcutter"],
-      "status": "planned",
+      "widgets": ["barcutter", "duel"],
+      "status": "live",
       "free": true
     },
     {

@@ -79,6 +79,11 @@
     "trap": "Only the first of several chained changes is applied; the problem had two.",
     "remap": "Count the links in the chain before computing. The chain widget shows every link."
   },
+  "CROSS-ADD": {
+    "label": "adding across denominators",
+    "trap": "Fractions are added or subtracted term by term — 1/2 + 1/3 read as 2/5, or 3/4 − 2/5 read with numerators alone.",
+    "remap": "Shares of different sizes never combine. Rename both to the same share size first: 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+  },
   "STEP-FREEZE": {
     "label": "the step froze",
     "trap": "A series is extended as if the gap between terms stays constant, when the gap itself is growing (or changing).",

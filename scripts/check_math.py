@@ -64,6 +64,32 @@ def evaluate(spec: dict) -> float:
     if t == "add":
         # the PCT-AS-AMOUNT wrong path: a percent read as an absolute amount
         return float(spec["base"]) + float(spec["amount"])
+    if t == "frac_of":
+        return float(spec["part"]) / float(spec["whole"])
+    if t == "diff":
+        return float(spec["from"]) - float(spec["minus"])
+    if t == "ratio_share":
+        # total x part/(a+b): one member's amount from a ratio and a total
+        return float(spec["total"]) * float(spec["part"]) / float(spec["whole_parts"])
+    if t == "age_ratio":
+        # a:b now, c:d after `years`; returns the asked member's age today
+        a, b = float(spec["a"]), float(spec["b"])
+        c, d = float(spec["then_c"]), float(spec["then_d"])
+        years = float(spec["years"])
+        k = years * (c - d) / (a * d - b * c)
+        return k * (a if spec.get("who") == "elder" else b)
+    if t == "ratio_scale":
+        # pair x:y rescaled so the first term matches `match`; returns the second
+        x, y = float(spec["pair"][0]), float(spec["pair"][1])
+        return y * float(spec["match"]) / x
+    if t == "ratio_from_diff":
+        # total shared with a fixed difference; returns the ratio bigger/smaller
+        return (float(spec["total"]) + float(spec["diff"])) / (float(spec["total"]) - float(spec["diff"]))
+    if t == "ratio_savings":
+        # equal savings with income and spend ratios; returns the asked income
+        inc, sp = spec["income"], spec["spend"]
+        i = int(spec.get("who", 0))
+        return float(spec["saving"]) * float(inc[i]) / (float(inc[i]) - float(sp[i]))
     raise ValueError(f"unknown verify type: {t!r}")
 
 
