@@ -45,7 +45,7 @@
       "title": "Change is a scale factor",
       "idea": "Every +x% is a multiply in disguise — and chains of changes multiply.",
       "widgets": ["dotgrid-chain", "chain", "duel"],
-      "status": "planned",
+      "status": "live",
       "free": true
     },
     {

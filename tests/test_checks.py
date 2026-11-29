@@ -36,6 +36,10 @@ class TestEvaluate(unittest.TestCase):
         with self.assertRaises(ValueError):
             cm.evaluate({"type": "nope"})
 
+    def test_add_is_the_pct_as_amount_path(self):
+        # 500 + 18 = 518: reading "18%" as the number 18
+        self.assertAlmostEqual(cm.evaluate({"type": "add", "base": 500, "amount": 18}), 518)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

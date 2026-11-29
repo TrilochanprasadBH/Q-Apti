@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "number": 4,
+    "slug": "scale-factor",
+    "title": "Change is a scale factor",
+    "idea": "Every +x% is a multiply in disguise — and chains of changes multiply.",
+    "prereq_note": "Assumes you know percent means per-hundred of something (Lesson 03). In the final arc, lessons 00–03 come before this one — the flagship ships first so the quality bar is public.",
+    "widgets": ["dotgrid-chain", "chain", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Here is one hundred. Ten rows of ten dots — the size of '100' when you can actually hold it."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "dotgrid-chain",
+          "id": "grid-main",
+          "base": 100,
+          "intro": "The base — 100 dots, ten rows of ten.",
+          "steps": [
+            {
+              "pct": 10,
+              "color": "green",
+              "label": "first +10%",
+              "complete_msg": "110 dots now. This is the new base — the next +10% acts on it, not on 100."
+            },
+            {
+              "pct": 10,
+              "color": "amber",
+              "label": "second +10%",
+              "gate": "guess-121",
+              "callout_dot": true,
+              "complete_msg": "121 dots. Eleven appeared — one-tenth of 110. The 11th is the one 120 doesn't have."
+            }
+          ],
+          "caption": "Drag each slider to its end. Watch what the second +10% acts on."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Ten new dots appeared. You now have 110. That much you knew."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-121",
+        "gate": "guess-121",
+        "question": "Now add 10% **again**. Before anything moves — how many dots will appear this time?",
+        "options": [
+          {
+            "label": "120 dots",
+            "correct": false,
+            "note": "You assumed ten again. Ten percent of 110 is eleven, not ten. Pick again, then drag."
+          },
+          {
+            "label": "121 dots",
+            "correct": true,
+            "note": "Right — and the eleventh dot is the entire lesson. Drag the second slider and watch."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Eleven dots appeared. Count them. The second +10% did not act on 100 — it acted on the **110 you already had**. One-tenth of 110 is 11. That eleventh dot is the gap between 120 and 121, and it is the reason 'add 10 twice' never means 'add 20'."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A '+10%' is not an amount of anything. It is an **instruction**: multiply what you have by 1.10. The 10 is not ten dots; it is one-tenth of whatever is there."
+      },
+      {
+        "kind": "term",
+        "term": "base",
+        "definition": "the amount a percentage acts on. First step above, the base was 100. Second step, the base was 110. Same instruction, different base, different result."
+      },
+      {
+        "kind": "prose",
+        "text": "So a chain of changes is a chain of **multiplications**. Exam language hides this — it says 'rises', 'falls', 'grows', 'loses', 'appreciates', 'depreciates'. Every one of those words is a multiply factor wearing a costume."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Watch the same two-step game with new numbers: a 20% rise, then a 10% rise."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "chain",
+          "id": "chain-gen",
+          "base": 100,
+          "moves": [
+            { "factor": 1.2, "label": "+20%" },
+            { "factor": 1.1, "label": "+10%" }
+          ]
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "The net effect is **+32%, not +30%**. Multiply the factors and the extra appears in plain sight: 1.20 × 1.10 = 1.32. The 0.12 on top of 1.20 is the second change acting on a grown base — 10% of 120 is 12, not 10."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l04-f-chain"
+      },
+      {
+        "kind": "prose",
+        "text": "That is the whole machinery. Every 'successive percentage' question is this picture. The exam formula is a compression of it — and now you know exactly what it compresses."
+      },
+      {
+        "kind": "prose",
+        "text": "One more piece, the one the exam loves most: **undoing**. If a change is a multiply, its exact undo is the reverse multiply. +25% is ×5/4, so to land back where you started you need ×4/5 — a −20% change. Factors that undo each other multiply to 1."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l04-f-undo"
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l04-f-chain",
+      "formula": "a + b + ab/100",
+      "plain": "The net of two changes, from expanding (1 + a/100)(1 + b/100). Two links only — for three changes, multiply all three factors and let the shortcut go.",
+      "goto": "chain-gen"
+    },
+    {
+      "id": "l04-f-undo",
+      "formula": "×k is undone by ×1/k",
+      "plain": "+25% is ×5/4, so its exact undo is ×4/5 — a −20% change. Factors that undo each other multiply to 1, always.",
+      "goto": "grid-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "a price, rising",
+      "text": "A phone priced ₹2,000 gets 10% dearer this year, then 10% again next year.",
+      "answer": { "value": 2420, "display": "₹2,420" },
+      "verify": { "type": "scale_chain", "base": 2000, "factors": [1.1, 1.1] },
+      "chain_labels": ["+10%", "+10%"],
+      "unit": "₹",
+      "wrong_note": "₹2,400 is the **ADD-SCALE** answer — ten percent twice, both acting on the original price."
+    },
+    {
+      "label": "a town, growing",
+      "text": "A town of 8,000 people grows 5% a year. After two years it is home to…",
+      "answer": { "value": 8820, "display": "8,820 people" },
+      "verify": { "type": "scale_chain", "base": 8000, "factors": [1.05, 1.05] },
+      "chain_labels": ["+5%", "+5%"],
+      "suffix": "people",
+      "wrong_note": "8,400 stops after one year — **ONE-STEP-STOP**. The second 5% never ran."
+    },
+    {
+      "label": "a machine, shrinking",
+      "text": "A machine worth ₹10,000 loses 10% of its value each year. After two years…",
+      "answer": { "value": 8100, "display": "₹8,100" },
+      "verify": { "type": "scale_chain", "base": 10000, "factors": [0.9, 0.9] },
+      "chain_labels": ["−10%", "−10%"],
+      "unit": "₹",
+      "wrong_note": "₹8,000 is the ADD-SCALE answer again. Down-chains multiply too — factors below 1 shrink, and that is all 'depreciation' means."
+    },
+    {
+      "label": "the trap, sprung",
+      "text": "A fare rises 10%, then falls 10%. Back where it started?",
+      "answer": { "value": 99, "display": "99% of the start" },
+      "verify": { "type": "scale_chain", "base": 100, "factors": [1.1, 0.9] },
+      "chain_labels": ["+10%", "−10%"],
+      "wrong_note": "No. ×1.10 then ×0.90 is ×0.99 — the two 10s acted on different bases. They do not cancel: **CANCEL-ERROR**."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l04-l1-gst",
+      "rung": "L1",
+      "text": "A bill comes to ₹500. GST adds 18%. What do you pay?",
+      "answer": { "value": 590, "display": "₹590" },
+      "verify": { "type": "scale_chain", "base": 500, "factors": [1.18] },
+      "estimate": "20% of 500 is 100, so 18% lands just under ₹600 — if you get ₹5,900, a zero slipped.",
+      "steps": [
+        "18% is a ×1.18 on the bill.",
+        "Split it for the mind: 10% of 500 is 50, 5% is 25, three 1%'s are 15.",
+        "50 + 25 + 15 = 90. The bill becomes 500 + 90 = 590."
+      ],
+      "distractors": [
+        {
+          "label": "₹518",
+          "value": 518,
+          "misconception": "PCT-AS-AMOUNT",
+          "note": "18 is not an amount to add — a percent is an instruction to multiply, never a quantity.",
+          "verify": { "type": "add", "base": 500, "amount": 18 }
+        }
+      ]
+    },
+    {
+      "id": "l04-l2-colony",
+      "rung": "L2",
+      "text": "A colony of 6,000 people grows 10% in the first year and 5% in the second. How many people after two years?",
+      "answer": { "value": 6930, "display": "6,930 people" },
+      "verify": { "type": "scale_chain", "base": 6000, "factors": [1.1, 1.05] },
+      "estimate": "Net is a bit over +15%, so the answer sits a bit above 6,900.",
+      "steps": [
+        "Each year is a multiply: ×1.10, then ×1.05.",
+        "6,000 × 1.10 = 6,600. The second year acts on this.",
+        "6,600 × 1.05 = 6,930."
+      ],
+      "distractors": [
+        {
+          "label": "6,900",
+          "value": 6900,
+          "misconception": "ADD-SCALE",
+          "note": "10 + 5 = 15% once, on the original. The 5% acted on 6,600, not 6,000.",
+          "verify": { "type": "scale_chain", "base": 6000, "factors": [1.15] }
+        },
+        {
+          "label": "6,600",
+          "value": 6600,
+          "misconception": "ONE-STEP-STOP",
+          "note": "The first year only. Count the links in the chain before computing.",
+          "verify": { "type": "scale_chain", "base": 6000, "factors": [1.1] }
+        }
+      ]
+    },
+    {
+      "id": "l04-l3-reverse",
+      "rung": "L3",
+      "text": "A number, after a 20% increase, becomes 54. The number is…",
+      "answer": { "value": 45, "display": "45" },
+      "verify": { "type": "find_base", "result": 54, "factor": 1.2 },
+      "estimate": "It sits below 54 and not far below — the answer is in the 40s.",
+      "steps": [
+        "54 is the AFTER picture.",
+        "AFTER = BEFORE × 1.20, so BEFORE = 54 ÷ 1.20.",
+        "54 ÷ 1.2 = 45. Check: 45 + 9 = 54."
+      ],
+      "distractors": [
+        {
+          "label": "43.2",
+          "value": 43.2,
+          "misconception": "BASE-ERROR",
+          "note": "You subtracted 20% of 54 — but the 20% acted on the base, not the result. Divide by the factor; don't subtract from the outcome.",
+          "verify": { "type": "pct_off", "pct": 20, "of": 54 }
+        },
+        {
+          "label": "64.8",
+          "value": 64.8,
+          "misconception": "BASE-ERROR",
+          "note": "You multiplied the AFTER picture up instead of undoing it. 'Becomes 54' means 54 is the end state.",
+          "verify": { "type": "scale_chain", "base": 54, "factors": [1.2] }
+        }
+      ]
+    },
+    {
+      "id": "l04-l4-fare",
+      "rung": "L4",
+      "text": "A train fare rises 20%, and next month it falls 20%. Compared to the original fare, the final price is…",
+      "answer": { "value": -4, "display": "4% lower" },
+      "verify": { "type": "pct_equals", "value": -4 },
+      "estimate": "The fall acted on a bigger number, so it removed more rupees than the rise added. End below start — but barely.",
+      "steps": [
+        "Rise: ×1.20. Fall: ×0.80.",
+        "1.20 × 0.80 = 0.96.",
+        "The final fare is 96% of the original — 4% lower, not back where it started."
+      ],
+      "distractors": [
+        {
+          "label": "back to the original",
+          "value": 0,
+          "misconception": "CANCEL-ERROR",
+          "note": "The two 20s acted on different bases — the fall was on the risen fare. ×1.2 × 0.8 = ×0.96, not ×1."
+        }
+      ]
+    },
+    {
+      "id": "l04-l4-salary",
+      "rung": "L4",
+      "text": "A salary of ₹40,000 rises 10% this year and 20% next year. After two years it is…",
+      "answer": { "value": 52800, "display": "₹52,800" },
+      "verify": { "type": "scale_chain", "base": 40000, "factors": [1.1, 1.2] },
+      "estimate": "Net is a bit over +30% (the overlap adds a little), so a bit above ₹52,000.",
+      "steps": [
+        "×1.10, then ×1.20.",
+        "40,000 × 1.10 = 44,000. The 20% acts on this.",
+        "44,000 × 1.20 = 52,800 — net +32%, not +30%."
+      ],
+      "distractors": [
+        {
+          "label": "₹52,000",
+          "value": 52000,
+          "misconception": "ADD-SCALE",
+          "note": "10 + 20 = 30% on the original — but the 20% acted on 44,000.",
+          "verify": { "type": "scale_chain", "base": 40000, "factors": [1.3] }
+        },
+        {
+          "label": "₹44,000",
+          "value": 44000,
+          "misconception": "ONE-STEP-STOP",
+          "note": "One link applied. The problem said two years.",
+          "verify": { "type": "scale_chain", "base": 40000, "factors": [1.1] }
+        }
+      ]
+    },
+    {
+      "id": "l04-l5-sugar",
+      "rung": "L5",
+      "text": "The price of sugar rises 25%. A family wants its monthly sugar spending to stay exactly the same. Its consumption must fall by…",
+      "answer": { "value": -20, "display": "20%" },
+      "verify": { "type": "pct_equals", "value": -20 },
+      "estimate": "It must be a little less than 25 — each kilogram saved is worth more now that every kilogram costs more.",
+      "steps": [
+        "Spending = price × amount, and it must not change.",
+        "Price went ×5/4. So amount must go ×4/5 to keep the product fixed.",
+        "×4/5 is a −20% change. The family cuts consumption by 20%."
+      ],
+      "distractors": [
+        {
+          "label": "25%",
+          "value": -25,
+          "misconception": "CANCEL-ERROR",
+          "note": "To undo ×5/4 you need ×4/5, not ×3/4. Factors that undo each other multiply to 1."
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l04-twin-brightness",
+    "rung": "TWIN",
+    "text": "You raise your screen's brightness by 25%. By what percent must you now lower it to get back exactly to where you started?",
+    "answer": { "value": -20, "display": "20%" },
+    "verify": { "type": "pct_equals", "value": -20 },
+    "estimate": "A little less than 25 — the lowering acts on the brighter screen, so each point counts for more.",
+    "steps": [
+      "Brightness went ×1.25, which is ×5/4.",
+      "To return exactly, the factors must multiply to 1: 5/4 × 4/5 = 1.",
+      "×4/5 is a −20% change. Lower it by 20%."
+    ],
+    "distractors": [
+      {
+        "label": "25%",
+        "value": -25,
+        "misconception": "CANCEL-ERROR",
+        "note": "×5/4 is undone by ×4/5 (−20%), never by ×3/4 (−25%). Multiply to 1, always."
+      },
+      {
+        "label": "it cannot be done exactly",
+        "value": 0,
+        "misconception": "CANCEL-ERROR",
+        "note": "It can: ×4/5 lands exactly. 'Cannot' assumes percentages don't compose — they do, multiplicatively."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Factor pairs — the two-minute drill",
+    "intro": "The habit this buys you: undoing a percent without computing. Two options, one right, and every wrong pick gets named.",
+    "items": [
+      {
+        "id": "l04-d1",
+        "format": "duel",
+        "prompt": "To undo a +25% change, you need a…",
+        "answer": { "value": -20, "display": "−20%" },
+        "verify": { "type": "pct_equals", "value": -20 },
+        "options": [
+          { "label": "−25%", "value": -25, "misconception": "CANCEL-ERROR", "note": "×3/4 doesn't reach it: 5/4 × 3/4 = 15/16, not 1." },
+          { "label": "−20%", "value": -20, "correct": true, "note": "×5/4 pairs with ×4/5. Multiply to 1." }
+        ]
+      },
+      {
+        "id": "l04-d2",
+        "format": "duel",
+        "prompt": "To undo a +50% change, you need a…",
+        "answer": { "value": -33.33, "display": "−33⅓%" },
+        "verify": { "type": "pct_equals", "value": -33.33 },
+        "options": [
+          { "label": "−50%", "value": -50, "misconception": "CANCEL-ERROR", "note": "×1/2 misses: 3/2 × 1/2 = 3/4, not 1." },
+          { "label": "−33⅓%", "value": -33.33, "correct": true, "note": "×3/2 pairs with ×2/3 — a third off." }
+        ]
+      },
+      {
+        "id": "l04-d3",
+        "format": "duel",
+        "prompt": "To undo a −20% change, you need a…",
+        "answer": { "value": 25, "display": "+25%" },
+        "verify": { "type": "pct_equals", "value": 25 },
+        "options": [
+          { "label": "+20%", "value": 20, "misconception": "CANCEL-ERROR", "note": "×1.2 overshoots: 4/5 × 6/5 = 24/25, not 1." },
+          { "label": "+25%", "value": 25, "correct": true, "note": "×4/5 pairs with ×5/4. Multiply to 1." }
+        ]
+      },
+      {
+        "id": "l04-d4",
+        "format": "duel",
+        "prompt": "To undo a −50% change, you need a…",
+        "answer": { "value": 100, "display": "+100%" },
+        "verify": { "type": "pct_equals", "value": 100 },
+        "options": [
+          { "label": "+50%", "value": 50, "misconception": "CANCEL-ERROR", "note": "×3/2 overshoots downward: 1/2 × 3/2 = 3/4, not 1." },
+          { "label": "+100%", "value": 100, "correct": true, "note": "×1/2 pairs with ×2/1 — double it back." }
+        ]
+      },
+      {
+        "id": "l04-d5",
+        "format": "duel",
+        "prompt": "A price rises 20%, then falls 20%. The net effect is…",
+        "answer": { "value": -4, "display": "−4%" },
+        "verify": { "type": "pct_equals", "value": -4 },
+        "options": [
+          { "label": "0%", "value": 0, "misconception": "CANCEL-ERROR", "note": "The fall acted on the risen price. ×1.2 × 0.8 = ×0.96, not ×1." },
+          { "label": "−4%", "value": -4, "correct": true, "note": "×1.20 × 0.80 = ×0.96 — four percent down." }
+        ]
+      },
+      {
+        "id": "l04-d6",
+        "format": "duel",
+        "prompt": "A population falls 10%, then rises 10%. The net effect is…",
+        "answer": { "value": -1, "display": "−1%" },
+        "verify": { "type": "pct_equals", "value": -1 },
+        "options": [
+          { "label": "−1%", "value": -1, "correct": true, "note": "×0.90 × 1.10 = ×0.99 — one percent down." },
+          { "label": "0%", "value": 0, "misconception": "CANCEL-ERROR", "note": "The rise acted on the shrunken base. ×0.99, not ×1." }
+        ]
+      }
+    ]
+  }
+}

@@ -238,10 +238,12 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
 .dg-count { font-family: var(--serif); font-size: 46px; color: var(--ink); line-height: 1; }
 .dg-count-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .dg-sub { text-align: center; font-size: 14.5px; color: var(--ink-soft); margin: 8px 0 4px; min-height: 22px; }
-.dg-svg { display: block; margin: 0 auto; }
+.dg-svg { display: block; margin: 0 auto; max-width: 420px; }
 .dg-dot { transition: opacity 0.28s ease, transform 0.28s ease; transform-box: fill-box; transform-origin: center; opacity: 0; transform: scale(0.3); }
 .dg-dot.on { opacity: 1; transform: scale(1); }
 .dg-controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 14px; }
+.dg-tray { margin-top: 10px; }
+.dg-tray .dg-live { font-family: var(--serif); font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
 .dg-step { background: var(--paper-deep); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 240px; }
 .dg-step.locked { opacity: 0.55; }
 .dg-step-label { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }

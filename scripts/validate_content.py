@@ -130,6 +130,17 @@ def main() -> int:
                             fail(errors, f"{path.name}: unknown widget kind {spec.get('kind')!r}")
 
             spec_ids = collect_spec_ids(lesson)
+            guess_ids = set()
+            for beat in ("experience", "naming", "generalize"):
+                for block in lesson.get(beat, {}).get("blocks", []):
+                    if block.get("kind") == "guess" and block.get("id"):
+                        guess_ids.add(block["id"])
+            for beat in ("experience", "naming", "generalize"):
+                for block in lesson.get(beat, {}).get("blocks", []):
+                    if block.get("kind") == "widget":
+                        for st in block.get("spec", {}).get("steps", []):
+                            if st.get("gate") and st["gate"] not in guess_ids:
+                                fail(errors, f"{path.name}: widget gate {st['gate']!r} is not a guess id")
             anchors = {a.get("id"): a for a in lesson.get("anchors", [])}
             for beat in ("experience", "naming", "generalize"):
                 for block in lesson.get(beat, {}).get("blocks", []):

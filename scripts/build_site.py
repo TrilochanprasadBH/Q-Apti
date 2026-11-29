@@ -423,11 +423,19 @@ def lesson_body(lesson: dict, arc: dict) -> str:
     examples_html = "".join(example_card(e) for e in lesson["examples"])
     ladder_count = len(lesson["examples"])
     drill = lesson["drill"]
+    library = json.loads((CONTENT / "misconceptions.json").read_text(encoding="utf-8"))
+    tags = sorted({
+        o.get("misconception")
+        for it in drill["items"]
+        for o in it.get("options", [])
+        if o.get("misconception")
+    })
     duel_spec = json_for_html(
         {
             "id": f"l{meta['number']:02d}-drill",
             "title": drill.get("title", "Two-minute drill"),
             "items": drill["items"],
+            "mclabels": {t: library[t]["label"] for t in tags},
         }
     )
     duel_html = (

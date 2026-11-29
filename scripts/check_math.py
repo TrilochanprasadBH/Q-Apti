@@ -46,6 +46,9 @@ def evaluate(spec: dict) -> float:
         return float(spec["of"]) * (1.0 - float(spec["pct"]) / 100.0)
     if t == "pct_equals":
         return float(spec["value"])
+    if t == "add":
+        # the PCT-AS-AMOUNT wrong path: a percent read as an absolute amount
+        return float(spec["base"]) + float(spec["amount"])
     raise ValueError(f"unknown verify type: {t!r}")
 
 
