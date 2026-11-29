@@ -1,0 +1,115 @@
+{
+  "product": "Q-Apti",
+  "tagline": "CAT math is not 25 topics. It is six ideas wearing costumes.",
+  "arc": "The Proportionality Arc",
+  "lessons": [
+    {
+      "number": 0,
+      "slug": "numbers",
+      "title": "Numbers you can hold",
+      "idea": "A number is an amount on a line; multiplying is stretching; estimate before you compute.",
+      "widgets": ["estimate", "numberline"],
+      "status": "planned",
+      "free": true
+    },
+    {
+      "number": 1,
+      "slug": "fractions",
+      "title": "Fractions are sharing",
+      "idea": "A fraction names two things at once: how many shares you hold, and how big each share is.",
+      "widgets": ["barcutter"],
+      "status": "planned",
+      "free": true
+    },
+    {
+      "number": 2,
+      "slug": "ratio",
+      "title": "Ratio is a recipe",
+      "idea": "A ratio fixes the shape of the parts, never the amounts. Bars make the parts visible.",
+      "widgets": ["barmodel"],
+      "status": "planned",
+      "free": true
+    },
+    {
+      "number": 3,
+      "slug": "percent",
+      "title": "Percent is a fraction with base 100",
+      "idea": "'Per hundred' of a base. 'Of' means multiply. The base is the thing it acts on.",
+      "widgets": ["dotgrid-percent"],
+      "status": "planned",
+      "free": true
+    },
+    {
+      "number": 4,
+      "slug": "scale-factor",
+      "title": "Change is a scale factor",
+      "idea": "Every +x% is a multiply in disguise — and chains of changes multiply.",
+      "widgets": ["dotgrid-chain", "chain", "duel"],
+      "status": "planned",
+      "free": true
+    },
+    {
+      "number": 5,
+      "slug": "profit-loss",
+      "title": "Profit and loss are scales on cost",
+      "idea": "SP = CP × factor. Markup then discount is a chain — and the two percents live on different bases.",
+      "widgets": ["scaleslider", "chain"],
+      "status": "planned",
+      "free": false
+    },
+    {
+      "number": 6,
+      "slug": "average-fulcrum",
+      "title": "The average is a fulcrum",
+      "idea": "The mean is where the extra cancels the missing; weighted means are levers. Alligation is the lever rule.",
+      "widgets": ["balancebeam"],
+      "status": "planned",
+      "free": false
+    },
+    {
+      "number": 7,
+      "slug": "mixtures",
+      "title": "Mixtures keep the amount, shift the recipe",
+      "idea": "Each replacement multiplies the original liquid's share by (1 − r/V).",
+      "widgets": ["mixturetank", "barmodel"],
+      "status": "planned",
+      "free": false
+    },
+    {
+      "number": 8,
+      "slug": "rates",
+      "title": "'Per' is the whole game",
+      "idea": "A rate is an amount per unit. Rates add, times never do.",
+      "widgets": ["tankfill", "duel"],
+      "status": "planned",
+      "free": false
+    },
+    {
+      "number": 9,
+      "slug": "speed",
+      "title": "Speed is two dials moving together",
+      "idea": "Speed gears distance to time; relative speed is rate addition wearing a costume.",
+      "widgets": ["doublenumberline", "trainpass"],
+      "status": "planned",
+      "free": false
+    },
+    {
+      "number": 10,
+      "slug": "compound",
+      "title": "Compound is successive change",
+      "idea": "CI compounds the base; SI keeps it fixed. The gap is interest on interest.",
+      "widgets": ["bankgrowth"],
+      "status": "planned",
+      "free": false
+    },
+    {
+      "number": 11,
+      "slug": "capstone",
+      "title": "One idea, many costumes",
+      "idea": "Naming the structure under a novel problem is the trainable skill; the classifier is the exit exam.",
+      "widgets": ["classifier"],
+      "status": "planned",
+      "free": false
+    }
+  ]
+}

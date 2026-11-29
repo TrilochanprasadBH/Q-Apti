@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Recompute every practice item in content/ from its verify spec.
+
+Every example, twin, duel, and costume carries a machine-checkable `verify`
+spec. This script recomputes each answer from first principles and fails on
+any mismatch, so a wrong answer key can never ship. Distractors may carry
+their own verify spec (the wrong path); those are recomputed too, so a
+distractor's value is provably the result of the misconception it claims.
+
+Usage:
+    python3 scripts/check_math.py
+Exits 1 on any failure.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LESSONS = ROOT / "content" / "lessons"
+
+
+def close(a: float, b: float, tol: float = 0.01) -> bool:
+    """True when a and b agree to the tolerance money needs."""
+    return abs(a - b) <= max(tol, abs(b) * 1e-9)
+
+
+def product(xs) -> float:
+    r = 1.0
+    for x in xs:
+        r *= float(x)
+    return r
+
+
+def evaluate(spec: dict) -> float:
+    """Recompute a verify spec. Raises ValueError on an unknown type."""
+    t = spec.get("type")
+    if t == "scale_chain":
+        return float(spec["base"]) * product(spec["factors"])
+    if t == "find_base":
+        return float(spec["result"]) / float(spec["factor"])
+    if t == "pct_of":
+        return float(spec["pct"]) / 100.0 * float(spec["of"])
+    if t == "pct_off":
+        return float(spec["of"]) * (1.0 - float(spec["pct"]) / 100.0)
+    if t == "pct_equals":
+        return float(spec["value"])
+    raise ValueError(f"unknown verify type: {t!r}")
+
+
+def items_from_lesson(lesson: dict):
+    """Yield (where, item) for every checkable thing in a lesson."""
+    for ex in lesson.get("examples", []):
+        yield "examples", ex
+    twin = lesson.get("twin")
+    if twin and "answer" in twin:
+        yield "twin", twin
+    for item in lesson.get("drill", {}).get("items", []):
+        yield "drill", item
+    for costume in lesson.get("costumes", []):
+        if "answer" in costume and "verify" in costume:
+            yield "costumes", costume
+
+
+def check_item(where: str, item: dict) -> list[str]:
+    """Return a list of human-readable failures for one practice item."""
+    label = item.get("id", "<no id>")
+    answer = item.get("answer")
+    verify = item.get("verify")
+    errors: list[str] = []
+
+    if answer is None or verify is None:
+        return [f"{where}/{label}: missing answer or verify"]
+
+    try:
+        computed = evaluate(verify)
+    except Exception as exc:  # report and keep walking
+        return [f"{where}/{label}: verify spec failed: {exc}"]
+
+    try:
+        stated = float(answer["value"])
+    except (KeyError, TypeError, ValueError):
+        return [f"{where}/{label}: answer.value missing or not numeric"]
+
+    if not close(computed, stated):
+        errors.append(
+            f"{where}/{label}: stated answer {stated} != recomputed {round(computed, 6)}"
+        )
+
+    # duels: exactly one correct option, and it must carry the answer value
+    if item.get("format") == "duel":
+        correct = [o for o in item.get("options", []) if o.get("correct")]
+        if len(correct) != 1:
+            errors.append(f"drill/{label}: needs exactly one correct option")
+        elif not close(float(correct[0].get("value", float("nan"))), stated):
+            errors.append(f"drill/{label}: correct option value != answer value")
+
+    # distractors: tagged is enforced by validate_content; here we check the
+    # optional wrong-path spec, which must land exactly on the distractor
+    for d in item.get("distractors", []):
+        if "value" in d and d.get("verify"):
+            try:
+                dval = evaluate(d["verify"])
+            except Exception as exc:
+                errors.append(f"{where}/{label}: distractor verify failed: {exc}")
+                continue
+            if not close(dval, float(d["value"])):
+                errors.append(
+                    f"{where}/{label}: distractor {d['value']} != its own wrong path "
+                    f"{round(dval, 6)}"
+                )
+    return errors
+
+
+def main() -> int:
+    if not LESSONS.exists():
+        print("check_math: no lessons yet — nothing to check")
+        return 0
+    failures: list[str] = []
+    checked = 0
+    for path in sorted(LESSONS.glob("*.json")):
+        lesson = json.loads(path.read_text(encoding="utf-8"))
+        for where, item in items_from_lesson(lesson):
+            checked += 1
+            failures.extend(check_item(where, item))
+    for failure in failures:
+        print("FAIL " + failure)
+    print(f"check_math: {checked} items checked, {len(failures)} failures")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

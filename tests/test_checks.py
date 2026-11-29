@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Tests for the check engines. Run: python3 tests/test_checks.py
+
+The checkers are the product's compiler; these tests are the compiler's
+tests — they must fail if a verify type drifts.
+"""
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import check_math as cm  # noqa: E402
+
+
+class TestEvaluate(unittest.TestCase):
+    def test_scale_chain(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "scale_chain", "base": 2000, "factors": [1.1, 1.1]}), 2420)
+
+    def test_scale_chain_three_links(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "scale_chain", "base": 10000, "factors": [0.9, 0.9, 0.9]}), 7290)
+
+    def test_find_base(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "find_base", "result": 54, "factor": 1.2}), 45)
+
+    def test_pct_of(self):
+        self.assertAlmostEqual(cm.evaluate({"type": "pct_of", "pct": 18, "of": 500}), 90)
+
+    def test_pct_off_is_the_base_error_path(self):
+        # 54 - 20% of 54 = 43.2, the classic wrong answer for the reverse item
+        self.assertAlmostEqual(cm.evaluate({"type": "pct_off", "pct": 20, "of": 54}), 43.2)
+
+    def test_unknown_type_raises(self):
+        with self.assertRaises(ValueError):
+            cm.evaluate({"type": "nope"})
+
+
+class TestClose(unittest.TestCase):
+    def test_money_tolerance(self):
+        self.assertTrue(cm.close(2419.999999, 2420))
+        self.assertFalse(cm.close(2419.5, 2420))
+
+    def test_large_numbers(self):
+        self.assertTrue(cm.close(52800000.0001, 52800000))
+
+
+class TestCheckItem(unittest.TestCase):
+    def good_item(self):
+        return {
+            "id": "x",
+            "answer": {"value": 590, "display": "₹590"},
+            "verify": {"type": "scale_chain", "base": 500, "factors": [1.18]},
+        }
+
+    def test_good_item_passes(self):
+        self.assertEqual(cm.check_item("examples", self.good_item()), [])
+
+    def test_wrong_answer_fails(self):
+        item = self.good_item()
+        item["answer"]["value"] = 518
+        self.assertTrue(cm.check_item("examples", item))
+
+    def test_missing_verify_fails(self):
+        item = self.good_item()
+        del item["verify"]
+        self.assertTrue(cm.check_item("examples", item))
+
+    def test_duel_needs_one_correct(self):
+        item = self.good_item()
+        item["format"] = "duel"
+        item["options"] = [
+            {"label": "a", "value": 1, "correct": True},
+            {"label": "b", "value": 2, "correct": True},
+        ]
+        self.assertTrue(cm.check_item("drill", item))
+
+    def test_duel_correct_option_must_match_answer(self):
+        item = self.good_item()
+        item["format"] = "duel"
+        item["options"] = [
+            {"label": "a", "value": 1, "correct": True},
+            {"label": "b", "value": 590, "correct": False},
+        ]
+        errs = cm.check_item("drill", item)
+        self.assertTrue(any("correct option" in e for e in errs))
+
+    def test_distractor_wrong_path_is_checked(self):
+        item = self.good_item()
+        item["distractors"] = [
+            {"label": "43.2", "value": 43.2, "misconception": "BASE-ERROR",
+             "verify": {"type": "pct_off", "pct": 20, "of": 54}}
+        ]
+        self.assertEqual(cm.check_item("examples", item), [])
+
+    def test_distractor_wrong_path_mismatch_fails(self):
+        item = self.good_item()
+        item["distractors"] = [
+            {"label": "43.2", "value": 44, "misconception": "BASE-ERROR",
+             "verify": {"type": "pct_off", "pct": 20, "of": 54}}
+        ]
+        errs = cm.check_item("examples", item)
+        self.assertTrue(any("wrong path" in e for e in errs))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,82 @@
+{
+  "ADD-SCALE": {
+    "label": "adding scales",
+    "trap": "Two chained changes get added as if they acted on the same base: +10% then +10% becomes +20%.",
+    "remap": "Reopen the dot grid and watch the second change act on the new base. The eleventh dot is what addition missed."
+  },
+  "BASE-ERROR": {
+    "label": "the wrong base",
+    "trap": "A percent is applied to the wrong amount — usually the result instead of the original, or the new value instead of the old.",
+    "remap": "Ask 'this percent is OF what?' before touching it. The dot grid shows which amount the factor acted on."
+  },
+  "CANCEL-ERROR": {
+    "label": "the undo myth",
+    "trap": "+x% and −x% feel like inverses, or the reverse change feels like the same size. They are not: the two changes act on different bases, so factors that undo each other multiply to 1 (×5/4 pairs with ×4/5).",
+    "remap": "Multiply the factors: 1.10 × 0.90 = 0.99. Not 1. Never 1."
+  },
+  "CHAIN-ADD": {
+    "label": "adding discounts",
+    "trap": "Successive discounts or changes are summed: 20% off then 10% off read as 30% off.",
+    "remap": "Watch the chain: 0.80 × 0.90 = 0.72. The second cut acted on the already-reduced price."
+  },
+  "PCT-AS-AMOUNT": {
+    "label": "percent as an amount",
+    "trap": "'18%' is read as the number 18 to be added or subtracted directly.",
+    "remap": "A percent is an instruction to multiply, never a quantity. 18% of 500 is 90, not 18."
+  },
+  "PROCEDURE-BLINDNESS": {
+    "label": "computing past the question",
+    "trap": "Full precision arithmetic when a bound would settle the choice; no estimate check on the result.",
+    "remap": "Estimate first, every time: which order of magnitude, which side of a round number. The estimate catches slips the procedure misses."
+  },
+  "WHOLE-BLINDNESS": {
+    "label": "fraction of what?",
+    "trap": "A fraction is applied without asking which whole it is a fraction of.",
+    "remap": "Two wholes give two answers. Name the whole before using the fraction."
+  },
+  "RECIPE-AMOUNT-CONFUSION": {
+    "label": "recipe read as amount",
+    "trap": "A ratio 3:2 is read as 3 litres and 2 litres. A ratio is a recipe (shape of parts), not an amount.",
+    "remap": "Drag the total volume on the bar model and watch the parts stay the same shape while amounts change."
+  },
+  "PART-ADD": {
+    "label": "adding across ratios",
+    "trap": "Ratios with a shared member are combined term-wise instead of making the shared member the same size in both pictures.",
+    "remap": "Stretch both bar models until the shared bar matches; then read off all three."
+  },
+  "AVG-OF-AVG": {
+    "label": "averaging averages",
+    "trap": "Two group averages are averaged without weights, as if the groups were the same size.",
+    "remap": "Put the two groups on the beam as masses at their means. Unequal masses tip it; only weights restore balance."
+  },
+  "RATE-TIME-SWAP": {
+    "label": "times add",
+    "trap": "Two workers' times are added to get the together-time: 12 days + 24 days = 36 days.",
+    "remap": "Watch the two flows land in the same tank. Rates add; times never do."
+  },
+  "INVERSE-SWAP": {
+    "label": "rate and time confused",
+    "trap": "Three times as fast is read as three times as long. Rate and time are inverses.",
+    "remap": "Double the rate slider and watch the time dial go the other way."
+  },
+  "LINEAR-REMOVAL": {
+    "label": "straight-line removal",
+    "trap": "Each replacement is treated as removing a fixed amount of the original liquid, instead of a fixed share of what remains.",
+    "remap": "Watch the tank: removal takes out the current mixture, so the original's share multiplies by (1 − r/V) each round."
+  },
+  "UNIT-ERROR": {
+    "label": "mixed units",
+    "trap": "Kilometres-per-hour is used where metres-per-second is needed, or the conversion factor is applied backwards.",
+    "remap": "Convert once on the double number line: 72 km/h is 72,000 m over 3,600 s. The 5/18 trick is that division, earned."
+  },
+  "ONE-STEP-STOP": {
+    "label": "stopping after one step",
+    "trap": "Only the first of several chained changes is applied; the problem had two.",
+    "remap": "Count the links in the chain before computing. The chain widget shows every link."
+  },
+  "BLOCK-ROUNDING": {
+    "label": "rounded blocks",
+    "trap": "A repeating-cycle problem is answered by whole blocks without checking the last partial block.",
+    "remap": "Enumerate the final days honestly: count full blocks, then walk the remainder day by day."
+  }
+}
