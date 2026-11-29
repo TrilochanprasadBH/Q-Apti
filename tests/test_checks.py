@@ -99,6 +99,38 @@ class TestEvaluate(unittest.TestCase):
         # 10% loss, 60 more = 10% profit -> CP = 60 / 0.20 = 300
         self.assertAlmostEqual(cm.evaluate({"type": "swing", "gap": 60, "down": 10, "up": 10}), 300)
 
+    def test_weighted_avg(self):
+        # 40@50 and 60@70 -> 62
+        self.assertAlmostEqual(cm.evaluate({"type": "weighted_avg", "groups": [[40, 50], [60, 70]]}), 62)
+        # 8 songs at 3 min + 4 podcasts at 21 min -> 9
+        self.assertAlmostEqual(cm.evaluate({"type": "weighted_avg", "groups": [[8, 3], [4, 21]]}), 9)
+
+    def test_alligation(self):
+        # rice 40 and 60 blended at 52 -> cheap:dear = 8:12 = 2:3
+        self.assertAlmostEqual(cm.evaluate({"type": "alligation", "cheap": 40, "dear": 60, "mean": 52}), 2 / 3, places=4)
+
+    def test_mean_member(self):
+        # mean of 9 is 30; a tenth makes it 31 -> the member is 40
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "mean_member", "count_before": 9, "mean_before": 30, "count_after": 10, "mean_after": 31}),
+            40,
+        )
+
+    def test_weighted_count(self):
+        # 40@50 and n@70 combine to 62 -> n = 60
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "weighted_count", "known": [40, 50], "other_value": 70, "mean": 62}),
+            60,
+        )
+
+    def test_mean_shift(self):
+        # the mean of 10 falls from 31 to 30 -> the total fell 10
+        self.assertAlmostEqual(cm.evaluate({"type": "mean_shift", "count": 10, "from": 31, "to": 30}), -10)
+
+    def test_mean_replace(self):
+        # a 45 is replaced; mean of 10 falls 31 -> 30 -> the new number is 35
+        self.assertAlmostEqual(cm.evaluate({"type": "mean_replace", "old": 45, "count": 10, "from": 31, "to": 30}), 35)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

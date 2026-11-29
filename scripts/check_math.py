@@ -93,6 +93,27 @@ def evaluate(spec: dict) -> float:
     if t == "swing":
         # a price that bridges a loss and a profit: CP = gap / ((down+up)/100)
         return float(spec["gap"]) / ((float(spec["down"]) + float(spec["up"])) / 100.0)
+    if t == "weighted_avg":
+        num = sum(n * v for n, v in spec["groups"])
+        den = sum(n for n, _ in spec["groups"])
+        return num / den
+    if t == "alligation":
+        # cheap:dear weight ratio — inverse to the arms from the mean
+        return (float(spec["dear"]) - float(spec["mean"])) / (float(spec["mean"]) - float(spec["cheap"]))
+    if t == "mean_member":
+        # the member that moved a mean
+        return (float(spec["count_after"]) * float(spec["mean_after"])
+                - float(spec["count_before"]) * float(spec["mean_before"]))
+    if t == "weighted_count":
+        # solve (kn*kv + n*ov)/(kn+n) = mean for n
+        kn, kv = spec["known"]
+        return kn * (float(spec["mean"]) - kv) / (float(spec["other_value"]) - float(spec["mean"]))
+    if t == "mean_shift":
+        # the total's change under a mean's move
+        return float(spec["count"]) * (float(spec["to"]) - float(spec["from"]))
+    if t == "mean_replace":
+        # the replacement that moved a mean
+        return float(spec["old"]) + float(spec["count"]) * (float(spec["to"]) - float(spec["from"]))
     raise ValueError(f"unknown verify type: {t!r}")
 
 

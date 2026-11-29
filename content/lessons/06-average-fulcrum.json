@@ -1,0 +1,372 @@
+{
+  "meta": {
+    "number": 6,
+    "slug": "average-fulcrum",
+    "title": "The average is a fulcrum",
+    "idea": "The mean is where the extra cancels the missing; weighted means are levers. Alligation is the lever rule.",
+    "prereq_note": "Assumes Lesson 03 (a percent is a share of a base) and Lesson 02 (parts and totals).",
+    "widgets": ["balancebeam", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Forty students average 50 marks. Sixty students average 70. Put both classes in one hall — what is the hall's average? Most people say 60. The sixty-student side disagrees."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "balancebeam",
+          "id": "bb-main",
+          "left": { "count": 40, "value": 50 },
+          "right": { "count": 60, "value": 70 },
+          "caption": "Drag the counts and the scores. Watch where the fulcrum has to stand."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "The fulcrum slid to **62** — pulled toward the heavier side. It balances when 40 × (62 − 50) matches 60 × (70 − 62): 480 against 480. The average is not a midpoint; it is a **balance point**, and counts are weights."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-cricket",
+        "question": "A cricketer's mean over 10 innings is 38. He scores 58 in the eleventh. His new mean is…",
+        "options": [
+          {
+            "label": "48",
+            "correct": false,
+            "note": "You averaged the old mean with the new score — but the mean is a TOTAL spread over 11 innings, not a two-number midpoint. Pick again."
+          },
+          {
+            "label": "40",
+            "correct": true,
+            "note": "Right — the total had 380, the innings added 20 more than the mean: (380 + 58) ÷ 11 = 40."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "An average is a **total pretending to be a share**. The 38 was 380 runs in disguise; the eleventh innings made it 438 across 11 — and 438 ÷ 11 = 40. Every average question is secretly a totals question."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "mean",
+        "definition": "the level everything would share if the total were spread evenly — total ÷ count. It is a fulcrum: the deviations on each side cancel exactly."
+      },
+      {
+        "kind": "prose",
+        "text": "That cancellation is a tool. For 60, 70, 80, the mean is 70 — and the deviations (−10, 0, +10) sum to zero. When a problem hides the total, hunt the deviations instead: they are the story."
+      },
+      {
+        "kind": "term",
+        "term": "weighted average",
+        "definition": "the mean of groups of different sizes — the balance point of masses placed at the group means. The bigger group pulls the fulcrum nearer."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "The lever rule, derived: the fulcrum stands where **count × arm** matches on both sides — n₁ × (m − a₁) = n₂ × (a₂ − m). Rearranged, that is m = (n₁a₁ + n₂a₂) ÷ (n₁ + n₂). The familiar formula is the balance condition in disguise; it never needed memorizing."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l06-f-mean"
+      },
+      {
+        "kind": "prose",
+        "text": "**Alligation is this lever, drawn as a cross.** Mix rice at ₹40 with rice at ₹60 to sell the blend at ₹52: the fulcrum is 52, the arms are 12 and 8, and counts are inverse to arms — cheap:dear = 8:12 = **2:3**. The exam's cross diagram is the lever seen from above. Feel the beam and you never need the cross."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l06-f-alligation"
+      },
+      {
+        "kind": "prose",
+        "text": "Limitation, stated where the trick is born: the lever rule needs exactly two groups sitting at two values. Three groups? Balance them pairwise, or just use the total honestly — Σ(count × value) ÷ Σcount, which is the fulcrum computed directly."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l06-f-mean",
+      "formula": "m = (n₁a₁ + n₂a₂) ÷ (n₁ + n₂)",
+      "plain": "The balance point of two masses: 40@50 and 60@70 → (2,000 + 4,200) ÷ 100 = 62.",
+      "goto": "bb-main"
+    },
+    {
+      "id": "l06-f-alligation",
+      "formula": "cheap : dear = (dear − m) : (m − cheap)",
+      "plain": "Rice at ₹40 and ₹60 blended at ₹52 → arms 12 and 8 → cheap:dear = 8:12 = 2:3. Weights are inverse to arms.",
+      "goto": "bb-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "the hall",
+      "text": "40 students averaging 50 marks join 60 students averaging 70. The hall's average is…",
+      "answer": { "value": 62, "display": "62" },
+      "verify": { "type": "weighted_avg", "groups": [[40, 50], [60, 70]] },
+      "wrong_note": "60 is the **AVG-OF-AVG** trap — 60 students pull harder than 40. Counts are weights."
+    },
+    {
+      "label": "the drink",
+      "text": "5 L of 20% spirit mixed with 4 L of 35% spirit. The blend's strength…",
+      "answer": { "value": 26.67, "display": "≈26.7% spirit" },
+      "verify": { "type": "weighted_avg", "groups": [[5, 20], [4, 35]] },
+      "wrong_note": "27.5% is the midpoint — but 5 litres outweigh 4, so the blend leans toward the weaker side of the beam."
+    },
+    {
+      "label": "the alligation blend",
+      "text": "Rice at ₹40/kg and rice at ₹60/kg, blended to sell at ₹52/kg. The ratio cheap:dear is…",
+      "answer": { "value": 0.6667, "display": "2:3" },
+      "verify": { "type": "alligation", "cheap": 40, "dear": 60, "mean": 52 },
+      "wrong_note": "3:2 swaps the arms — the cheap rice's arm is 12, the dear rice's is 8, and weights are INVERSE to arms: cheap:dear = 8:12."
+    },
+    {
+      "label": "the replaced member",
+      "text": "The mean of 10 numbers is 31; one number is replaced and the mean falls to 30. Compared with the old number, the new one is…",
+      "answer": { "value": -10, "display": "10 less than the old" },
+      "verify": { "type": "mean_shift", "count": 10, "from": 31, "to": 30 },
+      "wrong_note": "'1 less' reads the mean's fall, not the total's — the total fell by 10 × 1 = 10, so the member fell by 10."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l06-l1-spaced",
+      "rung": "L1",
+      "text": "The mean of 12, 15, 18, 21 is…",
+      "answer": { "value": 16.5, "display": "16.5" },
+      "verify": { "type": "weighted_avg", "groups": [[1, 12], [1, 15], [1, 18], [1, 21]] },
+      "estimate": "The mean sits between the middle two members, between 15 and 18.",
+      "steps": [
+        "Evenly spaced numbers: the mean is the average of the first and last.",
+        "(12 + 21) ÷ 2 = 16.5.",
+        "Check the honest way: (12 + 15 + 18 + 21) ÷ 4 = 66 ÷ 4 = 16.5."
+      ],
+      "distractors": [
+        {
+          "label": "15",
+          "value": 15,
+          "misconception": "BASE-ERROR",
+          "note": "You read a middle member as the mean — the mean is a total spread evenly (16.5), and it need not be any member."
+        }
+      ]
+    },
+    {
+      "id": "l06-l2-newcomer",
+      "rung": "L2",
+      "text": "The mean of 9 numbers is 30. A tenth number joins and the mean becomes 31. The tenth number is…",
+      "answer": { "value": 40, "display": "40" },
+      "verify": { "type": "mean_member", "count_before": 9, "mean_before": 30, "count_after": 10, "mean_after": 31 },
+      "estimate": "The newcomer dragged nine 30s up to 31 — it must sit above 31, plausibly well above.",
+      "steps": [
+        "The old total: 9 × 30 = 270.",
+        "The new total: 10 × 31 = 310.",
+        "The newcomer supplied the difference: 310 − 270 = 40."
+      ],
+      "distractors": [
+        {
+          "label": "31",
+          "value": 31,
+          "misconception": "BASE-ERROR",
+          "note": "The new member need not equal the new mean — the total needed 310 and had 270. The member supplied 40."
+        }
+      ]
+    },
+    {
+      "id": "l06-l2-classes",
+      "rung": "L2",
+      "text": "Class A: 30 students averaging 60. Class B: 20 students averaging 80. The combined average is…",
+      "answer": { "value": 68, "display": "68" },
+      "verify": { "type": "weighted_avg", "groups": [[30, 60], [20, 80]] },
+      "estimate": "The A side is heavier — the fulcrum sits below the 70 midpoint, nearer 60.",
+      "steps": [
+        "Masses: 30 at 60, 20 at 80.",
+        "Total: 1,800 + 1,600 = 3,400 over 50 students.",
+        "3,400 ÷ 50 = 68 — pulled toward the heavier class."
+      ],
+      "distractors": [
+        {
+          "label": "70",
+          "value": 70,
+          "misconception": "AVG-OF-AVG",
+          "note": "The midpoint ignores the weights — 30 students pull the fulcrum nearer 60 than 80."
+        }
+      ]
+    },
+    {
+      "id": "l06-l3-countback",
+      "rung": "L3",
+      "text": "Two classes combine to a mean of 62: one class has 40 students averaging 50; the other averages 70. The other class has…",
+      "answer": { "value": 60, "display": "60 students" },
+      "verify": { "type": "weighted_count", "known": [40, 50], "other_value": 70, "mean": 62 },
+      "estimate": "The 70-class must be heavier than the 40-class — the fulcrum (62) sits nearer 70.",
+      "steps": [
+        "Arms: the mean sits 12 above 50 and 8 below 70.",
+        "Counts are inverse to arms: n × 8 must balance 40 × 12 = 480.",
+        "n = 480 ÷ 8 = 60 students."
+      ],
+      "distractors": [
+        {
+          "label": "40 — mirroring the first class",
+          "value": 40,
+          "misconception": "AVG-OF-AVG",
+          "note": "Equal counts would balance the beam at 60, not 62. The mean sits nearer 70, so the 70-side must be heavier."
+        }
+      ]
+    },
+    {
+      "id": "l06-l4-spirit",
+      "rung": "L4",
+      "text": "A pharmacist mixes 90% spirit with 60% spirit to obtain 80% spirit. The ratio of 90% : 60% in the mix is…",
+      "answer": { "value": 0.5, "display": "2:1 — more of the strong" },
+      "verify": { "type": "alligation", "cheap": 60, "dear": 90, "mean": 80 },
+      "estimate": "The blend (80) sits nearer the strong spirit (90) — so the strong side must dominate.",
+      "steps": [
+        "Arms: 80 sits 10 from 90 and 20 from 60.",
+        "Weights are inverse to arms: 60-side : 90-side = 10 : 20 = 1:2.",
+        "So the mix is 90% : 60% = 2:1 — check: (2×90 + 1×60) ÷ 3 = 80 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "1:1",
+          "value": 1,
+          "misconception": "AVG-OF-AVG",
+          "note": "80 looks like the midpoint of 90 and 60 — but the fulcrum sits closer to 90, which means MORE of the 90-side: 2:1."
+        }
+      ]
+    },
+    {
+      "id": "l06-l5-replace",
+      "rung": "L5",
+      "text": "The mean of 10 numbers is 31. One number — it was 45 — is replaced, and the mean falls to 30. The number that replaced it is…",
+      "answer": { "value": 35, "display": "35" },
+      "verify": { "type": "mean_replace", "old": 45, "count": 10, "from": 31, "to": 30 },
+      "estimate": "The total fell by 10 (one point across ten numbers), so the member itself fell by 10 — from 45, that lands at 35.",
+      "steps": [
+        "The mean fell 1 across 10 numbers → the total fell 10 × 1 = 10.",
+        "Only one member changed, so it fell by exactly 10.",
+        "45 − 10 = 35. Check: the old total 310 − 45 + 35 = 300 = 10 × 30 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "44",
+          "value": 44,
+          "misconception": "BASE-ERROR",
+          "note": "You cut the member by the MEAN's fall (1) — but the mean's fall is a total spread over 10 members: the member fell 10.",
+          "verify": { "type": "linear", "base": 45, "factor": 1, "add": -1 }
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l06-twin-playlist",
+    "rung": "TWIN",
+    "text": "A playlist holds 8 songs averaging 3 minutes and 4 podcasts averaging 21 minutes. The average length of the 12 items is…",
+    "answer": { "value": 9, "display": "9 minutes" },
+    "verify": { "type": "weighted_avg", "groups": [[8, 3], [4, 21]] },
+    "estimate": "The podcasts are few but huge — the fulcrum lands well past the songs' 3, well short of the midpoint 12.",
+    "steps": [
+      "Masses: 8 items at 3 minutes, 4 items at 21.",
+      "Total: 24 + 84 = 108 minutes over 12 items.",
+      "108 ÷ 12 = 9 minutes — the light songs pull the fulcrum down hard."
+    ],
+    "distractors": [
+      {
+        "label": "12 minutes",
+        "value": 12,
+        "misconception": "AVG-OF-AVG",
+        "note": "The midpoint of 3 and 21 — but 8 light songs outweigh 4 heavy podcasts: the fulcrum sits nearer the songs."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Totals and levers — the two-minute drill",
+    "intro": "The habit this chapter pays for: an average is a total in disguise, and weights pull fulcrums. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l06-d1",
+        "format": "duel",
+        "prompt": "The mean of 5, 10, 15 is…",
+        "answer": { "value": 10, "display": "10" },
+        "verify": { "type": "equals", "value": 10 },
+        "options": [
+          { "label": "15", "value": 15, "misconception": "BASE-ERROR", "note": "You read the last member — the mean is the total's level (30 ÷ 3 = 10), not a member." },
+          { "label": "10", "value": 10, "correct": true, "note": "Deviations −5, 0, +5 cancel at 10." }
+        ]
+      },
+      {
+        "id": "l06-d2",
+        "format": "duel",
+        "prompt": "Mean of 9 numbers is 30; a tenth number, 40, joins. The new mean is…",
+        "answer": { "value": 31, "display": "31" },
+        "verify": { "type": "equals", "value": 31 },
+        "options": [
+          { "label": "35", "value": 35, "misconception": "AVG-OF-AVG", "note": "The midpoint of 30 and 40 — but the old total (270) is nine-deep; the newcomer moves the mean by 10 ÷ 10 = 1." },
+          { "label": "31", "value": 31, "correct": true, "note": "270 + 40 = 310 over ten numbers." }
+        ]
+      },
+      {
+        "id": "l06-d3",
+        "format": "duel",
+        "prompt": "40@50 combined with 60@70 gives…",
+        "answer": { "value": 62, "display": "62" },
+        "verify": { "type": "equals", "value": 62 },
+        "options": [
+          { "label": "60", "value": 60, "misconception": "AVG-OF-AVG", "note": "The midpoint — 60 students pull harder than 40. Counts are weights." },
+          { "label": "62", "value": 62, "correct": true, "note": "(2,000 + 4,200) ÷ 100 = 62." }
+        ]
+      },
+      {
+        "id": "l06-d4",
+        "format": "duel",
+        "prompt": "Rice at ₹40 and ₹60 blended at ₹52. The ratio cheap:dear is…",
+        "answer": { "value": 0.6667, "display": "2:3" },
+        "verify": { "type": "equals", "value": 0.6667 },
+        "options": [
+          { "label": "1:1", "value": 1, "misconception": "AVG-OF-AVG", "note": "52 is the midpoint of 40 and 60 — equal parts would blend at 50, not 52. The dear side must outweigh: 2:3." },
+          { "label": "2:3", "value": 0.6667, "correct": true, "note": "Arms 12 and 8 → weights inverse → cheap:dear = 8:12 = 2:3." }
+        ]
+      },
+      {
+        "id": "l06-d5",
+        "format": "duel",
+        "prompt": "The mean of 10 numbers is 31; after replacing one number it is 30. The total fell by…",
+        "answer": { "value": 10, "display": "10" },
+        "verify": { "type": "equals", "value": 10 },
+        "options": [
+          { "label": "1", "value": 1, "misconception": "BASE-ERROR", "note": "The mean fell 1, but that fall is spread across 10 members: the total fell 10." },
+          { "label": "10", "value": 10, "correct": true, "note": "count × fall = 10 × 1 = 10." }
+        ]
+      },
+      {
+        "id": "l06-d6",
+        "format": "duel",
+        "prompt": "A cricketer averages 38 over 10 innings; the eleventh takes the mean to 40. The eleventh score was…",
+        "answer": { "value": 60, "display": "60" },
+        "verify": { "type": "equals", "value": 60 },
+        "options": [
+          { "label": "39", "value": 39, "misconception": "AVG-OF-AVG", "note": "You averaged the old mean with the new — the mean needs a TOTAL: 11 × 40 = 440, minus 380 = 60." },
+          { "label": "60", "value": 60, "correct": true, "note": "440 − 380 = 60. A total in disguise, as always." }
+        ]
+      }
+    ]
+  }
+}

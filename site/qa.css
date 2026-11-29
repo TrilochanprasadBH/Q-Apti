@@ -369,6 +369,9 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; m
 .ss-sold { background: #E08A00; }
 .ss-val { font-family: var(--serif); font-size: 15px; color: var(--ink); min-width: 76px; text-align: right; }
 
+/* ---- balancebeam ---- */
+.bb-svg { max-width: 560px; }
+
 /* ---- guess ---- */
 .guess {
   background: var(--amber-soft); border: 1px solid #EDD9B8;

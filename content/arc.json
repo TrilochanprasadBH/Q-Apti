@@ -62,8 +62,8 @@
       "slug": "average-fulcrum",
       "title": "The average is a fulcrum",
       "idea": "The mean is where the extra cancels the missing; weighted means are levers. Alligation is the lever rule.",
-      "widgets": ["balancebeam"],
-      "status": "planned",
+      "widgets": ["balancebeam", "duel"],
+      "status": "live",
       "free": false
     },
     {
