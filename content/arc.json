@@ -89,8 +89,8 @@
       "slug": "speed",
       "title": "Speed is two dials moving together",
       "idea": "Speed gears distance to time; relative speed is rate addition wearing a costume.",
-      "widgets": ["doublenumberline", "trainpass"],
-      "status": "planned",
+      "widgets": ["doublenumberline", "duel"],
+      "status": "live",
       "free": false
     },
     {

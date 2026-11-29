@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "number": 9,
+    "slug": "speed",
+    "title": "Speed is two dials moving together",
+    "idea": "Speed gears distance to time; relative speed is rate addition wearing a costume.",
+    "prereq_note": "Assumes Lesson 08: rates add — speed IS a rate, and relative speed is two rates on one line.",
+    "widgets": ["doublenumberline", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Speed is not a number; it is a **gear ratio** between two dials: distance and time. 60 km/h means every hour buys sixty more kilometres. The dials move together — one turn of time, sixty clicks of distance."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "doublenumberline",
+          "id": "dnl-main",
+          "speed": 60,
+          "max_time": 6,
+          "caption": "Set the speed, drag the time. Every vertically aligned pair shares the same ratio."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Drag the time to 3 hours and the distance reads 180 — the pairs (60, 1), (120, 2), (180, 3) all tell the same story, vertically aligned. That is proportionality, and it is the whole of uniform motion: **d = s × t**."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-150",
+        "question": "A car covers 150 km in 2.5 hours. Its speed is…",
+        "options": [
+          {
+            "label": "375 km/h",
+            "correct": false,
+            "note": "You multiplied by the time — speed DIVIDES distance by time. The estimate says 'around 60'. Pick again."
+          },
+          {
+            "label": "60 km/h",
+            "correct": true,
+            "note": "Right — 150 ÷ 2.5 = 60. The gear ratio read off either aligned pair."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "And the unit conversion everyone memorizes and nobody derives: 72 km/h in metres per second. A kilometre is 1,000 m; an hour is 3,600 s. So 72 km/h = 72,000 m ÷ 3,600 s = **20 m/s**. The '×5/18' trick is that division, compressed — derive it once and it is yours forever."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "uniform motion",
+        "definition": "speed never changes. Every problem in this chapter assumes it in costume; when speed genuinely changes, split the journey into uniform pieces and treat each piece honestly."
+      },
+      {
+        "kind": "term",
+        "term": "relative speed",
+        "definition": "the closing (or opening) rate between two movers — their rates added or subtracted on one line. Trains approaching: rates add. A boat against a stream: rates subtract."
+      },
+      {
+        "kind": "prose",
+        "text": "Average speed is a **total question**, not a 'middle' question: total distance ÷ total time — a weighted average where the weights are TIMES. The trap: same distance up at 30 and down at 60 averages 40, never 45 — the slow half owns more of the clock."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "The harmonic machine, out loud. Up a hill of distance d at 30, down the same d at 60: total distance 2d, total time d/30 + d/60 = 3d/60 → average = 2d ÷ (3d/60) = **40**. Now compare lesson 08: pipes at 12 and 24 days filled the tank in 8 — the same machine, 1/(1/30 + 1/60) with a doubling. Same-distance round trips and together-work are ONE IDEA: rates, weighted by time. This is the arc's secret handshake."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l09-f-avgspeed"
+      },
+      {
+        "kind": "prose",
+        "text": "Trains crossing: the passing distance is the **SUM of the lengths** — the far train's tail must clear the near train's nose. 150 m and 250 m at a closing speed of 35 m/s: 400 ÷ 35 ≈ 11.4 s. Past a pole, a train covers only its own length — the pole has none."
+      },
+      {
+        "kind": "prose",
+        "text": "Boats: the stream is a second rate on the same river. Downstream the rates add (9 + 3 = 12), upstream they subtract (9 − 3 = 6) — and for the same route, the upstream leg owns more of the clock, which drags any round-trip average below the still-water speed. Lesson 08 again, wearing water."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l09-f-avgspeed",
+      "formula": "avg speed = total distance ÷ total time",
+      "plain": "Same distance up at 30, down at 60 → 2 × 30 × 60 ÷ (30 + 60) = 40 — the harmonic mean, never the arithmetic 45.",
+      "goto": "dnl-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "the conversion, derived",
+      "text": "72 km/h, in metres per second:",
+      "answer": { "value": 20, "display": "20 m/s" },
+      "verify": { "type": "linear", "base": 72, "factor": 0.2777777778, "add": 0 },
+      "wrong_note": "The ×18/5 flip (UNIT-ERROR) gives 259.2 — derive it, always: metres ÷ seconds, 72,000 ÷ 3,600."
+    },
+    {
+      "label": "the hill, cycled",
+      "text": "A cyclist climbs a hill at 12 km/h and descends the same path at 24 km/h. The round-trip average:",
+      "answer": { "value": 16, "display": "16 km/h" },
+      "verify": { "type": "avg_speed_same", "a": 12, "b": 24 },
+      "wrong_note": "18 is the arithmetic mean — the climb owns more of the CLOCK, so the average leans toward the slow side: 2×12×24 ÷ 36 = 16."
+    },
+    {
+      "label": "two trains, opposite",
+      "text": "Trains 150 m and 250 m at 54 and 72 km/h, opposite directions. They cross in…",
+      "answer": { "value": 11.43, "display": "≈11.4 s" },
+      "verify": { "type": "linear", "base": 400, "factor": 0.0285714286, "add": 0 },
+      "wrong_note": "The pole mistake — 150/35 or 250/35: crossing needs the SUM of the lengths, 400 m at 35 m/s."
+    },
+    {
+      "label": "the boat, downstream",
+      "text": "A boat does 9 km/h in still water; the stream runs 3 km/h. 12 km downstream takes…",
+      "answer": { "value": 1, "display": "1 hour" },
+      "verify": { "type": "linear", "base": 12, "factor": 0.0833333333, "add": 0 },
+      "wrong_note": "12 ÷ 9 ignores the stream — rates ADD downstream: 9 + 3 = 12 km/h → one hour."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l09-l1-distance",
+      "rung": "L1",
+      "text": "60 km/h for 2.5 hours. The distance covered is…",
+      "answer": { "value": 150, "display": "150 km" },
+      "verify": { "type": "linear", "base": 2.5, "factor": 60, "add": 0 },
+      "estimate": "Two hours alone carry 120; the extra half-hour adds 30: near 150.",
+      "steps": [
+        "One hour buys 60 km.",
+        "2.5 hours: 60 × 2.5.",
+        "= 150 km."
+      ],
+      "distractors": [
+        {
+          "label": "24 km",
+          "value": 24,
+          "misconception": "INVERSE-SWAP",
+          "note": "60 ÷ 2.5 — the ratio flipped. Speed MULTIPLIES time into distance.",
+          "verify": { "type": "linear", "base": 60, "factor": 0.4, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l09-l2-roundtrip",
+      "rung": "L2",
+      "text": "A car climbs a pass at 30 km/h and descends the same road at 60 km/h. The average speed for the round trip is…",
+      "answer": { "value": 40, "display": "40 km/h" },
+      "verify": { "type": "avg_speed_same", "a": 30, "b": 60 },
+      "estimate": "The slow climb owns more of the clock — the average must sit below the 45 midpoint, nearer 40.",
+      "steps": [
+        "Same distance each way: take it as d.",
+        "Time up: d/30. Time down: d/60. Total time: 3d/60.",
+        "Average = 2d ÷ (3d/60) = 40 km/h — the harmonic, never the arithmetic 45."
+      ],
+      "distractors": [
+        {
+          "label": "45 km/h",
+          "value": 45,
+          "misconception": "AVG-OF-AVG",
+          "note": "The midpoint ignores the clock — the slow half of the DISTANCE owns more of the TIME, dragging the average to 40."
+        }
+      ]
+    },
+    {
+      "id": "l09-l3-pole",
+      "rung": "L3",
+      "text": "A 90 m train at 54 km/h passes a pole in…",
+      "answer": { "value": 6, "display": "6 seconds" },
+      "verify": { "type": "linear", "base": 90, "factor": 0.0666666667, "add": 0 },
+      "estimate": "54 km/h is 15 m/s — 90 m at 15 m/s sits near 6 s.",
+      "steps": [
+        "Convert: 54 km/h = 54,000 ÷ 3,600 = 15 m/s.",
+        "Past a pole the train covers only its own length: 90 m.",
+        "90 ÷ 15 = 6 seconds."
+      ],
+      "distractors": [
+        {
+          "label": "≈1.7 s",
+          "value": 1.67,
+          "misconception": "UNIT-ERROR",
+          "note": "You used 54 as m/s — convert first, always: 54 km/h is 15 m/s.",
+          "verify": { "type": "linear", "base": 90, "factor": 0.0185185185, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l09-l4-samedir",
+      "rung": "L4",
+      "text": "Trains 120 m and 130 m run the same way at 72 km/h (20 m/s) and 63 km/h (17.5 m/s). The faster passes the slower in…",
+      "answer": { "value": 100, "display": "100 seconds" },
+      "verify": { "type": "linear", "base": 250, "factor": 0.4, "add": 0 },
+      "estimate": "The gap closes at only 2.5 m/s — a slow grind past a 250 m combined length: expect tens of seconds, not a handful.",
+      "steps": [
+        "Same direction: relative speed = 20 − 17.5 = 2.5 m/s.",
+        "Passing distance = sum of lengths = 120 + 130 = 250 m.",
+        "250 ÷ 2.5 = 100 seconds."
+      ],
+      "distractors": [
+        {
+          "label": "≈10.7 s",
+          "value": 10.67,
+          "misconception": "RELATIVE-SIGN",
+          "note": "You ADDED the speeds — same-direction crossings subtract: 20 − 17.5 = 2.5 m/s.",
+          "verify": { "type": "linear", "base": 400, "factor": 0.0266666667, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l09-l4-late",
+      "rung": "L4",
+      "text": "Walking at 3/4 of his usual speed, a commuter reaches 20 minutes late. His usual time is…",
+      "answer": { "value": 60, "display": "60 minutes" },
+      "verify": { "type": "time_inverse", "ratio": 0.75, "extra": 20 },
+      "estimate": "Speed ×3/4 means time ×4/3 — the extra third of usual time is the 20 minutes: usual sits near 60.",
+      "steps": [
+        "Same distance: speed × 3/4 → time × 4/3.",
+        "The extra is 1/3 of usual time, and it equals 20 minutes.",
+        "Usual time = 20 × 3 = 60 minutes. Check: 60 × 4/3 = 80 = 60 + 20 ✓."
+      ],
+      "distractors": [
+        {
+          "label": "80 minutes",
+          "value": 80,
+          "misconception": "INVERSE-SWAP",
+          "note": "20 × 4 — the lateness is the extra THIRD, not a quarter. 20 ÷ (1/3) = 60.",
+          "verify": { "type": "linear", "base": 20, "factor": 4, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l09-l5-halves",
+      "rung": "L5",
+      "text": "A car covers the first half of a journey at 40 km/h and the second half at 60 km/h. The average speed is…",
+      "answer": { "value": 48, "display": "48 km/h" },
+      "verify": { "type": "avg_speed_same", "a": 40, "b": 60 },
+      "estimate": "Equal DISTANCES lean toward the slow half: below 50, and 48 is the classic landing spot.",
+      "steps": [
+        "Equal distances → the harmonic machine.",
+        "2 × 40 × 60 ÷ (40 + 60).",
+        "= 4,800 ÷ 100 = 48 km/h."
+      ],
+      "distractors": [
+        {
+          "label": "50 km/h",
+          "value": 50,
+          "misconception": "AVG-OF-AVG",
+          "note": "The midpoint — but the slow half of the distance owns more of the clock: 48."
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l09-twin-download",
+    "rung": "TWIN",
+    "text": "A file downloads: the first half arrives at 30 MB/s, the second half at 60 MB/s. The average download speed over the whole file is…",
+    "answer": { "value": 40, "display": "40 MB/s" },
+    "verify": { "type": "avg_speed_same", "a": 30, "b": 60 },
+    "estimate": "Equal halves of the FILE — the slow half occupies more of the TIME. Below 45, near 40.",
+    "steps": [
+      "Take each half as H megabytes.",
+      "Times: H/30 and H/60; total time 3H/60 = H/20.",
+      "2H ÷ (H/20) = 40 MB/s — the harmonic machine, no road anywhere in sight."
+    ],
+    "distractors": [
+      {
+        "label": "45 MB/s",
+        "value": 45,
+        "misconception": "AVG-OF-AVG",
+        "note": "The midpoint — but 'half' here is half the FILE, and the slow half owns more of the clock: 40."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Dials, gears, crossings — the two-minute drill",
+    "intro": "The habits this chapter pays for: d = s × t (never flipped), conversions derived, closing speeds signed, equal-distance averages harmonic. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l09-d1",
+        "format": "duel",
+        "prompt": "60 km/h for 2 h 30 min. Distance:",
+        "answer": { "value": 150, "display": "150 km" },
+        "verify": { "type": "equals", "value": 150 },
+        "options": [
+          { "label": "24 km", "value": 24, "misconception": "INVERSE-SWAP", "note": "60 ÷ 2.5 — the ratio flipped. Speed × time = distance.", "verify": { "type": "linear", "base": 60, "factor": 0.4, "add": 0 } },
+          { "label": "150 km", "value": 150, "correct": true, "note": "60 × 2.5 — two dials, one ratio." }
+        ]
+      },
+      {
+        "id": "l09-d2",
+        "format": "duel",
+        "prompt": "72 km/h in m/s:",
+        "answer": { "value": 20, "display": "20 m/s" },
+        "verify": { "type": "equals", "value": 20 },
+        "options": [
+          { "label": "259.2 m/s", "value": 259.2, "misconception": "UNIT-ERROR", "note": "The conversion flipped (×18/5). Derive it: 72,000 m ÷ 3,600 s.", "verify": { "type": "linear", "base": 72, "factor": 3.6, "add": 0 } },
+          { "label": "20 m/s", "value": 20, "correct": true, "note": "×1000 ÷ 3600 — metres over seconds, always." }
+        ]
+      },
+      {
+        "id": "l09-d3",
+        "format": "duel",
+        "prompt": "Up a hill at 30, down the same path at 60. Round-trip average:",
+        "answer": { "value": 40, "display": "40 km/h" },
+        "verify": { "type": "equals", "value": 40 },
+        "options": [
+          { "label": "45 km/h", "value": 45, "misconception": "AVG-OF-AVG", "note": "The climb owns more of the clock: 2×30×60 ÷ 90 = 40." },
+          { "label": "40 km/h", "value": 40, "correct": true, "note": "The harmonic mean — same distance both ways." }
+        ]
+      },
+      {
+        "id": "l09-d4",
+        "format": "duel",
+        "prompt": "Trains 200 m and 300 m, opposite directions, 15 m/s and 20 m/s. They cross in…",
+        "answer": { "value": 14.29, "display": "≈14.3 s" },
+        "verify": { "type": "equals", "value": 14.29 },
+        "options": [
+          { "label": "≈16.7 s", "value": 16.67, "misconception": "RELATIVE-SIGN", "note": "500 ÷ 30 — you used ONE train's speed. Closing speeds ADD: 15 + 20 = 35 → 500 ÷ 35 ≈ 14.3.", "verify": { "type": "linear", "base": 500, "factor": 0.0333333333, "add": 0 } },
+          { "label": "≈14.3 s", "value": 14.29, "correct": true, "note": "Lengths sum to 500 m; closing speed 35 m/s." }
+        ]
+      },
+      {
+        "id": "l09-d5",
+        "format": "duel",
+        "prompt": "Boat 10 km/h in still water, stream 2 km/h. 24 km upstream takes…",
+        "answer": { "value": 3, "display": "3 hours" },
+        "verify": { "type": "equals", "value": 3 },
+        "options": [
+          { "label": "2.4 hours", "value": 2.4, "misconception": "BASE-ERROR", "note": "24 ÷ 10 — the stream subtracts upstream: 10 − 2 = 8 km/h → 3 hours.", "verify": { "type": "linear", "base": 24, "factor": 0.1, "add": 0 } },
+          { "label": "3 hours", "value": 3, "correct": true, "note": "Upstream rate 8 km/h: 24 ÷ 8." }
+        ]
+      },
+      {
+        "id": "l09-d6",
+        "format": "duel",
+        "prompt": "Speed drops to 3/4 of usual → 15 minutes late. Usual time:",
+        "answer": { "value": 45, "display": "45 minutes" },
+        "verify": { "type": "equals", "value": 45 },
+        "options": [
+          { "label": "60 minutes", "value": 60, "misconception": "INVERSE-SWAP", "note": "15 × 4 — the lateness is the extra THIRD of usual time: 15 ÷ (1/3) = 45.", "verify": { "type": "linear", "base": 15, "factor": 4, "add": 0 } },
+          { "label": "45 minutes", "value": 45, "correct": true, "note": "Speed ×3/4 → time ×4/3; the extra third is 15 minutes." }
+        ]
+      }
+    ]
+  }
+}

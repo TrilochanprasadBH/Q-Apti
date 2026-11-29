@@ -14,7 +14,7 @@ Each task lands as one commit with its measured result, then pushes.
 - [x] T9 · Lesson 06 — The average is a fulcrum (balance beam, alligation as the lever rule)
 - [x] T10 · Lesson 07 — Mixtures (mixture tank, the well-mixed assumption on screen)
 - [x] T11 · Lesson 08 — Rates (tank fill, negative rates)
-- [ ] T12 · Lesson 09 — Speed (double number line, train pass)
+- [x] T12 · Lesson 09 — Speed (double number line, the harmonic twin revealed)
 - [ ] T13 · Lesson 10 — Compound is successive change (bank growth)
 - [ ] T14 · Lesson 11 — Capstone: costume museum + the classifier (20 held-out problems)
 - [ ] T15 · Tools: estimation gym, fluency trainer (seeded, misconception-aware)
