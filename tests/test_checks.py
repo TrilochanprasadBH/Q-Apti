@@ -131,6 +131,16 @@ class TestEvaluate(unittest.TestCase):
         # a 45 is replaced; mean of 10 falls 31 -> 30 -> the new number is 35
         self.assertAlmostEqual(cm.evaluate({"type": "mean_replace", "old": 45, "count": 10, "from": 31, "to": 30}), 35)
 
+    def test_dilute(self):
+        # 40 L of 60% milk to 40% milk -> add 20 L of water
+        self.assertAlmostEqual(cm.evaluate({"type": "dilute", "volume": 40, "from_conc": 60, "to_conc": 40}), 20)
+        # 12 L of 50% spirit to 30% -> add 8
+        self.assertAlmostEqual(cm.evaluate({"type": "dilute", "volume": 12, "from_conc": 50, "to_conc": 30}), 8)
+
+    def test_replace_conc(self):
+        # 30 L at 40% salt, remove 10, refill -> 40 x (1 - 10/30) = 26.67
+        self.assertAlmostEqual(cm.evaluate({"type": "replace_conc", "volume": 30, "conc": 40, "remove": 10}), 40 * 2 / 3, places=4)
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

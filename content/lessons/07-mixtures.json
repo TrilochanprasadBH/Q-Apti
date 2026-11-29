@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "number": 7,
+    "slug": "mixtures",
+    "title": "Mixtures keep the amount, shift the recipe",
+    "idea": "Each replacement multiplies the original liquid's share by (1 − r/V).",
+    "prereq_note": "Assumes Lesson 06 (a concentration is a weighted average in disguise) and Lesson 04 (chains multiply).",
+    "widgets": ["mixturetank", "duel"]
+  },
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A forty-litre tank of pure milk. A tricky shopkeeper: draw out 4 litres, replace with water, stir, and do it again. How much milk is left? The common answer — 32 litres — forgets that the second draw took milk out with it."
+      },
+      {
+        "kind": "widget",
+        "spec": {
+          "kind": "mixturetank",
+          "id": "mt-main",
+          "capacity": 40,
+          "initial_milk": 100,
+          "remove": 4,
+          "caption": "One round at a time. Watch what leaves the tank — and what stays."
+        }
+      },
+      {
+        "kind": "prose",
+        "text": "Count the rounds: 40 → 36 → **32.4**. The second round removed 3.6 litres of milk *with the water* — the tank left as a mixture, never as pure milk. After two rounds: 40 × 0.9 × 0.9 = 32.4 litres, geometric — never 40 − 4 − 4."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-fiverounds",
+        "question": "The same tank, five rounds instead of two. The milk left is roughly…",
+        "options": [
+          {
+            "label": "about half (20 L)",
+            "correct": false,
+            "note": "You removed a fixed 4 litres of milk each round — but only the FIRST draw took 4 L of milk; every later draw took less. Pick again."
+          },
+          {
+            "label": "about 59% (23.6 L)",
+            "correct": true,
+            "note": "40 × 0.9⁵ ≈ 23.6 L. Replacements fade slowly — each round keeps 90% of what was there."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The assumption doing the work is on the screen for a reason: **the tank is well-mixed**. The draw removes the current mixture — never 'just the water', never 'just the milk'. Every physical problem wears an assumption; the honest ones say so."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "concentration",
+        "definition": "the share of the tank that is the good stuff — milk ÷ total volume. It is a weighted average in disguise (lesson 06)."
+      },
+      {
+        "kind": "term",
+        "term": "replacement",
+        "definition": "remove r litres of the mixture, add r litres of something else. The total never changes; the recipe does."
+      },
+      {
+        "kind": "prose",
+        "text": "The mechanism, in factors: one replacement multiplies the original liquid's amount by **(1 − r/V)** — its keep-share. And chains multiply (lesson 04 again): after n rounds, the original liquid amounts to V₀ × (1 − r/V)ⁿ."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Adding pure stuff is a different move — the lesson 06 lever, not a factor chain. Pour water into 60 L of 3:1 milk-water (45 milk, 15 water). To make it 1:1, the milk must merely EQUAL the water: water needs to reach 45, so add **30 L**. Adding changes totals; replacing multiplies shares. Two moves, never to be confused."
+      },
+      {
+        "kind": "formula",
+        "anchor": "l07-f-replace"
+      },
+      {
+        "kind": "prose",
+        "text": "How to tell which move a problem is asking for: the verbs. **'Mixed'** → a weighted average; put the two strengths on the beam (lesson 06). **'Replaced'** → a factor chain; watch the tank keep (1 − r/V) per round. **'Added'** → hold the good stuff constant and grow the total. The recipe for recipes."
+      }
+    ]
+  },
+
+  "anchors": [
+    {
+      "id": "l07-f-replace",
+      "formula": "remaining original = V₀ × (1 − r/V)ⁿ",
+      "plain": "Each round keeps (1 − r/V) of the original liquid: 40 L, 4 out, 2 rounds → 40 × 0.9² = 32.4 L.",
+      "goto": "mt-main"
+    }
+  ],
+
+  "costumes": [
+    {
+      "label": "the milk tank",
+      "text": "40 L of pure milk; 4 L replaced with water, twice. The milk left…",
+      "answer": { "value": 32.4, "display": "32.4 L" },
+      "verify": { "type": "scale_chain", "base": 40, "factors": [0.9, 0.9] },
+      "chain_labels": ["keep 90%", "keep 90%"],
+      "suffix": "L",
+      "wrong_note": "32 L is **LINEAR-REMOVAL** — the second draw took milk with it: 40 × 0.9 × 0.9 = 32.4."
+    },
+    {
+      "label": "the third round",
+      "text": "The same tank after THREE rounds holds…",
+      "answer": { "value": 29.16, "display": "29.16 L of milk" },
+      "verify": { "type": "scale_chain", "base": 40, "factors": [0.9, 0.9, 0.9] },
+      "chain_labels": ["keep 90%", "keep 90%", "keep 90%"],
+      "suffix": "L",
+      "wrong_note": "28 L is the linear path (a fixed 4 L of milk each time) — the geometric truth is 29.16, and the gap widens every round."
+    },
+    {
+      "label": "the acid drum",
+      "text": "A 50 L drum of 60% acid; 10 L replaced with water, once. The acid now…",
+      "answer": { "value": 24, "display": "24 L — 48% strength" },
+      "verify": { "type": "scale_chain", "base": 30, "factors": [0.8] },
+      "chain_labels": ["keep 80%"],
+      "suffix": "L",
+      "wrong_note": "The naive path ('the draw was 60% acid, so 6 L left') also gives 24 — for ONE round only. Two rounds split the paths: geometric 50 × 0.8 × 0.8 = 19.2 vs naive 18."
+    },
+    {
+      "label": "water into milk",
+      "text": "60 L of 3:1 milk-water. Water poured in until the mix is 1:1. The water added…",
+      "answer": { "value": 30, "display": "30 L" },
+      "verify": { "type": "linear", "base": 45, "factor": 1, "add": -15 },
+      "wrong_note": "Adding is NOT replacing — the milk (45 L) never asked to be diluted, only equalled: water 15 → 45, so add 30."
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l07-l1-sugar",
+      "rung": "L1",
+      "text": "A 20-litre mix is 15% sugar. The sugar in it amounts to…",
+      "answer": { "value": 3, "display": "3 L" },
+      "verify": { "type": "pct_of", "pct": 15, "of": 20 },
+      "estimate": "A tenth of 20 is 2; 15% is a bit more than a tenth — the answer sits near 3.",
+      "steps": [
+        "Concentration is a share: sugar = 15% of 20.",
+        "10% is 2; 5% is 1.",
+        "2 + 1 = 3 litres of sugar."
+      ],
+      "distractors": [
+        {
+          "label": "5 L",
+          "value": 5,
+          "misconception": "PCT-AS-AMOUNT",
+          "note": "20 − 15: the percent is not a litre count. '15%' means fifteen per hundred OF the 20.",
+          "verify": { "type": "add", "base": 20, "amount": -15 }
+        }
+      ]
+    },
+    {
+      "id": "l07-l2-spiritblend",
+      "rung": "L2",
+      "text": "5 L of 20% spirit is mixed with 4 L of 35% spirit. The blend's strength is…",
+      "answer": { "value": 26.67, "display": "≈26.7%" },
+      "verify": { "type": "weighted_avg", "groups": [[5, 20], [4, 35]] },
+      "estimate": "Five litres outweigh four — the blend leans toward the weaker side, below the 27.5% midpoint.",
+      "steps": [
+        "Masses on the beam: 5 at 20%, 4 at 35%.",
+        "Spirit total: 5×20 + 4×35 = 100 + 140 = 240 units.",
+        "240 ÷ 9 ≈ 26.7% — the fulcrum pulled toward the bigger volume."
+      ],
+      "distractors": [
+        {
+          "label": "27.5%",
+          "value": 27.5,
+          "misconception": "AVG-OF-AVG",
+          "note": "The midpoint ignores weights — 5 litres pull harder than 4."
+        }
+      ]
+    },
+    {
+      "id": "l07-l3-dilute",
+      "rung": "L3",
+      "text": "How much water must be added to 40 L of 60% milk to bring it down to 40% milk?",
+      "answer": { "value": 20, "display": "20 L" },
+      "verify": { "type": "dilute", "volume": 40, "from_conc": 60, "to_conc": 40 },
+      "estimate": "The milk (24 L) must end up as 40% of a bigger total — the total must grow past 55, so the answer sits near 20.",
+      "steps": [
+        "The milk stays constant: 60% of 40 = 24 L.",
+        "24 L must be 40% of the new total: total = 24 ÷ 0.4 = 60 L.",
+        "Water to add: 60 − 40 = 20 L. Check: 24/60 = 40% ✓."
+      ],
+      "distractors": [
+        {
+          "label": "8 L",
+          "value": 8,
+          "misconception": "BASE-ERROR",
+          "note": "You matched the water to the PRESENT milk (24): that lands at 50% concentration. The milk must be 40% OF THE NEW TOTAL — divide: 24 ÷ 0.4 = 60.",
+          "verify": { "type": "linear", "base": 24, "factor": 1, "add": -16 }
+        }
+      ]
+    },
+    {
+      "id": "l07-l4-twice12",
+      "rung": "L4",
+      "text": "A 60 L tank of pure milk; 12 L is replaced with water, twice. The milk left is…",
+      "answer": { "value": 38.4, "display": "38.4 L" },
+      "verify": { "type": "scale_chain", "base": 60, "factors": [0.8, 0.8] },
+      "estimate": "Two rounds of keeping 80%: a bit under two-thirds... precisely 0.8 × 0.8 = 0.64 of 60.",
+      "steps": [
+        "Keep-share per round: 1 − 12/60 = 0.8.",
+        "Round one: 60 × 0.8 = 48. Round two acts on the mixture: 48 × 0.8 = 38.4.",
+        "Never 60 − 12 − 12: the second draw was 80% milk, not pure milk."
+      ],
+      "distractors": [
+        {
+          "label": "36 L",
+          "value": 36,
+          "misconception": "LINEAR-REMOVAL",
+          "note": "A fixed 12 L of milk per round — but only the first draw took 12 L of milk; the second took 9.6.",
+          "verify": { "type": "linear", "base": 60, "factor": 1, "add": -24 }
+        }
+      ]
+    },
+    {
+      "id": "l07-l4-salt30",
+      "rung": "L4",
+      "text": "A 30 L solution is 40% salt. 10 L is removed and replaced with water. The new concentration is…",
+      "answer": { "value": 26.67, "display": "≈26.7%" },
+      "verify": { "type": "replace_conc", "volume": 30, "conc": 40, "remove": 10 },
+      "estimate": "A third of the tank leaves, taking its share of salt: expect the strength to drop by roughly a third — near 27%.",
+      "steps": [
+        "Salt: 40% of 30 = 12 L.",
+        "The draw takes a third of everything: 12 × (1 − 10/30) = 8 L of salt stays.",
+        "8 L in 30 L: ≈26.7% concentration."
+      ],
+      "distractors": [
+        {
+          "label": "30%",
+          "value": 30,
+          "misconception": "DIGIT-PLAY",
+          "note": "40 − 10: percents and litres never subtract — the removed third took its PROPORTION of salt."
+        }
+      ]
+    },
+    {
+      "id": "l07-l5-54vessel",
+      "rung": "L5",
+      "text": "From a 54 L vessel of pure milk, 9 L is replaced with water, and the process repeats once more. The milk now is what fraction of the vessel?",
+      "answer": { "value": 0.7901, "display": "64/81" },
+      "verify": { "type": "scale_chain", "base": 1, "factors": [0.8888888889, 0.8888888889] },
+      "estimate": "Two rounds of keeping 8/9: a bit under 80% of the vessel.",
+      "steps": [
+        "Keep-share: 1 − 9/54 = 8/9 per round.",
+        "Two rounds: (8/9) × (8/9) = 64/81 of the milk remains.",
+        "In litres: 54 × 64/81 = 42.67 L — the fraction asked for is 64/81."
+      ],
+      "distractors": [
+        {
+          "label": "7/9",
+          "value": 0.7778,
+          "misconception": "LINEAR-REMOVAL",
+          "note": "Two fixed ninths of milk removed (1 − 2/9) — but the second draw took less milk than the first: (8/9)² = 64/81.",
+          "verify": { "type": "diff", "from": 1, "minus": 0.2222222222 }
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l07-twin-attrition",
+    "rung": "TWIN",
+    "text": "A 2,000-person team keeps its size constant: every quarter, 10% of the CURRENT members leave and are replaced with new hires. After two quarters, the original members number…",
+    "answer": { "value": 1620, "display": "1,620" },
+    "verify": { "type": "scale_chain", "base": 2000, "factors": [0.9, 0.9] },
+    "estimate": "Two rounds of keeping 90%: 0.81 of 2,000 ≈ 1,620.",
+    "steps": [
+      "Attrition is replacement wearing an HR costume: keep-share 0.9 per quarter.",
+      "2,000 × 0.9 = 1,800 after one quarter; 1,800 × 0.9 = 1,620 after two.",
+      "The leavers in quarter two included first-quarter hires — the pool fades geometrically."
+    ],
+    "distractors": [
+      {
+        "label": "1,600",
+        "value": 1600,
+        "misconception": "LINEAR-REMOVAL",
+        "note": "200 leavers per quarter, fixed — but the second quarter's 200 included replacements. Originals fade by ×0.9 each quarter: 1,620.",
+        "verify": { "type": "linear", "base": 2000, "factor": 1, "add": -400 }
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "Replaced, mixed, added — the two-minute drill",
+    "intro": "The habit this chapter pays for: name the move before computing. 'Replaced' → factor chain; 'mixed' → the beam; 'added' → hold the good stuff, grow the total. Two options, one right; every wrong pick is named.",
+    "items": [
+      {
+        "id": "l07-d1",
+        "format": "duel",
+        "prompt": "40 L of pure milk; 4 L replaced with water, ONCE. The milk left:",
+        "answer": { "value": 36, "display": "36 L" },
+        "verify": { "type": "equals", "value": 36 },
+        "options": [
+          { "label": "40 L", "value": 40, "misconception": "PURE-DRAW", "note": "You assumed the draw takes only water — the tank leaves as a mixture: 40 × 0.9 = 36." },
+          { "label": "36 L", "value": 36, "correct": true, "note": "One round keeps 90% of everything, milk included." }
+        ]
+      },
+      {
+        "id": "l07-d2",
+        "format": "duel",
+        "prompt": "60 L of 50% milk; 12 L replaced with water, once. The milk after:",
+        "answer": { "value": 24, "display": "24 L" },
+        "verify": { "type": "equals", "value": 24 },
+        "options": [
+          { "label": "18 L", "value": 18, "misconception": "LINEAR-REMOVAL", "note": "30 − 12: the draw was half milk, half water (well-mixed) — it took 6 L of milk: 30 − 6 = 24." },
+          { "label": "24 L", "value": 24, "correct": true, "note": "30 × 0.8 — the keep-share, times the milk." }
+        ]
+      },
+      {
+        "id": "l07-d3",
+        "format": "duel",
+        "prompt": "Water to add to 40 L of 60% milk for a 40% blend:",
+        "answer": { "value": 20, "display": "20 L" },
+        "verify": { "type": "equals", "value": 20 },
+        "options": [
+          { "label": "16 L", "value": 16, "misconception": "BASE-ERROR", "note": "16 is 40% of the ORIGINAL volume — the milk (24) must be 40% of the NEW total: 24 ÷ 0.4 = 60 → add 20." },
+          { "label": "20 L", "value": 20, "correct": true, "note": "Hold the milk (24), grow the total to 60: add 20." }
+        ]
+      },
+      {
+        "id": "l07-d4",
+        "format": "duel",
+        "prompt": "6 L of 30% mixed with 2 L of 50%. The blend:",
+        "answer": { "value": 35, "display": "35%" },
+        "verify": { "type": "equals", "value": 35 },
+        "options": [
+          { "label": "40%", "value": 40, "misconception": "AVG-OF-AVG", "note": "The midpoint — but 6 litres pull three times harder than 2: (180 + 100) ÷ 8 = 35." },
+          { "label": "35%", "value": 35, "correct": true, "note": "The beam again: 6 at 30, 2 at 50 → 35." }
+        ]
+      },
+      {
+        "id": "l07-d5",
+        "format": "duel",
+        "prompt": "20 L of 30% salt; 5 L replaced with water. The new concentration:",
+        "answer": { "value": 22.5, "display": "22.5%" },
+        "verify": { "type": "equals", "value": 22.5 },
+        "options": [
+          { "label": "25%", "value": 25, "misconception": "DIGIT-PLAY", "note": "30 − 5: percents and litres never subtract. A quarter of the TANK left, taking a quarter of the salt: 30 × 0.75 = 22.5." },
+          { "label": "22.5%", "value": 22.5, "correct": true, "note": "Keep-share 0.75 on the concentration: 30 × 0.75." }
+        ]
+      },
+      {
+        "id": "l07-d6",
+        "format": "duel",
+        "prompt": "Pure water to add to 12 L of 50% spirit for a 30% blend:",
+        "answer": { "value": 8, "display": "8 L" },
+        "verify": { "type": "equals", "value": 8 },
+        "options": [
+          { "label": "7.2 L", "value": 7.2, "misconception": "BASE-ERROR", "note": "12 × 0.6 — you shrank the current volume by the gap. The spirit (6) is the constant: 6 ÷ 0.3 = 20 → add 8.", "verify": { "type": "linear", "base": 12, "factor": 0.6, "add": 0 } },
+          { "label": "8 L", "value": 8, "correct": true, "note": "Spirit 6 must be 30% of the total → total 20 → add 8." }
+        ]
+      }
+    ]
+  }
+}

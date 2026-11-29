@@ -59,6 +59,11 @@
     "trap": "Three times as fast is read as three times as long. Rate and time are inverses.",
     "remap": "Double the rate slider and watch the time dial go the other way."
   },
+  "PURE-DRAW": {
+    "label": "the pure draw",
+    "trap": "A removal is treated as taking only water (or only the added component) — but the tank leaves as a mixture, so every draw takes the CURRENT proportions.",
+    "remap": "Watch phase 1 of the tank: the level drops with its colors intact — the concentration never changes during a draw."
+  },
   "LINEAR-REMOVAL": {
     "label": "straight-line removal",
     "trap": "Each replacement is treated as removing a fixed amount of the original liquid, instead of a fixed share of what remains.",

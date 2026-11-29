@@ -372,6 +372,15 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; m
 /* ---- balancebeam ---- */
 .bb-svg { max-width: 560px; }
 
+/* ---- mixturetank ---- */
+.mt-tank {
+  position: relative; width: 96px; height: 230px; margin: var(--s4) auto var(--s2);
+  border: 2px solid var(--ink-soft); border-radius: 12px; overflow: hidden;
+  background: var(--paper-deep);
+}
+.mt-milk { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--teal); transition: height 0.55s ease; }
+.mt-water { position: absolute; left: 0; width: 100%; background: #CFE3EA; transition: height 0.55s ease, bottom 0.55s ease; }
+
 /* ---- guess ---- */
 .guess {
   background: var(--amber-soft); border: 1px solid #EDD9B8;

@@ -12,7 +12,7 @@ Each task lands as one commit with its measured result, then pushes.
 - [x] T7 · Lesson 02 — Ratio is a recipe (bar models)
 - [x] T8 · Lesson 05 — Profit & loss (scale slider: cost → marked → sold bars)
 - [x] T9 · Lesson 06 — The average is a fulcrum (balance beam, alligation as the lever rule)
-- [ ] T10 · Lesson 07 — Mixtures (mixture tank, the well-mixed assumption on screen)
+- [x] T10 · Lesson 07 — Mixtures (mixture tank, the well-mixed assumption on screen)
 - [ ] T11 · Lesson 08 — Rates (tank fill, negative rates)
 - [ ] T12 · Lesson 09 — Speed (double number line, train pass)
 - [ ] T13 · Lesson 10 — Compound is successive change (bank growth)

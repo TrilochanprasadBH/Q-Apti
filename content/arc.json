@@ -71,8 +71,8 @@
       "slug": "mixtures",
       "title": "Mixtures keep the amount, shift the recipe",
       "idea": "Each replacement multiplies the original liquid's share by (1 − r/V).",
-      "widgets": ["mixturetank", "barmodel"],
-      "status": "planned",
+      "widgets": ["mixturetank", "duel"],
+      "status": "live",
       "free": false
     },
     {

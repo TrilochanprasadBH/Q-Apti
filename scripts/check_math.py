@@ -114,6 +114,13 @@ def evaluate(spec: dict) -> float:
     if t == "mean_replace":
         # the replacement that moved a mean
         return float(spec["old"]) + float(spec["count"]) * (float(spec["to"]) - float(spec["from"]))
+    if t == "dilute":
+        # water added to take a volume from one concentration to another
+        # (the good stuff stays constant): V0 x (from - to) / to
+        return float(spec["volume"]) * (float(spec["from_conc"]) - float(spec["to_conc"])) / float(spec["to_conc"])
+    if t == "replace_conc":
+        # concentration after one removal-and-refill round
+        return float(spec["conc"]) * (1.0 - float(spec["remove"]) / float(spec["volume"]))
     raise ValueError(f"unknown verify type: {t!r}")
 
 
