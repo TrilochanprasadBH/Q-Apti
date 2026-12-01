@@ -162,10 +162,31 @@ def evaluate(spec: dict) -> float:
         # k-fold growth needs log2(k) doublings, years per doubling given
         import math
         return float(spec["years_per_double"]) * math.log2(float(spec["multiple"]))
+    if t == "verdict":
+        # no machine arithmetic: the answer is declared and twice-hand-verified
+        return float(spec["value"])
     if t == "rate_from_amount":
         # yearly rate from amount, principal, years
         ratio = float(spec["amount"]) / float(spec["principal"])
         return (ratio ** (1.0 / int(spec["years"])) - 1.0) * 100.0
+    if t == "rel_speed_length":
+        # a vehicle passes two walkers (same direction) in t1 and t2 seconds;
+        # speeds in km/h, times in seconds; returns the vehicle's length in m
+        w1, w2 = float(spec["walker1"]), float(spec["walker2"])
+        t1, t2 = float(spec["t1"]), float(spec["t2"])
+        v = (t1 * w1 - t2 * w2) / (t1 - t2)  # km/h
+        rel = (v - w1) * 1000.0 / 3600.0      # m/s relative to walker1
+        return rel * t1
+    if t == "rate_combine":
+        # fractional tank rates (negatives drain) vs a target fraction
+        total = sum(float(r) for r in spec["rates"])
+        return float(spec["target"]) / total
+    if t == "work_phases":
+        # a trio works n days, then one member finishes solo in
+        # `solo_worked` days; returns n
+        trio = sum(1.0 / float(d) for d in spec["trio_days"])
+        solo = 1.0 / float(spec["solo_days"]) * float(spec["solo_worked"])
+        return (1.0 - solo) / trio
     raise ValueError(f"unknown verify type: {t!r}")
 
 

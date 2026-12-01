@@ -189,6 +189,31 @@ class TestEvaluate(unittest.TestCase):
         # 10,000 -> 12,100 in 2 years -> 10% per year
         self.assertAlmostEqual(cm.evaluate({"type": "rate_from_amount", "principal": 10000, "amount": 12100, "years": 2}), 10)
 
+    def test_verdict(self):
+        # a declared answer: evaluates to its own value, honestly uncomputed
+        self.assertAlmostEqual(cm.evaluate({"type": "verdict", "value": 6.75}), 6.75)
+
+    def test_rel_speed_length(self):
+        # CSAT 2025 Q39: passes walkers at 3 and 4 km/h in 8 s and 9 s -> 20 m
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "rel_speed_length", "walker1": 3, "walker2": 4, "t1": 8, "t2": 9}),
+            20,
+        )
+
+    def test_rate_combine(self):
+        # CSAT 2025 Q45: half-X (+1/40), half-Y (+1/32), Z (-1/40) -> 50% in 16 min
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "rate_combine", "rates": [0.025, 0.03125, -0.025], "target": 0.5}),
+            16,
+        )
+
+    def test_work_phases(self):
+        # CSAT 2025 Q59: trio at 18/24/16 days, Y solo for 8 2/3 days -> n = 4
+        self.assertAlmostEqual(
+            cm.evaluate({"type": "work_phases", "trio_days": [18, 24, 16], "solo_days": 24, "solo_worked": 8.6666666667}),
+            4,
+        )
+
 
 class TestClose(unittest.TestCase):
     def test_money_tolerance(self):

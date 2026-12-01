@@ -39,6 +39,8 @@ def main() -> int:
     print("Q-Apti status")
     ok_all = True
     gates = ["validate_content.py", "check_math.py"]
+    if (SCRIPTS / "check_exam_bank.py").exists() and (CONTENT / "exam" / "bank.json").exists():
+        gates.append("check_exam_bank.py")
     if (SCRIPTS / "build_site.py").exists():
         gates.append("build_site.py")
     for name in gates:

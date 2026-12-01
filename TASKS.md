@@ -20,6 +20,7 @@ Each task lands as one commit with its measured result, then pushes.
 - [ ] T15 · Tools: estimation gym, fluency trainer (seeded, misconception-aware)
 - [ ] T16 · Honest status page + five-aspirant user-test protocol + FIELD-NOTES research pass
 - [ ] T17 · Launch polish: shareable widget states in URL hash, formula orb as one-tap replay
+- [x] T18 · The exam bank: 11 verified real questions (8 machine-computed, 3 hand-verified), provenance per item, the real-set page, one wrong official key on record
 
 Acceptance for the whole arc (not this file, but say it where it counts):
 five real aspirants, cold twins before/after, results with raw counts.

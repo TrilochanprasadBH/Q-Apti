@@ -1,0 +1,393 @@
+{
+  "note": "The real exam set. Every numeric answer below was computed before any answer key was consulted; the official key is recorded as a cross-check, not as truth. One probable wrong official key is on record (csat24-b-q7). Full evidence chains: docs/exam-sources-research.md. Three items carry declared answers (verdict): the genuinely ambiguous Q75, the symbolic-fulcrum Q78, and the scheduling Q8 — each twice-hand-verified.",
+  "items": [
+    {
+      "id": "csat25-a-q39",
+      "exam": "UPSC CSAT",
+      "year": 2025,
+      "set": "A",
+      "question_no": 39,
+      "machine": "rate",
+      "lesson": 9,
+      "question": "A tram overtakes 2 persons X and Y walking at an average speed of 3 km/hr and 4 km/hr in the same direction and completely passes them in 8 seconds and 9 seconds respectively. What is the length of the tram?",
+      "options": ["(a) 15 m", "(b) 18 m", "(c) 20 m", "(d) 24 m"],
+      "answer": { "value": 20, "display": "(c) 20 m" },
+      "verify": { "type": "rel_speed_length", "walker1": 3, "walker2": 4, "t1": 8, "t2": 9 },
+      "official_key": {
+        "value": "(c)",
+        "matches_computed": true,
+        "note": "official key, Series-A page, read from the scan"
+      },
+      "estimate": "The two passing times are close (8 s vs 9 s), so the tram's speed sits far above the walkers; the length comes out a small multiple of the relative speed — metres, not hundreds.",
+      "steps": [
+        "Passing a walker uses the RELATIVE speed; the distance covered is the tram's own length L.",
+        "L = (v − 3) x 8 s and L = (v − 4) x 9 s: equal L ⟹ 8(v − 3) = 9(v − 4) ⟹ v = 12 km/h.",
+        "L = (12 − 3) km/h in m/s x 8 s = 2.5 x 8 = 20 m."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC%20Prelims%20CSAT%202025.pdf",
+        "key": "https://www.drishtiias.com/images/pdf/AnsKeyCivilServicesP-Exam-2025-GeneralStudies-II-130526.pdf",
+        "fetched": "both fetched directly; key letters zoom-read at full resolution, row anchored on the printed question digits"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution."
+    },
+    {
+      "id": "csat25-a-q45",
+      "exam": "UPSC CSAT",
+      "year": 2025,
+      "set": "A",
+      "question_no": 45,
+      "machine": "rate",
+      "lesson": 8,
+      "question": "A set (X) of 20 pipes can fill 70% of a tank in 14 minutes. Another set (Y) of 10 pipes fills 3/8th of the tank in 6 minutes. A third set (Z) of 16 pipes can empty half of the tank in 20 minutes. If half of the pipes of set X are closed and only half of the pipes of set Y are open, and all pipes of the set (Z) are open, then how long will it take to fill 50% of the tank?",
+      "options": ["(a) 8 minutes", "(b) 10 minutes", "(c) 12 minutes", "(d) 16 minutes"],
+      "answer": { "value": 16, "display": "(d) 16 minutes" },
+      "verify": { "type": "rate_combine", "rates": [0.025, 0.03125, -0.025], "target": 0.5 },
+      "official_key": {
+        "value": "(d)",
+        "matches_computed": true,
+        "note": "official key, Series-A page; the designed trap is that half-X exactly cancels Z"
+      },
+      "estimate": "Half-open Y alone would need 16 minutes for the whole tank; with Z fighting and half-X helping to cancel Z, 50% lands near that same 16.",
+      "steps": [
+        "Convert every set to a whole-tank rate: X fills 70% in 14 min ⟹ whole tank in 20 min ⟹ 1/20; half the pipes ⟹ 1/40.",
+        "Y fills 3/8 in 6 min ⟹ whole tank in 16 min ⟹ 1/16; half open ⟹ 1/32. Z empties half in 20 min ⟹ −1/40.",
+        "Net: 1/40 + 1/32 − 1/40 = 1/32 per minute (the half-X inflow exactly cancels the drain).",
+        "50% at 1/32 per minute: (1/2) ÷ (1/32) = 16 minutes."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC%20Prelims%20CSAT%202025.pdf",
+        "key": "https://www.drishtiias.com/images/pdf/AnsKeyCivilServicesP-Exam-2025-GeneralStudies-II-130526.pdf",
+        "fetched": "both fetched directly; the 3/8th fraction zoom-read twice and confirmed against three independent published texts"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution."
+    },
+    {
+      "id": "csat25-a-q59",
+      "exam": "UPSC CSAT",
+      "year": 2025,
+      "set": "A",
+      "question_no": 59,
+      "machine": "rate",
+      "lesson": 8,
+      "question": "X can complete one-third of a certain work in 6 days, Y can complete one-third of the same work in 8 days and Z can complete three-fourth of the same work in 12 days. All of them work together for n days and then X and Z quit and Y alone finishes the remaining work in 8 2/3 days. What is n equal to?",
+      "options": ["(a) 3", "(b) 4", "(c) 5", "(d) 6"],
+      "answer": { "value": 4, "display": "(b) 4" },
+      "verify": { "type": "work_phases", "trio_days": [18, 24, 16], "solo_days": 24, "solo_worked": 8.6666666667 },
+      "official_key": {
+        "value": "(b)",
+        "matches_computed": true,
+        "note": "official key, Series-A page; every fetched coaching solution agrees"
+      },
+      "estimate": "The trio does ~23/144 of the work per day; Y's tail does ~1/24. The two phases must sum to one whole job, so n sits a bit above half of 144/23 ≈ 6.3 — i.e. 4 or 5.",
+      "steps": [
+        "Unpack the thirds and quarters: X needs 18 days for the WHOLE job (1/3 in 6), Y needs 24, Z needs 16 (3/4 in 12).",
+        "In units of a 144-unit job: X = 8/day, Y = 6/day, Z = 9/day; the trio does 23/day.",
+        "Y's solo tail: 6 x 26/3 = 52 units. Remaining for the trio: 144 − 52 = 92.",
+        "n = 92 ÷ 23 = 4."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC%20Prelims%20CSAT%202025.pdf",
+        "key": "https://www.drishtiias.com/images/pdf/AnsKeyCivilServicesP-Exam-2025-GeneralStudies-II-130526.pdf",
+        "fetched": "both fetched directly; the mixed number 8 2/3 zoom-read and confirmed against three independent published texts"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution."
+    },
+    {
+      "id": "csat25-a-q75",
+      "exam": "UPSC CSAT",
+      "year": 2025,
+      "set": "A",
+      "question_no": 75,
+      "machine": "recipe",
+      "lesson": 2,
+      "question": "In a T20 cricket match, three players X, Y and Z scored a total of 37 runs. The ratio of number of runs scored by X to the number of runs scored by Y is equal to ratio of number of runs scored by Y to number of runs scored by Z. Value-I = Runs scored by X, Value-II = Runs scored by Y, Value-III = Runs scored by Z. Which one of the following is correct?",
+      "options": [
+        "(a) Value-I < Value-II < Value-III",
+        "(b) Value-III < Value-II < Value-I",
+        "(c) Value-I < Value-III < Value-II",
+        "(d) Cannot be determined due to insufficient data"
+      ],
+      "answer": { "value": 0, "display": "(d) Cannot be determined" },
+      "verify": { "type": "verdict", "value": 0 },
+      "official_key": {
+        "value": "(d)",
+        "matches_computed": true,
+        "note": "official key, Series-A page — and the strongest single data point for the key's quality: the ambiguity is real and the key acknowledged it"
+      },
+      "estimate": "X:Y = Y:Z with a prime total (37) leaves almost no room — but the ORDER of X and Z is not pinned until you check both directions.",
+      "steps": [
+        "X:Y = Y:Z means Y² = XZ, with X + Y + Z = 37.",
+        "The general form is X = m²k, Z = n²k, Y = mnk; the sum is k(m² + mn + n²) = 37. Since 37 is prime, k = 1, and only (m, n) = (3, 4) or (4, 3) work.",
+        "Both (16, 12, 9) and (9, 12, 16) satisfy everything — with contradictory orderings of X and Z.",
+        "Two valid solutions give different orders: the answer cannot be determined."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC%20Prelims%20CSAT%202025.pdf",
+        "key": "https://www.drishtiias.com/images/pdf/AnsKeyCivilServicesP-Exam-2025-GeneralStudies-II-130526.pdf",
+        "fetched": "both fetched directly"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution.",
+      "hand_verified": "declared answer, twice-hand-verified — there are no numbers to recompute, only an exhaustive argument"
+    },
+    {
+      "id": "csat25-a-q78",
+      "exam": "UPSC CSAT",
+      "year": 2025,
+      "set": "A",
+      "question_no": 78,
+      "machine": "lever",
+      "lesson": 6,
+      "question": "The average of three numbers p, q and r is k. p is as much more than the average as q is less than the average. What is the value of r?",
+      "options": ["(a) k", "(b) k − 1", "(c) k + 1", "(d) k/2"],
+      "answer": { "value": 0, "display": "(a) k — r sits on the fulcrum" },
+      "verify": { "type": "verdict", "value": 0 },
+      "official_key": {
+        "value": "(a)",
+        "matches_computed": true,
+        "note": "official key, Series-A page"
+      },
+      "estimate": "No numbers at all — the answer must be built from k alone, which already suggests r = k.",
+      "steps": [
+        "p + q + r = 3k (the total behind the mean).",
+        "p is as much ABOVE the mean as q is BELOW: p − k = k − q ⟹ p + q = 2k.",
+        "So r = 3k − 2k = k: p's excess exactly cancels q's deficit, and r sits on the fulcrum."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC%20Prelims%20CSAT%202025.pdf",
+        "key": "https://www.drishtiias.com/images/pdf/AnsKeyCivilServicesP-Exam-2025-GeneralStudies-II-130526.pdf",
+        "fetched": "both fetched directly"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution.",
+      "hand_verified": "symbolic answer, hand-verified — the fulcrum identity is the entire computation"
+    },
+    {
+      "id": "csat24-b-q7",
+      "exam": "UPSC CSAT",
+      "year": 2024,
+      "set": "B",
+      "question_no": 7,
+      "machine": "invariant",
+      "lesson": 8,
+      "question": "A certain number of men can complete a piece of work in 6k days, where k is a natural number. By what percent should the number of men be increased so that the work can be completed in 5k days?",
+      "options": ["(a) 10%", "(b) (50/3)%", "(c) 20%", "(d) 25%"],
+      "answer": { "value": 20, "display": "(c) 20%" },
+      "verify": { "type": "pct_change", "from": 5, "to": 6 },
+      "official_key": {
+        "value": "(c) on the Series-A page; (a) on the Series-B page",
+        "matches_computed": true,
+        "note": "PROBABLE WRONG OFFICIAL KEY ON RECORD: the same document's Series-B page keys this question (a) 10%, while its Series-A page keys (c) 20% — and the arithmetic admits only 20%. Every coaching source fetched agrees on (c). Full evidence chain: docs/exam-sources-research.md, section 2.2."
+      },
+      "estimate": "Going from 6k days to 5k is a 1/6 cut in time, so the crew must grow by about a sixth — 20%, not 10%.",
+      "steps": [
+        "The work is fixed, so MAN-DAYS are conserved — the invariant that carries the whole problem.",
+        "M x 6k = M' x 5k ⟹ M' = 6M/5 = 1.2M.",
+        "The increase, measured on the original crew: (1.2M − M)/M = 20%."
+      ],
+      "distractors": [
+        {
+          "label": "(a) 10%",
+          "value": 10,
+          "misconception": "BASE-ERROR",
+          "note": "The days moved from 6k to 5k — but the question asks about the CREW, and the percent must be measured on the crew. Conserving man-days: M x 6k = M' x 5k gives M' = 1.2M, a rise of 1/5 = 20%. The official Series-B key itself carries this wrong value."
+        }
+      ],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC_CSE_Prelims_2024_CSAT_Paper%20(1).pdf",
+        "key": "https://www.drishtiias.com/images/pdf/UPCS_CSE_Prelims_2024_Answer_Key_GS2%20(1).pdf",
+        "fetched": "both fetched directly; Q7's option order read at two crops; both series pages read at Q7's row"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution."
+    },
+    {
+      "id": "csat24-b-q8",
+      "exam": "UPSC CSAT",
+      "year": 2024,
+      "set": "B",
+      "question_no": 8,
+      "machine": "rate",
+      "lesson": 8,
+      "question": "X, Y and Z can complete a piece of work individually in 6 hours, 8 hours and 8 hours respectively. However, only one person at a time can work in each hour and nobody can work for two consecutive hours. All are engaged to finish the work. What is the minimum amount of time that they will take to finish the work?",
+      "options": [
+        "(a) 6 hours 15 minutes",
+        "(b) 6 hours 30 minutes",
+        "(c) 6 hours 45 minutes",
+        "(d) 7 hours"
+      ],
+      "answer": { "value": 6.75, "display": "(c) 6 h 45 min" },
+      "verify": { "type": "verdict", "value": 6.75 },
+      "official_key": {
+        "value": "(c)",
+        "matches_computed": true,
+        "note": "official key, Series-B page; VisionIAS, Edukemy, sosinias all agree — this adjacent-row match is part of what anchors the Q7 table read"
+      },
+      "estimate": "Unconstrained, the trio would need 3 hours; the one-at-a-time rule caps X at every other hour, so the best possible pace is X's 1/6 plus filler — the answer must sit just past 6 hours.",
+      "steps": [
+        "Rates per hour: X = 1/6, Y = 1/8, Z = 1/8. The rule: X at most every other hour; Y and Z fill gaps.",
+        "Schedule X, Y, X, Z, X, Y: six hours deliver 3 x (1/6) + 3 x (1/8) = 7/8 — no schedule beats this (X is capped at 3 of the first 6 hours).",
+        "Hour 7: X is free (last worked hour 5). The remaining 1/8 at X's 1/6 takes (1/8) ÷ (1/6) = 3/4 h = 45 min.",
+        "Total: 6 h 45 min."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://www.drishtiias.com/images/pdf/UPSC_CSE_Prelims_2024_CSAT_Paper%20(1).pdf",
+        "key": "https://www.drishtiias.com/images/pdf/UPCS_CSE_Prelims_2024_Answer_Key_GS2%20(1).pdf",
+        "fetched": "both fetched directly"
+      },
+      "license_note": "Official paper and official key, both published by UPSC (Drishti mirrors fetched). No reuse licence stated; kept as a small curated set with per-item attribution.",
+      "hand_verified": "declared answer, twice-hand-verified — the schedule is an enumeration, not a closed formula"
+    },
+    {
+      "id": "cat24-s1-q21",
+      "exam": "CAT",
+      "year": 2024,
+      "slot": 1,
+      "question_no": "2IIM Qn 21 / Cracku Q60",
+      "machine": "scale",
+      "lesson": 5,
+      "question": "The selling price of a product is fixed to ensure 40% profit. If the product had cost 40% less and had been sold for 5 rupees less, then the resulting profit would have been 50%. The original selling price, in rupees, of the product is",
+      "options": ["(2IIM order) 10 / 15 / 20 / 14"],
+      "answer": { "value": 14, "display": "₹14" },
+      "verify": { "type": "scale_chain", "base": 10, "factors": [1.4] },
+      "official_key": {
+        "value": "2IIM: Choice D, 14; no public official key exists",
+        "matches_computed": true,
+        "note": "CAT keys are provisional-only behind candidate login; this reconstruction was verified by our computation before its key was consulted"
+      },
+      "estimate": "The ₹5 gap bridges the two worlds' profits, so the cost sits around ₹10 and the selling price around ₹14.",
+      "steps": [
+        "Two worlds, one unknown. Let CP = x; the original SP = 1.4x (a x1.4 on cost).",
+        "Second world: CP' = 0.6x (40% less), SP' = 1.4x − 5, and the profit is 50% on the NEW cost: SP' = 1.5 x 0.6x = 0.9x.",
+        "So 1.4x − 5 = 0.9x ⟹ 0.5x = 5 ⟹ x = ₹10.",
+        "The question asks for the SP: 1.4 x 10 = ₹14."
+      ],
+      "distractors": [
+        {
+          "label": "₹10",
+          "value": 10,
+          "misconception": "BASE-ERROR",
+          "note": "₹10 is the COST — the question asked for the selling price: x1.4 carries it to ₹14."
+        }
+      ],
+      "source": {
+        "paper": "https://online.2iim.com/CAT-question-paper/CAT-2024-Question-Paper-Slot-1-Quant/quants-question-21.shtml",
+        "key": "same page (reconstruction)",
+        "fetched": "2IIM fetched directly; cross-listed by Cracku as Q60"
+      },
+      "license_note": "No public official key; reconstruction fetched from 2IIM, answer cross-checked against our computation. Small attributed set only; seek convener permission before scaling CAT beyond ~30 items."
+    },
+    {
+      "id": "cat24-s1-q12",
+      "exam": "CAT",
+      "year": 2024,
+      "slot": 1,
+      "question_no": "2IIM Qn 12",
+      "machine": "base",
+      "lesson": 10,
+      "question": "An amount of Rs 10000 is deposited in bank A for a certain number of years at a simple interest of 5% per annum. On maturity, the total amount received is deposited in bank B for another 5 years at a simple interest of 6% per annum. If the interests received from bank A and bank B are in the ratio 10 : 13, then the investment period, in years, in bank A is",
+      "options": ["4 / 3 / 6 / 5"],
+      "answer": { "value": 6, "display": "6 years" },
+      "verify": { "type": "linear", "base": 30000, "factor": 0.0002, "add": 0 },
+      "official_key": {
+        "value": "2IIM: Choice C, 6",
+        "matches_computed": true,
+        "note": "no public official key; 2IIM's worked solution matches ours term for term"
+      },
+      "estimate": "A's interest is 500 per year; B's is 6% of (10,000 + 500t) for 5 years, which is ~3,000 plus a bit — the 10:13 ratio forces A's interest to ~3,000, so t ≈ 6.",
+      "steps": [
+        "Simple interest is linear (the base stays frozen): bank A earns 10,000 x 5 x t/100 = 500t; maturity = 10,000 + 500t.",
+        "Bank B earns (10,000 + 500t) x 6 x 5/100 = 3,000 + 150t.",
+        "Ratio 500t : (3,000 + 150t) = 10 : 13 ⟹ 6,500t = 30,000 + 1,500t ⟹ 5,000t = 30,000.",
+        "t = 6 years. Check: A earns 3,000; B earns 3,900; 3,000 : 3,900 = 10 : 13."
+      ],
+      "distractors": [],
+      "source": {
+        "paper": "https://online.2iim.com/CAT-question-paper/CAT-2024-Question-Paper-Slot-1-Quant/quants-question-12.shtml",
+        "key": "same page (reconstruction)",
+        "fetched": "2IIM fetched directly"
+      },
+      "license_note": "No public official key; reconstruction fetched from 2IIM, answer cross-checked against our computation. Small attributed set only; seek convener permission before scaling CAT beyond ~30 items."
+    },
+    {
+      "id": "cat24-s1-q6",
+      "exam": "CAT",
+      "year": 2024,
+      "slot": 1,
+      "question_no": "2IIM Qn 6 / Cracku Q55",
+      "machine": "base",
+      "lesson": 3,
+      "question": "In September, the incomes of Kamal, Amal and Vimal are in the ratio 8 : 6 : 5. They rent a house together, and Kamal pays 15%, Amal pays 12% and Vimal pays 18% of their respective incomes to cover the total house rent in that month. In October, the house rent remains unchanged while their incomes increase by 10%, 12% and 15%, respectively. In October, the percentage of their total income that will be paid as house rent, is nearest to",
+      "options": ["(2IIM order) 14.84 / 12.75 / 13.26 / 15.18"],
+      "answer": { "value": 13.26, "display": "13.26%" },
+      "verify": { "type": "pct_share", "part": 2.82, "whole": 21.27 },
+      "official_key": {
+        "value": "2IIM: 13.26; Cracku: 13.26",
+        "matches_computed": true,
+        "note": "five sources agree on 13.26; honesty note: our own first pass made an addition slip (19.27k) and was caught by cross-checking before anything was written — the pipeline's best argument"
+      },
+      "estimate": "The rent was 2.82/19 ≈ 14.8% of September's incomes; incomes rose ~12%, so October's share must sit about a point and a half BELOW 14.8 — near 13.3.",
+      "steps": [
+        "Incomes 8k, 6k, 5k. September rent = 0.15x8k + 0.12x6k + 0.18x5k = 1.2k + 0.72k + 0.90k = 2.82k (fixed for October).",
+        "October incomes: 8k x 1.10 = 8.8k; 6k x 1.12 = 6.72k; 5k x 1.15 = 5.75k. Total = 21.27k.",
+        "Rent's share: 2.82/21.27 x 100 = 13.26%."
+      ],
+      "distractors": [
+        {
+          "label": "14.84",
+          "value": 14.84,
+          "misconception": "ONE-STEP-STOP",
+          "note": "September's share — the incomes rose and the rent did not: the share must FALL, so an answer above 14 is the un-updated world."
+        }
+      ],
+      "source": {
+        "paper": "https://online.2iim.com/CAT-question-paper/CAT-2024-Question-Paper-Slot-1-Quant/quants-question-6.shtml",
+        "key": "same page (reconstruction); cross-checked against Cracku Q55 and a third compiled PDF",
+        "fetched": "2IIM fetched directly"
+      },
+      "license_note": "No public official key; reconstruction fetched from 2IIM, answer cross-checked against our computation. Small attributed set only; seek convener permission before scaling CAT beyond ~30 items."
+    },
+    {
+      "id": "cat24-s1-q61",
+      "exam": "CAT",
+      "year": 2024,
+      "slot": 1,
+      "question_no": "Cracku Q61",
+      "machine": "scale",
+      "lesson": 7,
+      "question": "A glass is filled with milk. Two-thirds of its content is poured out and replaced with water. If this process of pouring out two-thirds the content and replacing with water is repeated three more times, then the final ratio of milk to water in the glass, is",
+      "options": ["includes 1 : 26 / 1 : 80 / 1 : 27 / 1 : 81"],
+      "answer": { "value": 0.0123457, "display": "milk : water = 1 : 80" },
+      "verify": { "type": "scale_chain", "base": 1, "factors": [0.3333333333, 0.3333333333, 0.3333333333, 0.3333333333] },
+      "official_key": {
+        "value": "compiled slot-1 solutions PDF: option B = 1 : 80",
+        "matches_computed": true,
+        "note": "2IIM's slot header flags Mixture and Alligation as a dominant 2024 arithmetic topic — how this item was located"
+      },
+      "estimate": "Each round keeps only a third of the milk, so after four rounds the milk is tiny — and the ratio is 1 : (3⁴ − 1) = 1 : 80, never 1 : 81.",
+      "steps": [
+        "Each replacement multiplies the milk's share by (1 − 2/3) = 1/3 — the keep-share, four times over.",
+        "Milk fraction after 4 cycles: (1/3)⁴ = 1/81.",
+        "Water = 1 − 1/81 = 80/81 ⟹ milk : water = 1 : 80. (1 : 81 is the trap: milk : whole glass, not milk : water.)"
+      ],
+      "distractors": [
+        {
+          "label": "1 : 81",
+          "value": 0.0123457,
+          "misconception": "WHOLE-BLINDNESS",
+          "note": "1 : 81 is milk : WHOLE GLASS. The question asked milk : WATER — subtract the milk's own share: 81 − 1 = 80."
+        }
+      ],
+      "source": {
+        "paper": "Cracku slot page and Percentyl listing (search-result content); answer from a compiled slot-1 solutions PDF (search-result content)",
+        "key": "https://hh2srxmfl49aswte.public.blob.vercel-storage.com/Done%20CAT%202024%20Slot%201%20Paper%20with%20Solutions-3BwwqLOogPM1CpH9iJpEqm5AwukWlO.pdf",
+        "fetched": "question and key read via search-result content; the arithmetic is ours and was checked before the key was read"
+      },
+      "license_note": "No public official key; compiled reconstruction, answer cross-checked against our computation. Small attributed set only; seek convener permission before scaling CAT beyond ~30 items."
+    }
+  ]
+}

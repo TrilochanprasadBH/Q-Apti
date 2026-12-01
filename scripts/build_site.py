@@ -294,9 +294,10 @@ misconception</b>, and picking it reopens the exact moment that exposes it.</p>
 <div class="stat"><b>{counts['items_verified']}</b><span>machine-verified items</span></div>
 <div class="stat"><b>{counts['drills']}</b><span>drill duels</span></div>
 <div class="stat"><b>{counts['misconceptions']}</b><span>named misconceptions</span></div>
+<div class="stat"><b>{counts['exam_items']}</b><span>real exam items</span></div>
 </div>
 <p class="status-note">Computed from <code>content/</code> at build time — never typed.
-Run <code>python3 scripts/status.py</code> and check us.</p>
+Run <code>python3 scripts/status.py</code> and check us. · <a href="exam/">the real set →</a></p>
 </div></section>"""
 
 
@@ -541,6 +542,73 @@ def lesson_body(lesson: dict, arc: dict) -> str:
     return body
 
 
+# ------------------------------------------------------------------ exam page
+
+def exam_card(item: dict) -> str:
+    opts = "".join(f"<li>{esc(o)}</li>" for o in item.get("options", []))
+    steps = "".join(f"<li>{md(s)}</li>" for s in item["steps"])
+    wts = ""
+    for d in item.get("distractors", []):
+        wts += (
+            f'<button type="button" class="wt" data-tag="{esc(d.get("misconception", ""))}" '
+            f'data-note="{esc(d.get("note", ""))}">{esc(d["label"])}</button>'
+        )
+    wrongs = ""
+    if wts:
+        wrongs = (
+            f'<div class="wrong-turns"><span class="wt-label">wrong turns — tap one</span>{wts}</div>'
+            '<p class="wt-note" hidden></p>'
+        )
+    key = item["official_key"]
+    key_text = (str(key.get("value", "")) + " " + str(key.get("note", ""))).lower()
+    flagged = "wrong" in key_text
+    key_cls = "exam-key-line flagged" if flagged else "exam-key-line"
+    set_label = item.get("set") or item.get("slot") or ""
+    chips = (
+        f'<span class="chip">{esc(item["exam"])} {item["year"]} · {esc(set_label)} · Q{esc(str(item["question_no"]))}</span>'
+        f'<span class="chip chip-live">{esc(item["machine"])}</span>'
+        f'<span class="chip">lesson {item["lesson"]:02d}</span>'
+    )
+    src = item["source"]
+    src_html = (
+        '<div class="exam-src">Sources: '
+        f'<a href="{esc(src.get("paper", ""))}">question paper</a> · '
+        f'<a href="{esc(src.get("key", ""))}">answer key</a><br>'
+        f"{esc(src.get('fetched', ''))}<br>"
+        f"{esc(item['license_note'])}</div>"
+    )
+    return f"""<article class="example exam-card">
+<div class="exam-meta">{chips}</div>
+<p class="ex-q">{md(item["question"])}</p>
+<ul class="ex-options">{opts}</ul>
+<div class="estimate"><b>Estimate first</b>{md(item["estimate"])}</div>
+<button type="button" class="reveal-btn" aria-expanded="false">Reveal the solve</button>
+<div class="ex-body" hidden>
+<ol class="steps">{steps}</ol>
+<p class="answer-line">Answer<span class="answer-chip">{esc(item["answer"]["display"])}</span></p>
+<p class="{key_cls}">Published key: {esc(key["value"])} — {md(key.get("note", ""))}</p>
+{wrongs}
+</div>
+{src_html}
+</article>"""
+
+
+def exam_body(bank: dict) -> str:
+    items = bank.get("items", [])
+    computed = sum(1 for i in items if i.get("verify", {}).get("type") != "verdict")
+    declared = len(items) - computed
+    cards = "".join(exam_card(i) for i in items)
+    return f"""<header class="lesson-hero">
+<p class="kicker">Held out from the lessons · never shown inside one</p>
+<h1>The real set</h1>
+<p class="lesson-idea">{len(items)} real exam questions — solved the arc's way: machine named, estimate first, arithmetic visible.</p>
+<p class="prereq">Every numeric answer was computed before any answer key was consulted. The published key is a cross-check, not a truth — one probable wrong official key is on record and flagged where it happened. {computed} items are machine-computed through <code>check_exam_bank.py</code>; {declared} are declared answers, twice-hand-verified and labelled as such. Full evidence chains live in <code>docs/exam-sources-research.md</code>.</p>
+</header>
+<div class="exam-list">
+{cards}
+</div>"""
+
+
 # ------------------------------------------------------------------ main
 
 def load_lesson_files() -> dict[int, dict]:
@@ -562,11 +630,16 @@ def collect_counts(arc: dict, files: dict[int, dict]) -> dict:
         items += len(lesson.get("costumes", []))
         drills += len(lesson.get("drill", {}).get("items", []))
         items += len(lesson.get("drill", {}).get("items", []))
+    bank_path = CONTENT / "exam" / "bank.json"
+    exam_items = 0
+    if bank_path.exists():
+        exam_items = len(json.loads(bank_path.read_text(encoding="utf-8")).get("items", []))
     return {
         "lessons_live": len(files),
         "items_verified": items,
         "drills": drills,
         "misconceptions": len(library),
+        "exam_items": exam_items,
     }
 
 
@@ -603,6 +676,19 @@ def main() -> int:
     (DIST / "index.html").write_text(home, encoding="utf-8")
 
     pages = 1
+    bank_path = CONTENT / "exam" / "bank.json"
+    if bank_path.exists():
+        bank = json.loads(bank_path.read_text(encoding="utf-8"))
+        exam_dir = DIST / "exam"
+        exam_dir.mkdir(parents=True)
+        exam_page = shell(
+            "The real set — Q·Apti",
+            exam_body(bank),
+            "../",
+            "Real exam questions, computed before their keys were read, with every source cited.",
+        )
+        (exam_dir / "index.html").write_text(exam_page, encoding="utf-8")
+        pages += 1
     for number, lesson in files.items():
         meta = lesson["meta"]
         page_dir = DIST / "lessons" / f"{meta['number']:02d}-{meta['slug']}"

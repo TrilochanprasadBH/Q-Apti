@@ -585,6 +585,16 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; m
 }
 .flash { animation: flashring 1s ease-out 2; }
 
+/* ---- exam page ---- */
+.exam-list { max-width: 760px; margin: 0 auto; padding: 0 var(--s6) var(--s9); }
+.exam-meta { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; margin-bottom: var(--s3); }
+.ex-options { list-style: none; margin: var(--s3) 0 0; padding: 0; font-size: var(--fs-m); color: var(--ink-soft); }
+.ex-options li { padding: var(--s1) 0; }
+.exam-key-line { font-size: var(--fs-s); color: var(--muted); margin: var(--s3) 0 0; }
+.exam-key-line.flagged { color: #8C2237; background: var(--rose-soft); border-radius: var(--radius-xs); padding: var(--s2) var(--s3); }
+.exam-src { font-size: var(--fs-2xs); color: var(--muted); border-top: 1px dashed var(--line); margin-top: var(--s4); padding-top: var(--s3); line-height: 1.55; }
+.exam-src a { color: var(--muted); text-decoration: underline; }
+
 /* ---- responsive ---- */
 @media (max-width: 640px) {
   .hero { padding: var(--s9) var(--s4) var(--s8); }
