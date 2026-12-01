@@ -177,7 +177,10 @@ def items_from_lesson(lesson: dict):
     if twin and "answer" in twin:
         yield "twin", twin
     for item in lesson.get("drill", {}).get("items", []):
-        yield "drill", item
+        # duels carry machine-checkable answers; classify items are
+        # structure-recognition practice, checked by validate_content instead
+        if item.get("format") == "duel":
+            yield "drill", item
     for costume in lesson.get("costumes", []):
         if "answer" in costume and "verify" in costume:
             yield "costumes", costume

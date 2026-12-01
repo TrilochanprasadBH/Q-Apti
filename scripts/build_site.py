@@ -23,7 +23,7 @@ CSS_SRC = ROOT / "site" / "qa.css"
 DIST = ROOT / "dist"
 
 # concat order for the JS bundle; missing files are skipped until they land
-JS_BUNDLE = ["core.js", "dotgrid.js", "chain.js", "duel.js", "stretchbar.js", "barcutter.js", "barmodel.js", "scaleslider.js", "balancebeam.js", "mixturetank.js", "tankfill.js", "doublenumberline.js", "bankgrowth.js", "site.js"]
+JS_BUNDLE = ["core.js", "dotgrid.js", "chain.js", "duel.js", "stretchbar.js", "barcutter.js", "barmodel.js", "scaleslider.js", "balancebeam.js", "mixturetank.js", "tankfill.js", "doublenumberline.js", "bankgrowth.js", "classifier.js", "site.js"]
 
 REPO_URL = "https://github.com/TrilochanprasadBH/Q-Apti"
 FAVICON = (
@@ -354,6 +354,21 @@ def render_block(block: dict, anchors: dict[str, dict]) -> str:
     if kind == "callout":
         tone = block.get("tone", "amber")
         return f'<div class="callout tone-{esc(tone)}">{md(block["text"])}</div>'
+    if kind == "machines":
+        cards = "".join(
+            f"""<div class="mus-card">
+<span class="mus-name">{esc(c["id"])} · {esc(c.get("title", ""))}</span>
+<p class="mus-idea">{md(c.get("idea", ""))}</p>
+<div class="mus-twins">""" + "".join(
+                f"""<div class="mus-twin"><span class="mus-side">A</span><p>{md(tw["a"])}</p></div>
+<div class="mus-twin"><span class="mus-side">B</span><p>{md(tw["b"])}</p></div>"""
+                for tw in c.get("twins", [])
+            ) + f"""</div>
+<span class="mus-from">{esc(c.get("from", ""))}</span>
+</div>"""
+            for c in block.get("cards", [])
+        )
+        return f'<div class="mus-grid">{cards}</div>'
     return ""
 
 
@@ -426,28 +441,53 @@ def lesson_body(lesson: dict, arc: dict) -> str:
         hero += f'<p class="prereq">{md(meta["prereq_note"])}</p>'
     hero += "</header>"
 
-    costumes_html = "".join(costume_card(c) for c in lesson["costumes"])
+    costumes_html = ""
+    for c in lesson["costumes"]:
+        if isinstance(c, dict) and c.get("museum"):
+            costumes_html = render_block({"kind": "machines", "cards": c["cards"]}, anchors)
+            break
+        costumes_html += costume_card(c)
     examples_html = "".join(example_card(e) for e in lesson["examples"])
     ladder_count = len(lesson["examples"])
     drill = lesson["drill"]
     library = json.loads((CONTENT / "misconceptions.json").read_text(encoding="utf-8"))
-    tags = sorted({
-        o.get("misconception")
-        for it in drill["items"]
-        for o in it.get("options", [])
-        if o.get("misconception")
-    })
-    duel_spec = json_for_html(
-        {
-            "id": f"l{meta['number']:02d}-drill",
-            "title": drill.get("title", "Two-minute drill"),
-            "items": drill["items"],
-            "mclabels": {t: library[t]["label"] for t in tags},
-        }
-    )
-    duel_html = (
-        f'<div class="qa-widget" data-qa-kind="duel">'
-        f'<script type="application/json" class="qa-spec">{duel_spec}</script>'
+    fmt = drill["items"][0].get("format", "duel")
+    if fmt == "classify":
+        drill_spec = json_for_html(
+            {
+                "id": f"l{meta['number']:02d}-classifier",
+                "title": drill.get("title", "The classifier"),
+                "machines": [
+                    {
+                        "id": m["id"],
+                        "name": m["title"],
+                        "idea": m["idea"],
+                    }
+                    for m in lesson["machines"]
+                ],
+                "items": drill["items"],
+            }
+        )
+        drill_widget = "classifier"
+    else:
+        tags = sorted({
+            o.get("misconception")
+            for it in drill["items"]
+            for o in it.get("options", [])
+            if o.get("misconception")
+        })
+        drill_spec = json_for_html(
+            {
+                "id": f"l{meta['number']:02d}-drill",
+                "title": drill.get("title", "Two-minute drill"),
+                "items": drill["items"],
+                "mclabels": {t: library[t]["label"] for t in tags},
+            }
+        )
+        drill_widget = "duel"
+    drill_html = (
+        f'<div class="qa-widget" data-qa-kind="{drill_widget}">'
+        f'<script type="application/json" class="qa-spec">{drill_spec}</script>'
         '<noscript><p class="widget-fallback">These drills are interactive; run the build and open the page with JavaScript on.</p></noscript>'
         "</div>"
     )
@@ -480,7 +520,7 @@ def lesson_body(lesson: dict, arc: dict) -> str:
     body += beat_section(
         7,
         drill.get("title", "Two-minute drill"),
-        f'<p class="prose">{md(drill.get("intro", ""))}</p>' + duel_html,
+        f'<p class="prose">{md(drill.get("intro", ""))}</p>' + drill_html,
     )
     body += "</div>"
 

@@ -107,8 +107,8 @@
       "slug": "capstone",
       "title": "One idea, many costumes",
       "idea": "Naming the structure under a novel problem is the trainable skill; the classifier is the exit exam.",
-      "widgets": ["classifier"],
-      "status": "planned",
+      "widgets": ["classifier", "duel"],
+      "status": "live",
       "free": false
     }
   ]

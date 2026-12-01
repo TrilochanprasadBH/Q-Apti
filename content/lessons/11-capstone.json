@@ -1,0 +1,494 @@
+{
+  "meta": {
+    "number": 11,
+    "slug": "capstone",
+    "title": "One idea, many costumes",
+    "idea": "Naming the structure under a novel problem is the trainable skill; the classifier is the exit exam.",
+    "prereq_note": "The whole arc — lessons 00 to 10. This lesson adds no new mathematics. It trains the recognition.",
+    "widgets": ["classifier", "duel"]
+  },
+
+  "machines": [
+    {
+      "id": "scale",
+      "title": "the scale machine",
+      "idea": "multiply the factors — chained percents, CI, depreciation, replacement chains"
+    },
+    {
+      "id": "lever",
+      "title": "the lever machine",
+      "idea": "masses at their means — combined averages, alligation, blends"
+    },
+    {
+      "id": "recipe",
+      "title": "the recipe machine",
+      "idea": "parts of a total — ratios, sharing, ages, investments"
+    },
+    {
+      "id": "base",
+      "title": "the base machine",
+      "idea": "name the amount the percent acts on — percent-of, find-the-base, frozen-base simple interest"
+    },
+    {
+      "id": "rate",
+      "title": "the rate machine",
+      "idea": "amounts per unit that add — work, pipes, speed, round trips"
+    },
+    {
+      "id": "invariant",
+      "title": "the invariant machine",
+      "idea": "hold the thing that never moves — age gaps, the milk while water is added"
+    }
+  ],
+
+  "experience": {
+    "title": "Feel it first",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Eleven lessons, eleven widgets, one habit underneath them all: before computing anything, ask **what is this problem, really?** The exam dresses six machines in twenty-five costumes. The solver who recognizes the machine solves with minimal tools; the one who pattern-matches costumes solves only the problems they have already seen."
+      },
+      {
+        "kind": "guess",
+        "id": "guess-first",
+        "question": "A phone's price rises 10%, then rises 10% again. Underneath the costume, the machine running this problem is…",
+        "options": [
+          {
+            "label": "the base machine",
+            "correct": false,
+            "note": "One percent, one base — but there are two changes here, one after the other, and the second acts on the result of the first. Pick again."
+          },
+          {
+            "label": "the scale machine",
+            "correct": true,
+            "note": "Right — a chain: ×1.10 ××1.10. The costume said 'price rise'; the machine said 'multiply the factors'."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "You just did the real skill — not solving, **recognizing** — and this lesson trains it directly: a museum of the six machines with their twins side by side, a mixed ladder that tours all six, and a twenty-problem classifier as the arc's exit exam."
+      }
+    ]
+  },
+
+  "naming": {
+    "title": "Name it",
+    "blocks": [
+      {
+        "kind": "term",
+        "term": "machine",
+        "definition": "the structure doing the work under a problem's costume — scale, lever, recipe, base, rate, or invariant. Every lesson of this arc was one machine meeting several costumes."
+      },
+      {
+        "kind": "term",
+        "term": "tell",
+        "definition": "the phrase that gives the machine away before any arithmetic: the problem's verbs. 'Rises then rises', 'replaced', 'depreciates' — scale. 'Mixed, blended, combined average' — lever. 'Shared in the ratio' — recipe. 'Of what, becomes' — base. 'Finishes in, per hour' — rate. 'While the milk stays, ages grow together' — invariant."
+      },
+      {
+        "kind": "prose",
+        "text": "The tells are worth more than any shortcut trick, because they travel: a problem you have never seen still **speaks**. The museum below shows each machine's twins side by side — read the tells aloud and the costume stops mattering."
+      }
+    ]
+  },
+
+  "generalize": {
+    "title": "Generalize",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "The decision guide, in order of what to hunt first: **verbs** (they name the machine), then **what stays fixed** (an invariant pins the whole problem), then **what acts on what** (the base), and only then the arithmetic. Solving is the last step, not the first."
+      },
+      {
+        "kind": "callout",
+        "tone": "teal",
+        "text": "The six tells, compressed: **scale** — chained changes multiply. **lever** — two groups at their means, counts are weights. **recipe** — parts of a total, each part = total ÷ (sum). **base** — the percent names what it acts on. **rate** — unpack 'finishes in t' as 1/t, then add. **invariant** — hold what never moves."
+      },
+      {
+        "kind": "prose",
+        "text": "Limitation, stated honestly: some problems carry **two** tells — a replacement chain in a tank of two liquids is scale *and* invariant; a same-distance round trip is rate wearing an average's costume. When two machines appear, ask which one does the heavy lifting — and expect the other to do the finishing."
+      }
+    ]
+  },
+
+  "costumes": [
+    {
+      "museum": true,
+      "cards": [
+        {
+          "id": "scale",
+          "title": "the scale machine",
+          "idea": "Chained changes multiply. The second change acts on the result of the first — never on the original.",
+          "twins": [
+            {
+              "a": "A price of ₹100 rises 10%, then rises 10% again: ×1.1 ××1.1 = ₹121, never ₹120.",
+              "b": "A ₹10,000 machine losing 10% a year: ×0.9 ××0.9 = ₹8,100 after two years."
+            }
+          ],
+          "from": "lessons 04 & 10"
+        },
+        {
+          "id": "lever",
+          "title": "the lever machine",
+          "idea": "Two groups sit at their means; the fulcrum lands where count × arm balances. Counts are weights.",
+          "twins": [
+            {
+              "a": "40 students averaging 50 marks join 60 averaging 70: the hall averages 62, not 60.",
+              "b": "Rice at ₹40/kg and ₹60/kg blended at ₹52: arms 12 and 8 → cheap:dear = 2:3."
+            }
+          ],
+          "from": "lesson 06"
+        },
+        {
+          "id": "recipe",
+          "title": "the recipe machine",
+          "idea": "A ratio fixes the shape of the parts, never the amounts. Each part = total ÷ (sum of terms).",
+          "twins": [
+            {
+              "a": "₹120 shared 2:1 → three shares of ₹40: the elder holds two, ₹80.",
+              "b": "Sisters 5:3 in age today, 3:2 in six years → the gap (12 years) pins k: 30 and 18."
+            }
+          ],
+          "from": "lesson 02"
+        },
+        {
+          "id": "base",
+          "title": "the base machine",
+          "idea": "Every percent names the amount it acts on. 'Becomes' hands you the AFTER picture — divide by the factor.",
+          "twins": [
+            {
+              "a": "60% of 150 marks and 30% of 300 marks: both 90 — different percents, same product.",
+              "b": "Sales ₹40,000 → ₹52,000: the rise is 12,000 ÷ 40,000 = 30%, measured on the original."
+            }
+          ],
+          "from": "lesson 03"
+        },
+        {
+          "id": "rate",
+          "title": "the rate machine",
+          "idea": "Unpack 'finishes in t' as 1/t per unit; rates add into the same tank. Together beats the best single.",
+          "twins": [
+            {
+              "a": "Pipes alone in 12 and 24 days: rates 1/12 + 1/24 = 1/8 → together 8 days.",
+              "b": "A hill climbed at 30 and descended at 60: the round trip averages 40 — the same machine on a road."
+            }
+          ],
+          "from": "lessons 08 & 09"
+        },
+        {
+          "id": "invariant",
+          "title": "the invariant machine",
+          "idea": "Hold what never moves while everything else changes around it.",
+          "twins": [
+            {
+              "a": "Two ages differ by 12 today; in six years they still do — the gap carries the whole problem.",
+              "b": "60 L of 3:1 milk-water: pour water until 1:1 — the milk (45 L) never moved, so water must reach 45."
+            }
+          ],
+          "from": "lessons 02 & 07"
+        }
+      ]
+    }
+  ],
+
+  "examples": [
+    {
+      "id": "l11-l1-scale",
+      "rung": "L1",
+      "text": "A jacket priced ₹2,000 gets 15% dearer, and then a 10% festival discount applies. The final price is…",
+      "answer": { "value": 2070, "display": "₹2,070" },
+      "verify": { "type": "scale_chain", "base": 2000, "factors": [1.15, 0.9] },
+      "estimate": "The markup adds ₹300 → 2,300; 10% off removes about ₹230: lands near ₹2,070.",
+      "steps": [
+        "Machine: scale — two chained percents.",
+        "×1.15 → ₹2,300; the discount acts on THIS.",
+        "×0.9 → ₹2,070 — net +3.5%, not +5%."
+      ],
+      "distractors": [
+        {
+          "label": "₹2,100",
+          "value": 2100,
+          "misconception": "ADD-SCALE",
+          "note": "15 − 10 = 5% once, on the original — the discount acted on ₹2,300.",
+          "verify": { "type": "linear", "base": 2000, "factor": 1.05, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l11-l2-lever",
+      "rung": "L2",
+      "text": "20 employees average ₹40,000 a month; 30 employees average ₹50,000. The company-wide average is…",
+      "answer": { "value": 46000, "display": "₹46,000" },
+      "verify": { "type": "weighted_avg", "groups": [[20, 40000], [30, 50000]] },
+      "estimate": "The 30-side is heavier: the fulcrum sits above 45, nearer the middle-forties.",
+      "steps": [
+        "Machine: lever — masses at their means.",
+        "Total: 20×40,000 + 30×50,000 = 800,000 + 1,500,000 = 23,000,000.",
+        "÷ 50 employees = ₹46,000."
+      ],
+      "distractors": [
+        {
+          "label": "₹45,000",
+          "value": 45000,
+          "misconception": "AVG-OF-AVG",
+          "note": "The midpoint ignores the weights — 30 employees pull the fulcrum nearer 50,000."
+        }
+      ]
+    },
+    {
+      "id": "l11-l3-recipe",
+      "rung": "L3",
+      "text": "A sum is split in the ratio 3:4:5. The largest share exceeds the smallest by ₹340. The sum itself is…",
+      "answer": { "value": 2040, "display": "₹2,040" },
+      "verify": { "type": "linear", "base": 340, "factor": 6, "add": 0 },
+      "estimate": "The gap is 5 − 3 = 2 parts = ₹340 → one part ≈ ₹170 → 12 parts ≈ ₹2,040.",
+      "steps": [
+        "Machine: recipe — parts of a total.",
+        "The gap is 5x − 3x = 2x = 340 → x = ₹170 per part.",
+        "Total = 12x = ₹2,040."
+      ],
+      "distractors": [
+        {
+          "label": "₹816",
+          "value": 816,
+          "misconception": "BASE-ERROR",
+          "note": "You took the gap as 5 parts (340 ÷ 5 = 68). The gap is 5 MINUS 3 = 2 parts.",
+          "verify": { "type": "linear", "base": 340, "factor": 2.4, "add": 0 }
+        }
+      ]
+    },
+    {
+      "id": "l11-l4-base",
+      "rung": "L4",
+      "text": "After a 20% hike, a family's monthly milk bill is ₹960. Before the hike it was…",
+      "answer": { "value": 800, "display": "₹800" },
+      "verify": { "type": "find_base", "result": 960, "factor": 1.2 },
+      "estimate": "960 is the AFTER picture: a fifth above the original → the original sits near 800.",
+      "steps": [
+        "Machine: base — 960 is what the hike produced.",
+        "AFTER = BEFORE × 1.20.",
+        "BEFORE = 960 ÷ 1.2 = ₹800."
+      ],
+      "distractors": [
+        {
+          "label": "₹768",
+          "value": 768,
+          "misconception": "BASE-ERROR",
+          "note": "960 × 0.8 — you shaved 20% off the result. Divide by the factor instead.",
+          "verify": { "type": "scale_chain", "base": 960, "factors": [0.8] }
+        }
+      ]
+    },
+    {
+      "id": "l11-l5-rate",
+      "rung": "L5",
+      "text": "A cistern's fill pipe needs 6 hours alone; its drain would empty a full cistern in 9. Both open, the cistern fills in…",
+      "answer": { "value": 18, "display": "18 hours" },
+      "verify": { "type": "work_together", "days": [6, -9] },
+      "estimate": "The drain removes more than half the inflow's rate: expect well past double the 6 hours — near 18.",
+      "steps": [
+        "Machine: rate — and the drain's rate is negative.",
+        "Net: 1/6 − 1/9 = 3/18 − 2/18 = 1/18 per hour.",
+        "One tank at 1/18 per hour → 18 hours."
+      ],
+      "distractors": [
+        {
+          "label": "3.6 hours",
+          "value": 3.6,
+          "misconception": "RATE-TIME-SWAP",
+          "note": "1/6 + 1/9 = 5/18 — you ADDED the drain as if it helped. The drain subtracts.",
+          "verify": { "type": "work_together", "days": [6, 9] }
+        }
+      ]
+    }
+  ],
+
+  "twin": {
+    "id": "l11-twin-acid",
+    "rung": "TWIN",
+    "text": "A tank holds a 40% acid solution. Pure water is poured in until the acid is just 25% of the mixture. The water added, as a share of the original volume, is…",
+    "answer": { "value": 0.6, "display": "60% of the original" },
+    "verify": { "type": "dilute", "volume": 1, "from_conc": 40, "to_conc": 25 },
+    "estimate": "The acid never moves — 0.4 must become a quarter of a bigger total: the total must pass 1.5× the original.",
+    "steps": [
+      "Machine: invariant — the acid is the anchor.",
+      "Acid = 0.4 of the original volume, always.",
+      "0.4 ÷ 0.25 = 1.6 → the total grows to 1.6× → water added = 0.6 of the original."
+    ],
+    "distractors": [
+      {
+        "label": "15% more water",
+        "value": 0.15,
+        "misconception": "DIGIT-PLAY",
+        "note": "40 − 25: percents of different totals never subtract — hold the acid and grow the total."
+      }
+    ]
+  },
+
+  "drill": {
+    "title": "The classifier — the arc's exit exam",
+    "intro": "Twenty novel problems, no solving, one question each: **which machine is underneath?** This is the skill the whole arc exists to train — and the summary names the machines that got away.",
+    "items": [
+      {
+        "id": "l11-c01",
+        "format": "classify",
+        "prompt": "A mobile phone's price rises 15% in January and another 10% in June.",
+        "answer_machine": "scale",
+        "why": "two chained changes — multiply ×1.15 ××1.10",
+        "tell": "the second percent acts on the result of the first"
+      },
+      {
+        "id": "l11-c02",
+        "format": "classify",
+        "prompt": "In a class of 50, the 30 boys average 52 kg and the 20 girls average 46 kg.",
+        "answer_machine": "lever",
+        "why": "two groups sitting at their means — masses on a beam",
+        "tell": "the class average is pulled toward the bigger group"
+      },
+      {
+        "id": "l11-c03",
+        "format": "classify",
+        "prompt": "₹910 is distributed among A, B and C in the ratio 2:3:4.",
+        "answer_machine": "recipe",
+        "why": "a ratio fixes the shape of parts — ₹910 over 9 parts",
+        "tell": "'shared in the ratio' always means parts"
+      },
+      {
+        "id": "l11-c04",
+        "format": "classify",
+        "prompt": "A number increased by 25% of itself becomes 60.",
+        "answer_machine": "base",
+        "why": "60 is the AFTER picture — undo by dividing by 1.25",
+        "tell": "'becomes' hands you the outcome; the base is the unknown"
+      },
+      {
+        "id": "l11-c05",
+        "format": "classify",
+        "prompt": "Two pumps can fill a pool in 8 hours and 12 hours respectively; both run together.",
+        "answer_machine": "rate",
+        "why": "both rates land in the same pool — 1/8 + 1/12 per hour",
+        "tell": "'finishes in' unpacks as a per-unit rate"
+      },
+      {
+        "id": "l11-c06",
+        "format": "classify",
+        "prompt": "A father is 40, his son 10. Find when their ages will stand in the ratio 3:1.",
+        "answer_machine": "invariant",
+        "why": "the 30-year gap never moves — hold it while the parts shift",
+        "tell": "ages grow together; their difference never does"
+      },
+      {
+        "id": "l11-c07",
+        "format": "classify",
+        "prompt": "A trader sells an article for ₹1,140 after allowing a 5% discount on the marked price.",
+        "answer_machine": "base",
+        "why": "the discount acted on the marked price — divide by 0.95",
+        "tell": "the percent names its own base: 'discount ON the marked price'"
+      },
+      {
+        "id": "l11-c08",
+        "format": "classify",
+        "prompt": "A 30-litre vessel of pure milk: 6 litres are drawn off and replaced with water, twice over.",
+        "answer_machine": "scale",
+        "why": "each round multiplies the keep-share: ×0.8 ××0.8 = 19.2 litres of milk",
+        "tell": "'replaced' is a chain of factors, never a subtraction"
+      },
+      {
+        "id": "l11-c09",
+        "format": "classify",
+        "prompt": "A and B earn in the ratio 5:4 and spend in the ratio 3:2; each saves the same amount.",
+        "answer_machine": "recipe",
+        "why": "two recipes sharing part-letters; equal savings pin x = y",
+        "tell": "write 5x, 4x, 3y, 2y — the parts carry the whole problem"
+      },
+      {
+        "id": "l11-c10",
+        "format": "classify",
+        "prompt": "A cyclist rides out at 12 km/h and returns along the same road at 24 km/h.",
+        "answer_machine": "rate",
+        "why": "total distance ÷ total time — the round trip is the pipes machine on a road",
+        "tell": "same distance both ways: the slow leg owns more of the clock"
+      },
+      {
+        "id": "l11-c11",
+        "format": "classify",
+        "prompt": "If 8 machines stitch 400 shirts in 5 days, how long do 12 machines take for 900 shirts?",
+        "answer_machine": "rate",
+        "why": "per-machine work: 400 ÷ 40 machine-days, then scale to 12 machines and 900 shirts",
+        "tell": "machine-days are rates wearing a factory"
+      },
+      {
+        "id": "l11-c12",
+        "format": "classify",
+        "prompt": "A 60-litre mix of milk and water stands at 3:1. Water is poured in until the mix is half milk, half water.",
+        "answer_machine": "invariant",
+        "why": "the milk (45 L) never moves — the water must merely reach it",
+        "tell": "'poured in' changes the total, never the good stuff"
+      },
+      {
+        "id": "l11-c13",
+        "format": "classify",
+        "prompt": "A sum placed at simple interest becomes 3 times itself in 8 years. When does it become 5 times?",
+        "answer_machine": "base",
+        "why": "simple interest is a frozen base — flat equal steps, counted: 2P in 8 years → P every 4",
+        "tell": "simple = the same base every year, flat steps"
+      },
+      {
+        "id": "l11-c14",
+        "format": "classify",
+        "prompt": "5 kg of rice at ₹40/kg is blended with 3 kg at ₹70/kg; find the cost per kg of the blend.",
+        "answer_machine": "lever",
+        "why": "masses at their prices on the beam — (200 + 210) ÷ 8",
+        "tell": "a blend's price is a weighted average"
+      },
+      {
+        "id": "l11-c15",
+        "format": "classify",
+        "prompt": "A train 240 m long, running at 72 km/h, crosses a platform in 24 seconds.",
+        "answer_machine": "rate",
+        "why": "d = s × t for the whole crossing, then the train's own length is the piece to remove",
+        "tell": "uniform motion is the double number line"
+      },
+      {
+        "id": "l11-c16",
+        "format": "classify",
+        "prompt": "A town's population falls by 10% in one year and rises by 10% the next.",
+        "answer_machine": "scale",
+        "why": "down then up is still a chain: ×0.9 ××1.1 = ×0.99",
+        "tell": "the rise acted on the shrunken base"
+      },
+      {
+        "id": "l11-c17",
+        "format": "classify",
+        "prompt": "Three partners invest ₹40,000, ₹50,000 and ₹60,000; the year's profit of ₹4,500 is divided by capital.",
+        "answer_machine": "recipe",
+        "why": "investments are parts of a recipe — ₹4,500 over 15 parts",
+        "tell": "capital shares follow the ratio of investments"
+      },
+      {
+        "id": "l11-c18",
+        "format": "classify",
+        "prompt": "Walking at 6 km/h a commuter is 10 minutes late; at 7 km/h he is 10 minutes early. Find the distance.",
+        "answer_machine": "rate",
+        "why": "one distance, two rates — the time gap comes from the rate difference",
+        "tell": "same route at two speeds: compare the times"
+      },
+      {
+        "id": "l11-c19",
+        "format": "classify",
+        "prompt": "A solution is 20% acid. Pure acid is added until the solution is 40% acid.",
+        "answer_machine": "invariant",
+        "why": "the water never moves — grow the acid to match it",
+        "tell": "adding pure stuff leaves the other stuff alone"
+      },
+      {
+        "id": "l11-c20",
+        "format": "classify",
+        "prompt": "A's salary is 25% more than B's. B's salary is what percent less than A's?",
+        "answer_machine": "base",
+        "why": "the two percents act on different bases — undo by dividing by 1.25",
+        "tell": "'more than' and 'less than' measure from different bases"
+      }
+    ]
+  }
+}

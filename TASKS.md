@@ -16,7 +16,7 @@ Each task lands as one commit with its measured result, then pushes.
 - [x] T11 · Lesson 08 — Rates (tank fill, negative rates)
 - [x] T12 · Lesson 09 — Speed (double number line, the harmonic twin revealed)
 - [x] T13 · Lesson 10 — Compound is successive change (bank growth)
-- [ ] T14 · Lesson 11 — Capstone: costume museum + the classifier (20 held-out problems)
+- [x] T14 · Lesson 11 — Capstone: costume museum + the classifier (20 held-out problems)
 - [ ] T15 · Tools: estimation gym, fluency trainer (seeded, misconception-aware)
 - [ ] T16 · Honest status page + five-aspirant user-test protocol + FIELD-NOTES research pass
 - [ ] T17 · Launch polish: shareable widget states in URL hash, formula orb as one-tap replay

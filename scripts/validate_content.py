@@ -25,7 +25,8 @@ LESSONS = CONTENT / "lessons"
 
 # Keep in sync with QA.register(...) calls in widgets/src/*.js.
 # build_site.py renders unknown kinds as errors; this list is the earlier gate.
-KNOWN_WIDGETS = {"dotgrid-chain", "dotgrid-percent", "chain", "duel", "estimate", "stretchbar", "barcutter", "barmodel", "scaleslider", "balancebeam", "mixturetank", "tankfill", "doublenumberline", "bankgrowth"}
+KNOWN_WIDGETS = {"dotgrid-chain", "dotgrid-percent", "chain", "duel", "estimate", "stretchbar", "barcutter", "barmodel", "scaleslider", "balancebeam", "mixturetank", "tankfill", "doublenumberline", "bankgrowth", "classifier"}
+MACHINE_IDS = {"scale", "lever", "recipe", "base", "rate", "invariant"}
 RUNGS = {"L1", "L2", "L3", "L4", "L5", "TWIN"}
 BEATS = ("experience", "naming", "generalize", "costumes", "examples", "twin", "drill")
 SLUG_RE = re.compile(r"^[a-z0-9-]+$")
@@ -67,6 +68,13 @@ def validate_example(ex: dict, errors: list[str], where: str) -> None:
 
 def validate_duel(item: dict, errors: list[str], where: str) -> None:
     label = item.get("id", "<no id>")
+    if item.get("format") == "classify":
+        if item.get("answer_machine") not in MACHINE_IDS:
+            fail(errors, f"classify/{label}: answer_machine {item.get('answer_machine')!r} not a known machine")
+        for field in ("prompt", "why", "tell"):
+            if not item.get(field):
+                fail(errors, f"classify/{label}: missing {field}")
+        return
     if item.get("format") != "duel":
         fail(errors, f"drill/{label}: unknown drill format {item.get('format')!r}")
         return
@@ -171,6 +179,13 @@ def main() -> int:
                 if item.get("id") in ids:
                     fail(errors, f"{path.name}: duplicate id {item.get('id')!r}")
             for costume in lesson.get("costumes", []):
+                if isinstance(costume, dict) and costume.get("museum"):
+                    for card in costume.get("cards", []):
+                        if card.get("id") not in MACHINE_IDS:
+                            fail(errors, f"{path.name}: museum card {card.get('id')!r} not a known machine")
+                        if not card.get("twins") or len(card.get("twins", [])) < 1:
+                            fail(errors, f"{path.name}: museum card {card.get('id')!r} needs twin problems")
+                    continue
                 for field in ("label", "text", "answer", "verify", "wrong_note"):
                     if field not in costume:
                         fail(errors, f"{path.name}: costume {costume.get('label')!r} missing {field}")
